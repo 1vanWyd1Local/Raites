@@ -111,7 +111,6 @@
       gap: 16px;
     }
 
-    /* Шапка */
     .topbar {
       display: flex;
       align-items: center;
@@ -254,7 +253,6 @@
       transform: scale(0.96);
     }
 
-    /* Карточки */
     .card {
       background: var(--surface);
       backdrop-filter: blur(18px);
@@ -382,7 +380,6 @@
       50% { transform: scale(1.25); opacity: 0.7; }
     }
 
-    /* Селектор роли/ставки */
     .role-dropdown-wrap {
       position: relative;
       margin-bottom: 14px;
@@ -545,7 +542,6 @@
       border-color: var(--primary);
     }
 
-    /* Кнопки */
     .btn-stack {
       display: flex;
       flex-direction: column;
@@ -603,7 +599,6 @@
       font-size: 13.5px;
     }
 
-    /* Ввод рейса и ГСМ */
     .trip-form,
     .fuel-form-box {
       background: var(--surface-2);
@@ -804,7 +799,6 @@
       margin-top: 2px;
     }
 
-    /* Статистика (Bento Telemetry) */
     .month-nav {
       display: flex;
       align-items: center;
@@ -912,7 +906,6 @@
       font-weight: 500;
     }
 
-    /* Прогресс-индикатор эффективности */
     .efficiency-bar-wrap {
       margin-top: 10px;
       padding-top: 10px;
@@ -943,7 +936,6 @@
       transition: width 0.35s ease;
     }
 
-    /* Блок выбора периода От — До */
     .range-box {
       background: var(--surface-2);
       border: 1px solid var(--border);
@@ -1078,7 +1070,6 @@
       color: var(--success-text);
     }
 
-    /* История */
     .history-list {
       display: flex;
       flex-direction: column;
@@ -1253,7 +1244,6 @@
       background: var(--danger-soft);
     }
 
-    /* Модалки */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -1416,45 +1406,101 @@
       background: var(--surface-solid);
     }
 
-    .toast {
+    /* Контейнер уведомлений: верхний слой (успех/события) над нижним баннером отмены */
+    .toast-layer {
       position: fixed;
       left: 50%;
-      bottom: calc(env(safe-area-inset-bottom, 16px) + 18px);
-      transform: translateX(-50%) translateY(20px);
-      background: var(--accent-dark);
-      color: var(--primary);
-      border: 1px solid rgba(247, 198, 0, 0.48);
-      padding: 10px 16px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
-      opacity: 0;
-      pointer-events: none;
-      transition: all 0.22s ease;
+      bottom: calc(env(safe-area-inset-bottom, 12px) + 12px);
+      transform: translateX(-50%);
       z-index: 200;
-      max-width: 92vw;
-      text-align: center;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column-reverse;
+      align-items: center;
+      gap: 7px;
+      max-width: min(92vw, 400px);
+      pointer-events: none;
+    }
+
+    .toast {
+      --toast-accent: var(--primary);
+      background: var(--surface-solid);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-left: 3px solid var(--toast-accent);
+      padding: 8px 10px 8px 12px;
+      border-radius: 13px;
+      font-size: 12.5px;
+      font-weight: 650;
+      line-height: 1.25;
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 0.16s ease, transform 0.18s ease, border-color 0.16s ease;
+      max-width: 100%;
+      text-align: left;
+      box-shadow: 0 10px 24px -6px rgba(0, 0, 0, 0.36);
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
 
     .toast.show {
       opacity: 1;
-      transform: translateX(-50%) translateY(0);
+      transform: translateY(0);
       pointer-events: auto;
+    }
+
+    .toast--undo,
+    .toast--warn {
+      --toast-accent: var(--primary);
+    }
+
+    .toast--success {
+      --toast-accent: var(--success);
+    }
+
+    .toast--danger {
+      --toast-accent: var(--danger);
+    }
+
+    .toast-text {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .toast-badge {
+      background: var(--surface-2);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 1px 6px;
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .toast-undo {
       border: none;
       background: var(--primary);
       color: var(--primary-text);
-      border-radius: 999px;
-      padding: 3px 10px;
+      border-radius: 8px;
+      padding: 4px 9px;
       font-size: 11.5px;
-      font-weight: 850;
+      font-weight: 800;
       cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: filter 0.12s ease, transform 0.1s ease;
+    }
+
+    .toast-undo:hover {
+      filter: brightness(1.05);
+    }
+
+    .toast-undo:active {
+      transform: scale(0.95);
     }
 
     .empty-note {
@@ -1603,11 +1649,11 @@
               </div>
             </button>
             <div class="role-menu">
-              <button type="button" class="role-option" data-role="loader" data-vehicle="company" onclick="selectProfile('loader', 'company')">
+              <button type="button" class="role-option" data-role="loader" onclick="selectRole('loader')">
                 <span>Грузчик</span>
                 <span class="role-option-pct">19%</span>
               </button>
-              <button type="button" class="role-option" data-role="driver" data-vehicle="company" onclick="selectProfile('driver', 'company')">
+              <button type="button" class="role-option" data-role="driver" onclick="selectRole('driver')">
                 <span>Водитель</span>
                 <span class="role-option-pct">37%</span>
               </button>
@@ -1654,15 +1700,12 @@
             </div>
 
             <div class="btn-stack">
-              <button class="btn btn-success btn-full" type="button" onclick="finishDay()">
-                ✅ Завершить день
-              </button>
+              <button class="btn btn-success btn-full" type="button" onclick="finishDay()">✅ Завершить день</button>
               <button class="btn btn-ghost btn-full" type="button" onclick="openPastDayModal()">🗓️ Добавить прошлый день</button>
             </div>
           </div>
         </section>
 
-        <!-- Расходы ГСМ (только для водителей) -->
         <section class="card" id="standalone-fuel-card" style="display:none;">
           <div class="card-header">
             <span class="card-label">⛽ Учёт топлива (ГСМ)</span>
@@ -1803,8 +1846,8 @@
 
         <label for="past-role-select" style="display:block;font-size:11.5px;font-weight:700;color:var(--text-muted);margin-bottom:6px;">Роль и ставка</label>
         <select id="past-role-select" class="role-select" onchange="onPastRoleSelectChange()">
-          <option value="loader|company">Грузчик · 19%</option>
-          <option value="driver|company">Водитель · 37%</option>
+          <option value="loader">Грузчик · 19%</option>
+          <option value="driver">Водитель · 37%</option>
         </select>
       </div>
 
@@ -1854,8 +1897,8 @@
 
         <label for="edit-role-select" style="display:block;font-size:11.5px;font-weight:700;color:var(--text-muted);margin-bottom:6px;">Роль и ставка</label>
         <select id="edit-role-select" class="role-select" onchange="onEditRoleSelectChange()">
-          <option value="loader|company">Грузчик · 19%</option>
-          <option value="driver|company">Водитель · 37%</option>
+          <option value="loader">Грузчик · 19%</option>
+          <option value="driver">Водитель · 37%</option>
         </select>
       </div>
 
@@ -1894,7 +1937,7 @@
   <div class="modal-backdrop" id="account-modal" onclick="closeOnBackdrop(event, 'account-modal')">
     <div class="modal">
       <div class="modal-head">
-        <div class="modal-title" id="account-modal-title">Аккаунт и облако D1</div>
+        <div class="modal-title">Аккаунт и облако D1</div>
         <button class="icon-btn" type="button" onclick="closeModal('account-modal')">✕</button>
       </div>
 
@@ -1920,34 +1963,24 @@
     </div>
   </div>
 
-  <div class="toast" id="toast"></div>
+  <div class="toast-layer" id="toast-layer" role="status" aria-live="polite">
+    <div class="toast" id="toast-top"></div>
+    <div class="toast" id="toast-undo"></div>
+  </div>
 
   <script>
     const STORAGE_KEY = 'trip_tracker_d1_v1';
     const RATES = { loader: 19, driver: 37 };
+    const UNDO_DURATION_MS = 5000;
 
-    function getRateForProfile(role) {
-      return role === 'driver' ? RATES.driver : RATES.loader;
-    }
+    const normalizeRole = (role) => (role === 'driver' ? 'driver' : 'loader');
+    const getRate = (role) => (normalizeRole(role) === 'driver' ? RATES.driver : RATES.loader);
+    const getRoleLabel = (role) => (normalizeRole(role) === 'driver' ? 'Водитель' : 'Грузчик');
+    const normalizeFuelTitle = (title) => String(title || '').trim() || 'Расход топлива';
+    const uid = () => Date.now() + Math.random();
 
-    function getProfileLabel(role) {
-      return role === 'driver' ? 'Водитель' : 'Грузчик';
-    }
-
-    function inferProfileFromRate(rate) {
-      const n = Number(rate);
-      if (n === RATES.driver) return { role: 'driver', vehicle: 'company', rate: RATES.driver };
-      return { role: 'loader', vehicle: 'company', rate: RATES.loader };
-    }
-
-    function normalizeProfile(role) {
-      const safeRole = role === 'driver' ? 'driver' : 'loader';
-      return { role: safeRole, vehicle: 'company' };
-    }
-
-    function normalizeFuelTitle(title) {
-      const clean = String(title || '').trim();
-      return clean || 'Расход топлива';
+    function getRecordKey(rec) {
+      return `${rec.date}__${normalizeRole(rec.role)}`;
     }
 
     function getTodayISO() {
@@ -1964,10 +1997,11 @@
 
     function getMonthBoundsISO(ymStr) {
       const [y, m] = ymStr.split('-').map(Number);
-      const first = `${y}-${String(m).padStart(2, '0')}-01`;
       const lastDay = new Date(y, m, 0).getDate();
-      const last = `${y}-${String(m).padStart(2, '0')}-${String(lastDay).padStart(2, '0')}`;
-      return { first, last };
+      return {
+        first: `${y}-${String(m).padStart(2, '0')}-01`,
+        last: `${y}-${String(m).padStart(2, '0')}-${String(lastDay).padStart(2, '0')}`
+      };
     }
 
     function formatDateRu(isoStr) {
@@ -2000,55 +2034,275 @@
       return roundMoney(amount * (ratePercent / 100));
     }
 
-    function getRecordFuelTotal(rec, roleOverride) {
-      const inferred = inferProfileFromRate(rec.rate);
-      const role = roleOverride || (rec.role === 'driver' ? 'driver' : (rec.role === 'loader' ? 'loader' : inferred.role));
-      if (role !== 'driver') return 0;
-      if (Array.isArray(rec.fuelExpenses)) {
-        return roundMoney(rec.fuelExpenses.reduce((s, f) => s + (Number(f.amount) || 0), 0));
-      }
-      return roundMoney(rec.fuelTotal || 0);
+    function escapeAttr(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
     }
 
-    function getRecordNetEarn(rec, roleOverride) {
-      const inferred = inferProfileFromRate(rec.rate);
-      const role = roleOverride || (rec.role === 'driver' ? 'driver' : (rec.role === 'loader' ? 'loader' : inferred.role));
+    function getRecordFuelList(rec, role) {
+      if (role !== 'driver') return [];
+      if (Array.isArray(rec.fuelExpenses)) {
+        return rec.fuelExpenses.filter(f => Number(f.amount) > 0);
+      }
+      if (Number(rec.fuelTotal) > 0) {
+        return [{ id: uid(), title: 'Расход топлива', amount: roundMoney(rec.fuelTotal) }];
+      }
+      return [];
+    }
+
+    function getRecordFuelTotal(rec, role) {
+      return roundMoney(getRecordFuelList(rec, role).reduce((s, f) => s + Number(f.amount || 0), 0));
+    }
+
+    function getRecordNetEarn(rec, role) {
       const grossCut = Array.isArray(rec.trips) && rec.trips.length > 0
         ? roundMoney(rec.trips.reduce((s, t) => s + (Number(t.earn) || 0), 0))
-        : roundMoney(rec.grossCut != null ? rec.grossCut : (rec.totalEarn || 0));
+        : roundMoney(rec.grossCut ?? rec.totalEarn ?? 0);
       return roundMoney(grossCut - getRecordFuelTotal(rec, role));
+    }
+
+    function buildDayRecord({ date, role, trips, fuelExpenses }) {
+      const safeRole = normalizeRole(role);
+      const rate = getRate(safeRole);
+      const cleanTrips = (trips || [])
+        .map(t => {
+          const amount = roundMoney(Number(t.amount));
+          return amount > 0 ? { id: t.id || uid(), amount, earn: calcCut(amount, rate) } : null;
+        })
+        .filter(Boolean);
+
+      const cleanFuels = safeRole === 'driver'
+        ? (fuelExpenses || [])
+            .map(f => {
+              const amount = roundMoney(Number(f.amount));
+              return amount > 0 ? { id: f.id || uid(), title: normalizeFuelTitle(f.title), amount } : null;
+            })
+            .filter(Boolean)
+        : [];
+
+      const fuelTotal = roundMoney(cleanFuels.reduce((s, f) => s + f.amount, 0));
+      const totalGross = roundMoney(cleanTrips.reduce((s, t) => s + t.amount, 0));
+      const grossCut = roundMoney(cleanTrips.reduce((s, t) => s + t.earn, 0));
+      const totalEarn = roundMoney(grossCut - fuelTotal);
+
+      return {
+        date,
+        type: 'work',
+        role: safeRole,
+        rate,
+        trips: cleanTrips,
+        fuelExpenses: cleanFuels,
+        fuelTotal,
+        grossCut,
+        totalGross,
+        totalEarn
+      };
+    }
+
+    function upsertRecordByDateAndRole(records, date, role, incomingTrips, incomingFuels) {
+      const targetRole = normalizeRole(role);
+      const idx = records.findIndex(r => r.date === date && r.type !== 'off' && normalizeRole(r.role) === targetRole);
+
+      if (idx === -1) {
+        const built = buildDayRecord({
+          date,
+          role: targetRole,
+          trips: incomingTrips,
+          fuelExpenses: incomingFuels
+        });
+        return [built, ...records];
+      }
+
+      const existing = records[idx];
+      const existingTrips = Array.isArray(existing.trips) ? existing.trips : [];
+      const existingFuels = getRecordFuelList(existing, targetRole);
+
+      const merged = buildDayRecord({
+        date,
+        role: targetRole,
+        trips: [...existingTrips, ...(incomingTrips || [])],
+        fuelExpenses: targetRole === 'driver' ? [...existingFuels, ...(incomingFuels || [])] : []
+      });
+
+      const next = [...records];
+      next[idx] = merged;
+      return next;
     }
 
     function defaultData() {
       return {
         currentDate: getTodayISO(),
         role: 'loader',
-        vehicle: 'company',
         activeDay: null,
         records: [],
         updatedAt: Date.now()
       };
     }
 
+    function normalizeIncomingData(rawData) {
+      const role = normalizeRole(rawData?.role);
+      const activeDay = rawData?.activeDay
+        ? {
+            date: rawData.activeDay.date || getTodayISO(),
+            role: normalizeRole(rawData.activeDay.role || role),
+            rate: getRate(rawData.activeDay.role || role),
+            trips: Array.isArray(rawData.activeDay.trips) ? rawData.activeDay.trips : [],
+            fuelExpenses: Array.isArray(rawData.activeDay.fuelExpenses) ? rawData.activeDay.fuelExpenses : []
+          }
+        : null;
+
+      return {
+        currentDate: rawData?.currentDate || getTodayISO(),
+        role,
+        activeDay,
+        records: Array.isArray(rawData?.records) ? rawData.records : [],
+        updatedAt: rawData?.updatedAt || Date.now()
+      };
+    }
+
     function getDisplayDate(data) {
-      return (data.activeDay && data.activeDay.date) ? data.activeDay.date : getTodayISO();
+      return data.activeDay?.date || getTodayISO();
     }
 
     let appStore = loadStore();
     let selectedMonth = getTodayISO().slice(0, 7);
     let rangeState = initRangeState(selectedMonth);
-    let lastDeletedRecord = null;
+
+    let undoStack = [];
+    let undoStackExpiresAt = 0;
+    let undoExpireTimer = null;
 
     let pastRole = appStore.data.role;
-    let pastVehicle = 'company';
     let pastTripAmounts = [''];
     let pastFuelItems = [{ title: '', amount: '' }];
 
-    let editingOriginalDate = null;
+    let editingTargetKey = null;
     let editRole = 'loader';
-    let editVehicle = 'company';
     let editTripAmounts = [''];
     let editFuelItems = [];
+
+    function setToastVariant(el, tone) {
+      el.classList.remove('toast--undo', 'toast--warn', 'toast--success', 'toast--danger');
+      if (tone) el.classList.add(`toast--${tone}`);
+    }
+
+    function clearUndoStack() {
+      clearTimeout(undoExpireTimer);
+      undoExpireTimer = null;
+      undoStack = [];
+      undoStackExpiresAt = 0;
+      hideUndoToast();
+    }
+
+    function checkUndoStackExpired() {
+      if (undoStack.length > 0 && Date.now() >= undoStackExpiresAt) {
+        clearUndoStack();
+        return true;
+      }
+      return false;
+    }
+
+    function refreshUndoStackWindow() {
+      clearTimeout(undoExpireTimer);
+      if (undoStack.length === 0) {
+        undoStackExpiresAt = 0;
+        hideUndoToast();
+        return;
+      }
+      undoStackExpiresAt = Date.now() + UNDO_DURATION_MS;
+      renderUndoToast();
+      undoExpireTimer = setTimeout(() => {
+        clearUndoStack();
+      }, UNDO_DURATION_MS);
+    }
+
+    function pushUndoDeletion(record, index) {
+      checkUndoStackExpired();
+      undoStack.push({
+        id: uid(),
+        record: JSON.parse(JSON.stringify(record)),
+        index
+      });
+      refreshUndoStackWindow();
+    }
+
+    function undoLastDeletion() {
+      if (checkUndoStackExpired()) {
+        showToast('Время отмены истекло', 'warn');
+        return;
+      }
+      const item = undoStack.pop();
+      if (!item) {
+        clearUndoStack();
+        return;
+      }
+
+      const hasMoreInStack = undoStack.length > 0;
+      const records = appStore.data.records;
+      const targetKey = getRecordKey(item.record);
+      const existingIdx = records.findIndex(r => getRecordKey(r) === targetKey);
+      if (existingIdx === -1) {
+        const insertIdx = Math.max(0, Math.min(item.index, records.length));
+        records.splice(insertIdx, 0, item.record);
+      } else {
+        records[existingIdx] = item.record;
+      }
+
+      persistAndSync();
+      render();
+
+      if (hasMoreInStack) {
+        refreshUndoStackWindow();
+        showToast(`Восстановлено · ${getRoleLabel(item.record.role)}`, 'success');
+      } else {
+        clearUndoStack();
+        showToast(`Восстановлено · ${getRoleLabel(item.record.role)}`, 'success');
+      }
+    }
+
+    function renderUndoToast() {
+      const top = undoStack[undoStack.length - 1];
+      if (!top) {
+        hideUndoToast();
+        return;
+      }
+
+      const el = document.getElementById('toast-undo');
+      el.innerHTML = '';
+      setToastVariant(el, 'undo');
+
+      const msgSpan = document.createElement('span');
+      msgSpan.className = 'toast-text';
+      msgSpan.textContent = `Удалено · ${getRoleLabel(top.record.role)}`;
+      el.appendChild(msgSpan);
+
+      if (undoStack.length > 1) {
+        const badge = document.createElement('span');
+        badge.className = 'toast-badge';
+        badge.textContent = `${undoStack.length}`;
+        el.appendChild(badge);
+      }
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'toast-undo';
+      btn.textContent = 'Отменить';
+      btn.onclick = (e) => {
+        e.stopPropagation();
+        undoLastDeletion();
+      };
+      el.appendChild(btn);
+
+      el.classList.add('show');
+    }
+
+    function hideUndoToast() {
+      const el = document.getElementById('toast-undo');
+      if (el) el.classList.remove('show');
+    }
 
     function initQuickFuelDate() {
       const el = document.getElementById('quick-fuel-date');
@@ -2077,25 +2331,21 @@
       });
     }
 
-    function selectProfile(role) {
-      const norm = normalizeProfile(role);
-      const newRate = getRateForProfile(norm.role);
-      appStore.data.role = norm.role;
-      appStore.data.vehicle = 'company';
+    function selectRole(role) {
+      const safeRole = normalizeRole(role);
+      const newRate = getRate(safeRole);
+      appStore.data.role = safeRole;
 
       if (appStore.data.activeDay) {
-        appStore.data.activeDay.role = norm.role;
-        appStore.data.activeDay.vehicle = 'company';
+        appStore.data.activeDay.role = safeRole;
         appStore.data.activeDay.rate = newRate;
         appStore.data.activeDay.trips = (appStore.data.activeDay.trips || []).map(t => ({
           ...t,
           earn: calcCut(t.amount, newRate)
         }));
-        if (norm.role !== 'driver') {
-          appStore.data.activeDay.fuelExpenses = [];
-        } else if (!Array.isArray(appStore.data.activeDay.fuelExpenses)) {
-          appStore.data.activeDay.fuelExpenses = [];
-        }
+        appStore.data.activeDay.fuelExpenses = safeRole === 'driver' && Array.isArray(appStore.data.activeDay.fuelExpenses)
+          ? appStore.data.activeDay.fuelExpenses
+          : [];
       }
 
       closeAllDropdowns();
@@ -2151,7 +2401,7 @@
       rangeState = initRangeState(selectedMonth);
       syncRangeInputs();
       render();
-      showToast('Период сброшен на выбранный месяц');
+      showToast('Период сброшен');
     }
 
     function loadStore() {
@@ -2159,28 +2409,10 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          const inferred = inferProfileFromRate(parsed.data?.defaultRate);
-          const norm = normalizeProfile(parsed.data?.role || inferred.role);
-          const activeDay = parsed.data?.activeDay
-            ? {
-                ...parsed.data.activeDay,
-                vehicle: 'company',
-                fuelExpenses: Array.isArray(parsed.data.activeDay.fuelExpenses)
-                  ? parsed.data.activeDay.fuelExpenses
-                  : []
-              }
-            : null;
           return {
             username: parsed.username || null,
             theme: parsed.theme || 'dark',
-            data: {
-              currentDate: parsed.data?.currentDate || getTodayISO(),
-              role: norm.role,
-              vehicle: 'company',
-              activeDay,
-              records: Array.isArray(parsed.data?.records) ? parsed.data.records : [],
-              updatedAt: parsed.data?.updatedAt || Date.now()
-            }
+            data: normalizeIncomingData(parsed.data)
           };
         }
       } catch (e) {
@@ -2218,7 +2450,7 @@
         setSyncBadge('ok', `@${appStore.username} · D1`);
       } catch (e) {
         setSyncBadge('warn', `@${appStore.username} · локально`);
-        if (showMsgOnFail) showToast('Нет связи с облаком, сохранено локально');
+        if (showMsgOnFail) showToast('Нет связи с облаком', 'warn');
       }
     }
 
@@ -2229,16 +2461,14 @@
       sub.textContent = text;
       if (modalStatus) modalStatus.textContent = `Статус: ${text}`;
 
-      if (mode === 'ok') {
-        dot.style.background = 'var(--success)';
-        dot.style.boxShadow = '0 0 8px var(--success)';
-      } else if (mode === 'syncing') {
-        dot.style.background = 'var(--primary)';
-        dot.style.boxShadow = '0 0 8px var(--primary)';
-      } else {
-        dot.style.background = 'var(--warning)';
-        dot.style.boxShadow = '0 0 8px var(--warning)';
-      }
+      const colorMap = {
+        ok: 'var(--success)',
+        syncing: 'var(--primary)',
+        warn: 'var(--warning)'
+      };
+      const c = colorMap[mode] || 'var(--warning)';
+      dot.style.background = c;
+      dot.style.boxShadow = `0 0 8px ${c}`;
     }
 
     function updateSyncIndicator() {
@@ -2249,29 +2479,23 @@
       }
     }
 
-    function showToast(msg, undoCallback = null) {
-      const el = document.getElementById('toast');
+    function showToast(msg, tone = 'warn') {
+      checkUndoStackExpired();
+
+      const el = document.getElementById('toast-top');
       el.innerHTML = '';
+      setToastVariant(el, tone);
+
       const span = document.createElement('span');
+      span.className = 'toast-text';
       span.textContent = msg;
       el.appendChild(span);
 
-      if (undoCallback) {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'toast-undo';
-        btn.textContent = 'Отменить';
-        btn.onclick = () => {
-          el.classList.remove('show');
-          clearTimeout(el._timer);
-          undoCallback();
-        };
-        el.appendChild(btn);
-      }
-
       el.classList.add('show');
       clearTimeout(el._timer);
-      el._timer = setTimeout(() => el.classList.remove('show'), undoCallback ? 4200 : 2500);
+      el._timer = setTimeout(() => {
+        el.classList.remove('show');
+      }, 2000);
     }
 
     function applyTheme() {
@@ -2288,7 +2512,6 @@
       applyTheme();
     });
 
-    /* Аккаунт */
     function openAccountModal() {
       const loggedIn = Boolean(appStore.username);
       document.getElementById('logged-out-box').style.display = loggedIn ? 'none' : 'block';
@@ -2305,7 +2528,7 @@
       const password = document.getElementById('auth-password').value;
 
       if (!username || !password) {
-        showToast('Введите логин и пароль');
+        showToast('Введите логин и пароль', 'warn');
         return;
       }
 
@@ -2318,7 +2541,7 @@
         });
         const out = await res.json();
         if (!res.ok) {
-          showToast(out.error || 'Ошибка входа');
+          showToast(out.error || 'Ошибка входа', 'danger');
           return;
         }
 
@@ -2329,20 +2552,14 @@
         appStore.username = out.user.username;
 
         if (out.state && Array.isArray(out.state.records)) {
-          const inferred = inferProfileFromRate(out.state.defaultRate);
-          const norm = normalizeProfile(out.state.role || inferred.role);
-          appStore.data = {
-            ...defaultData(),
-            ...out.state,
-            role: norm.role,
-            vehicle: 'company'
-          };
+          appStore.data = normalizeIncomingData(out.state);
         } else if (localHasRecords) {
           await persistAndSync(false);
         } else {
           appStore.data = defaultData();
         }
 
+        clearUndoStack();
         selectedMonth = getTodayISO().slice(0, 7);
         rangeState = initRangeState(selectedMonth);
         syncRangeInputs();
@@ -2352,15 +2569,16 @@
         updateAccountButton();
         updateSyncIndicator();
         render();
-        showToast(mode === 'register' ? `Аккаунт @${appStore.username} создан` : `Вход выполнен: @${appStore.username}`);
+        showToast(mode === 'register' ? `@${appStore.username} создан` : `Вход: @${appStore.username}`, 'success');
       } catch (e) {
-        showToast('Не удалось связаться с сервером');
+        showToast('Нет связи с сервером', 'danger');
       }
     }
 
     function logoutAccount() {
       appStore.username = null;
       appStore.data = defaultData();
+      clearUndoStack();
       selectedMonth = getTodayISO().slice(0, 7);
       rangeState = initRangeState(selectedMonth);
       syncRangeInputs();
@@ -2369,7 +2587,7 @@
       updateSyncIndicator();
       closeModal('account-modal');
       render();
-      showToast('Вы вышли из аккаунта');
+      showToast('Выход выполнен', 'warn');
     }
 
     async function syncNow(showToastFlag = true) {
@@ -2382,29 +2600,22 @@
           const cloudTs = out.state.updatedAt || 0;
           const localTs = appStore.data.updatedAt || 0;
           if (cloudTs > localTs) {
-            const inferred = inferProfileFromRate(out.state.defaultRate);
-            const norm = normalizeProfile(out.state.role || inferred.role);
-            appStore.data = {
-              ...defaultData(),
-              ...out.state,
-              role: norm.role,
-              vehicle: 'company'
-            };
+            appStore.data = normalizeIncomingData(out.state);
             selectedMonth = getTodayISO().slice(0, 7);
             rangeState = initRangeState(selectedMonth);
             syncRangeInputs();
             saveLocalOnly();
             render();
-            if (showToastFlag) showToast('Данные обновлены из облака');
+            if (showToastFlag) showToast('Обновлено из облака', 'success');
             updateSyncIndicator();
             return;
           }
         }
         await persistAndSync(showToastFlag);
-        if (showToastFlag) showToast('Данные синхронизированы с D1');
+        if (showToastFlag) showToast('Синхронизировано с D1', 'success');
       } catch (e) {
         updateSyncIndicator();
-        if (showToastFlag) showToast('Ошибка синхронизации');
+        if (showToastFlag) showToast('Ошибка синхронизации', 'danger');
       }
     }
 
@@ -2413,37 +2624,31 @@
       btn.textContent = appStore.username ? `👤 @${appStore.username}` : '👤 Войти';
     }
 
-    /* Рабочий день */
     function startDay() {
       closeAllDropdowns();
       const todayISO = getTodayISO();
-      const norm = normalizeProfile(appStore.data.role);
-      const chosenRate = getRateForProfile(norm.role);
+      const role = normalizeRole(appStore.data.role);
+      const chosenRate = getRate(role);
 
       appStore.data.currentDate = todayISO;
       appStore.data.activeDay = {
         date: todayISO,
-        role: norm.role,
-        vehicle: 'company',
+        role,
         rate: chosenRate,
         trips: [],
         fuelExpenses: []
       };
       selectedMonth = todayISO.slice(0, 7);
-      const quickDateEl = document.getElementById('quick-fuel-date');
-      if (quickDateEl) quickDateEl.value = todayISO;
+      initQuickFuelDate();
       persistAndSync();
       render();
-      showToast(`Смена открыта · ${chosenRate}%`);
+      showToast(`Смена открыта · ${getRoleLabel(role)} ${chosenRate}%`, 'success');
     }
 
     function updateCutPreview() {
-      const active = appStore.data.activeDay;
-      const rate = active
-        ? getRateForProfile(active.role || appStore.data.role)
-        : getRateForProfile(appStore.data.role);
+      const role = normalizeRole(appStore.data.activeDay?.role || appStore.data.role);
       const val = parseFloat(document.getElementById('trip-amount').value);
-      document.getElementById('cut-preview').textContent = formatMoney(val > 0 ? calcCut(val, rate) : 0);
+      document.getElementById('cut-preview').textContent = formatMoney(val > 0 ? calcCut(val, getRate(role)) : 0);
     }
 
     function addTrip() {
@@ -2452,18 +2657,17 @@
       const input = document.getElementById('trip-amount');
       const amount = parseFloat(input.value);
       if (!amount || amount <= 0) {
-        showToast('Введите стоимость рейса');
+        showToast('Введите стоимость рейса', 'warn');
         input.focus();
         return;
       }
-      const rate = getRateForProfile(active.role || appStore.data.role);
-      const earn = calcCut(amount, rate);
-      active.trips.push({ id: Date.now() + Math.random(), amount, earn });
+      const earn = calcCut(amount, getRate(active.role || appStore.data.role));
+      active.trips.push({ id: uid(), amount, earn });
       input.value = '';
       document.getElementById('cut-preview').textContent = '0\u00A0₽';
       persistAndSync();
       render();
-      showToast(`Добавлен рейс (+${formatMoney(earn)})`);
+      showToast(`+${formatMoney(earn)}`, 'success');
     }
 
     function removeActiveTrip(id) {
@@ -2471,13 +2675,13 @@
       appStore.data.activeDay.trips = appStore.data.activeDay.trips.filter(t => t.id !== id);
       persistAndSync();
       render();
+      showToast('Рейс удалён', 'danger');
     }
 
-    /* Расходы ГСМ */
     function addStandaloneFuelExpense() {
-      const norm = normalizeProfile(appStore.data.role);
-      if (norm.role !== 'driver') {
-        showToast('Расходы ГСМ доступны только для водителей');
+      const role = normalizeRole(appStore.data.role);
+      if (role !== 'driver') {
+        showToast('ГСМ доступно только водителю', 'warn');
         return;
       }
 
@@ -2490,54 +2694,18 @@
       const amount = parseFloat(amountInput.value);
 
       if (!amount || amount <= 0) {
-        showToast('Введите сумму расхода ГСМ');
+        showToast('Введите сумму ГСМ', 'warn');
         amountInput.focus();
         return;
       }
 
-      const newFuelEntry = { id: Date.now() + Math.random(), title, amount: roundMoney(amount) };
+      const newFuelEntry = { id: uid(), title, amount: roundMoney(amount) };
 
-      if (appStore.data.activeDay && appStore.data.activeDay.date === dateVal) {
-        if (!Array.isArray(appStore.data.activeDay.fuelExpenses)) appStore.data.activeDay.fuelExpenses = [];
+      if (appStore.data.activeDay && appStore.data.activeDay.date === dateVal && normalizeRole(appStore.data.activeDay.role) === 'driver') {
+        appStore.data.activeDay.fuelExpenses = appStore.data.activeDay.fuelExpenses || [];
         appStore.data.activeDay.fuelExpenses.push(newFuelEntry);
       } else {
-        const existingIdx = appStore.data.records.findIndex(r => r.date === dateVal && r.type !== 'off');
-        if (existingIdx !== -1) {
-          const rec = appStore.data.records[existingIdx];
-          const existingFuels = Array.isArray(rec.fuelExpenses)
-            ? [...rec.fuelExpenses]
-            : (Number(rec.fuelTotal) > 0
-                ? [{ id: Date.now() + 1, title: 'Расход топлива', amount: roundMoney(rec.fuelTotal) }]
-                : []);
-          existingFuels.push(newFuelEntry);
-          const fuelTotal = roundMoney(existingFuels.reduce((s, f) => s + Number(f.amount || 0), 0));
-          const grossCut = Array.isArray(rec.trips) && rec.trips.length > 0
-            ? roundMoney(rec.trips.reduce((s, t) => s + Number(t.earn || 0), 0))
-            : roundMoney(rec.grossCut != null ? rec.grossCut : rec.totalEarn || 0);
-
-          appStore.data.records[existingIdx] = {
-            ...rec,
-            fuelExpenses: existingFuels,
-            fuelTotal,
-            grossCut,
-            totalEarn: roundMoney(grossCut - fuelTotal)
-          };
-        } else {
-          const rate = getRateForProfile(norm.role);
-          appStore.data.records.unshift({
-            date: dateVal,
-            type: 'work',
-            role: norm.role,
-            vehicle: 'company',
-            rate,
-            trips: [],
-            fuelExpenses: [newFuelEntry],
-            fuelTotal: roundMoney(amount),
-            grossCut: 0,
-            totalGross: 0,
-            totalEarn: roundMoney(-amount)
-          });
-        }
+        appStore.data.records = upsertRecordByDateAndRole(appStore.data.records, dateVal, 'driver', [], [newFuelEntry]);
       }
 
       labelInput.value = '';
@@ -2552,7 +2720,7 @@
 
       persistAndSync();
       render();
-      showToast(`ГСМ записан: ${title} −${formatMoney(amount)}`);
+      showToast(`ГСМ −${formatMoney(amount)}`, 'success');
     }
 
     function finishDay() {
@@ -2561,67 +2729,49 @@
       if (!active) return;
 
       const todayISO = getTodayISO();
-      const quickDateEl = document.getElementById('quick-fuel-date');
+      const role = normalizeRole(active.role || appStore.data.role);
+      const hasTrips = Array.isArray(active.trips) && active.trips.length > 0;
+      const hasFuels = role === 'driver' &&
+        Array.isArray(active.fuelExpenses) &&
+        active.fuelExpenses.some(f => Number(f.amount) > 0);
 
-      if (!active.trips || active.trips.length === 0) {
+      if (!hasTrips && !hasFuels) {
         appStore.data.activeDay = null;
         appStore.data.currentDate = todayISO;
-        if (quickDateEl) quickDateEl.value = todayISO;
+        initQuickFuelDate();
         persistAndSync();
         render();
-        showToast('Смена закрыта без рейсов (в историю не записана)');
+        showToast('Смена закрыта без рейсов', 'warn');
         return;
       }
 
       const date = active.date;
-      const norm = normalizeProfile(active.role || appStore.data.role);
-      const rate = getRateForProfile(norm.role);
-      const trips = active.trips.map(t => ({ ...t, earn: calcCut(t.amount, rate) }));
+      const existedBeforeSameRole = appStore.data.records.some(
+        r => r.date === date && r.type !== 'off' && normalizeRole(r.role) === role
+      );
 
-      const prevRecord = appStore.data.records.find(r => r.date === date && r.type !== 'off');
-      const prevFuels = norm.role === 'driver' && prevRecord && Array.isArray(prevRecord.fuelExpenses)
-        ? prevRecord.fuelExpenses
-        : (norm.role === 'driver' && prevRecord && Number(prevRecord.fuelTotal) > 0
-            ? [{ id: Date.now() + 9, title: 'Расход топлива', amount: roundMoney(prevRecord.fuelTotal) }]
-            : []);
-      const activeFuels = norm.role === 'driver' && Array.isArray(active.fuelExpenses)
-        ? active.fuelExpenses.filter(f => Number(f.amount) > 0).map(f => ({
-            id: f.id || Date.now() + Math.random(),
-            title: normalizeFuelTitle(f.title),
-            amount: roundMoney(Number(f.amount))
-          }))
-        : [];
-      const fuelExpenses = norm.role === 'driver' ? [...prevFuels, ...activeFuels] : [];
-      const fuelTotal = roundMoney(fuelExpenses.reduce((s, f) => s + f.amount, 0));
-      const totalGross = roundMoney(trips.reduce((s, t) => s + t.amount, 0));
-      const grossCut = roundMoney(trips.reduce((s, t) => s + t.earn, 0));
-      const totalEarn = roundMoney(grossCut - fuelTotal);
-
-      appStore.data.records = appStore.data.records.filter(r => r.date !== date);
-      appStore.data.records.unshift({
+      appStore.data.records = upsertRecordByDateAndRole(
+        appStore.data.records,
         date,
-        type: 'work',
-        role: norm.role,
-        vehicle: 'company',
-        rate,
-        trips,
-        fuelExpenses,
-        fuelTotal,
-        grossCut,
-        totalGross,
-        totalEarn
-      });
+        role,
+        active.trips || [],
+        role === 'driver' ? (active.fuelExpenses || []) : []
+      );
 
       appStore.data.activeDay = null;
       appStore.data.currentDate = todayISO;
       selectedMonth = date.slice(0, 7);
-      if (quickDateEl) quickDateEl.value = todayISO;
+      initQuickFuelDate();
       persistAndSync();
       render();
-      showToast('Смена сохранена в историю');
+      showToast(
+        existedBeforeSameRole
+          ? `Дополнено · ${getRoleLabel(role)}`
+          : `Сохранено · ${getRoleLabel(role)}`,
+        'success'
+      );
     }
 
-    /* Списки в модалках */
     function renderModalTripRows(containerId, amounts, rate, onChangeFnName, onRemoveFnName) {
       const container = document.getElementById(containerId);
       container.innerHTML = amounts.map((valStr, idx) => {
@@ -2692,16 +2842,8 @@
       }).join('');
     }
 
-    function escapeAttr(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/"/g, '&quot;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;');
-    }
-
     function calcModalSummary(role, tripStrList, fuelList) {
-      const rate = getRateForProfile(role);
+      const rate = getRate(role);
       const grossCut = roundMoney(
         tripStrList.reduce((sum, v) => {
           const num = parseFloat(v);
@@ -2719,28 +2861,22 @@
       return { rate, grossCut, fuelTotal, netEarn: roundMoney(grossCut - fuelTotal) };
     }
 
-    /* Прошлый день */
     function openPastDayModal() {
       closeAllDropdowns();
       const todayISO = getTodayISO();
-      const norm = normalizeProfile(appStore.data.role);
-      pastRole = norm.role;
-      pastVehicle = 'company';
+      pastRole = normalizeRole(appStore.data.role);
       pastTripAmounts = [''];
       pastFuelItems = [{ title: '', amount: '' }];
 
       document.getElementById('past-date-input').value = addDaysISO(todayISO, -1);
       document.getElementById('past-date-input').max = todayISO;
-      document.getElementById('past-role-select').value = `${pastRole}|company`;
+      document.getElementById('past-role-select').value = pastRole;
       renderPastLists();
       document.getElementById('past-day-modal').classList.add('open');
     }
 
     function onPastRoleSelectChange() {
-      const [r] = document.getElementById('past-role-select').value.split('|');
-      const norm = normalizeProfile(r);
-      pastRole = norm.role;
-      pastVehicle = 'company';
+      pastRole = normalizeRole(document.getElementById('past-role-select').value);
       if (pastRole === 'driver' && pastFuelItems.length === 0) {
         pastFuelItems = [{ title: '', amount: '' }];
       }
@@ -2814,7 +2950,7 @@
     }
 
     function renderPastLists() {
-      const rate = getRateForProfile(pastRole);
+      const rate = getRate(pastRole);
       document.getElementById('past-fuel-box').style.display = pastRole === 'driver' ? 'block' : 'none';
       renderModalTripRows('past-trips-list', pastTripAmounts, rate, 'onPastTripInput', 'removePastTripRow');
       if (pastRole === 'driver') {
@@ -2829,53 +2965,30 @@
       const dateVal = document.getElementById('past-date-input').value;
       const todayISO = getTodayISO();
       if (!dateVal || dateVal > todayISO) {
-        showToast('Выберите корректную прошедшую или сегодняшнюю дату');
+        showToast('Выберите корректную дату', 'warn');
         return;
       }
       const validAmounts = pastTripAmounts.map(v => parseFloat(v)).filter(a => Number.isFinite(a) && a > 0);
-      if (validAmounts.length === 0) {
-        showToast('Введите сумму хотя бы одного рейса');
-        return;
-      }
-
-      const role = pastRole;
-      const rate = getRateForProfile(role);
-      const trips = validAmounts.map((amount, idx) => ({
-        id: Date.now() + idx + Math.random(),
-        amount,
-        earn: calcCut(amount, rate)
-      }));
-
-      const fuelExpenses = role === 'driver'
+      const validFuels = pastRole === 'driver'
         ? pastFuelItems
             .filter(item => Number.isFinite(parseFloat(item.amount)) && parseFloat(item.amount) > 0)
-            .map((item, idx) => ({
-              id: Date.now() + 500 + idx + Math.random(),
+            .map(item => ({
+              id: uid(),
               title: normalizeFuelTitle(item.title),
               amount: roundMoney(parseFloat(item.amount))
             }))
         : [];
-      const fuelTotal = roundMoney(fuelExpenses.reduce((s, f) => s + f.amount, 0));
-      const totalGross = roundMoney(trips.reduce((s, t) => s + t.amount, 0));
-      const grossCut = roundMoney(trips.reduce((s, t) => s + t.earn, 0));
-      const totalEarn = roundMoney(grossCut - fuelTotal);
+
+      if (validAmounts.length === 0 && validFuels.length === 0) {
+        showToast('Введите рейс или расход ГСМ', 'warn');
+        return;
+      }
+
+      const role = pastRole;
+      const trips = validAmounts.map(amount => ({ id: uid(), amount }));
 
       appStore.data.role = role;
-      appStore.data.vehicle = 'company';
-      appStore.data.records = appStore.data.records.filter(r => r.date !== dateVal);
-      appStore.data.records.unshift({
-        date: dateVal,
-        type: 'work',
-        role,
-        vehicle: 'company',
-        rate,
-        trips,
-        fuelExpenses,
-        fuelTotal,
-        grossCut,
-        totalGross,
-        totalEarn
-      });
+      appStore.data.records = upsertRecordByDateAndRole(appStore.data.records, dateVal, role, trips, validFuels);
 
       selectedMonth = dateVal.slice(0, 7);
       if (rangeState.preset === 'month') {
@@ -2888,45 +3001,33 @@
       persistAndSync();
       closeModal('past-day-modal');
       render();
-      showToast(`Сохранён день ${formatDateRu(dateVal)} (${formatMoney(totalEarn)})`);
+      showToast(`Сохранено · ${getRoleLabel(role)}`, 'success');
     }
 
-    /* Редактирование */
-    function openEditDayModal(dateStr) {
+    function openEditDayModal(recordKey) {
       closeAllDropdowns();
-      const rec = appStore.data.records.find(r => r.date === dateStr);
+      const rec = appStore.data.records.find(r => getRecordKey(r) === recordKey);
       if (!rec) return;
 
-      editingOriginalDate = dateStr;
-      const inferred = inferProfileFromRate(rec.rate);
-      const norm = normalizeProfile(rec.role || inferred.role);
-      editRole = norm.role;
-      editVehicle = 'company';
+      editingTargetKey = recordKey;
+      editRole = normalizeRole(rec.role);
 
       document.getElementById('edit-date-input').value = rec.date;
       document.getElementById('edit-date-input').max = getTodayISO();
-      document.getElementById('edit-role-select').value = `${editRole}|company`;
+      document.getElementById('edit-role-select').value = editRole;
 
       const trips = Array.isArray(rec.trips) ? rec.trips : [];
       editTripAmounts = trips.length > 0 ? trips.map(t => String(t.amount)) : [''];
-
-      if (editRole === 'driver' && Array.isArray(rec.fuelExpenses) && rec.fuelExpenses.length > 0) {
-        editFuelItems = rec.fuelExpenses.map(f => ({ title: f.title || 'Расход топлива', amount: String(f.amount) }));
-      } else if (editRole === 'driver' && Number(rec.fuelTotal) > 0) {
-        editFuelItems = [{ title: 'Расход топлива', amount: String(rec.fuelTotal) }];
-      } else {
-        editFuelItems = [];
-      }
+      editFuelItems = editRole === 'driver'
+        ? getRecordFuelList(rec, 'driver').map(f => ({ title: f.title || 'Расход топлива', amount: String(f.amount) }))
+        : [];
 
       renderEditLists();
       document.getElementById('edit-day-modal').classList.add('open');
     }
 
     function onEditRoleSelectChange() {
-      const [r] = document.getElementById('edit-role-select').value.split('|');
-      const norm = normalizeProfile(r);
-      editRole = norm.role;
-      editVehicle = 'company';
+      editRole = normalizeRole(document.getElementById('edit-role-select').value);
       renderEditLists();
     }
 
@@ -2997,7 +3098,7 @@
     }
 
     function renderEditLists() {
-      const rate = getRateForProfile(editRole);
+      const rate = getRate(editRole);
       document.getElementById('edit-fuel-box').style.display = editRole === 'driver' ? 'block' : 'none';
       renderModalTripRows('edit-trips-list', editTripAmounts, rate, 'onEditTripInput', 'removeEditTripRow');
       if (editRole === 'driver') {
@@ -3009,54 +3110,49 @@
     }
 
     function saveEditedDay() {
-      if (!editingOriginalDate) return;
+      if (!editingTargetKey) return;
       const newDate = document.getElementById('edit-date-input').value;
       if (!newDate || newDate > getTodayISO()) {
-        showToast('Выберите корректную дату');
+        showToast('Выберите корректную дату', 'warn');
         return;
       }
       const validAmounts = editTripAmounts.map(v => parseFloat(v)).filter(a => Number.isFinite(a) && a > 0);
       const validFuels = editRole === 'driver'
         ? editFuelItems
             .filter(item => Number.isFinite(parseFloat(item.amount)) && parseFloat(item.amount) > 0)
-            .map((item, idx) => ({
-              id: Date.now() + 500 + idx + Math.random(),
+            .map(item => ({
+              id: uid(),
               title: normalizeFuelTitle(item.title),
               amount: roundMoney(parseFloat(item.amount))
             }))
         : [];
 
       if (validAmounts.length === 0 && validFuels.length === 0) {
-        showToast('Укажите рейс или расход ГСМ');
+        showToast('Укажите рейс или расход ГСМ', 'warn');
         return;
       }
 
-      const rate = getRateForProfile(editRole);
-      const trips = validAmounts.map((amount, idx) => ({
-        id: Date.now() + idx + Math.random(),
-        amount,
-        earn: calcCut(amount, rate)
-      }));
-
-      const fuelTotal = roundMoney(validFuels.reduce((s, f) => s + f.amount, 0));
-      const totalGross = roundMoney(trips.reduce((s, t) => s + t.amount, 0));
-      const grossCut = roundMoney(trips.reduce((s, t) => s + t.earn, 0));
-      const totalEarn = roundMoney(grossCut - fuelTotal);
-
-      appStore.data.records = appStore.data.records.filter(r => r.date !== editingOriginalDate && r.date !== newDate);
-      appStore.data.records.unshift({
+      const editedRecord = buildDayRecord({
         date: newDate,
-        type: 'work',
         role: editRole,
-        vehicle: 'company',
-        rate,
-        trips,
-        fuelExpenses: validFuels,
-        fuelTotal,
-        grossCut,
-        totalGross,
-        totalEarn
+        trips: validAmounts.map(amount => ({ id: uid(), amount })),
+        fuelExpenses: validFuels
       });
+
+      const withoutOriginal = appStore.data.records.filter(r => getRecordKey(r) !== editingTargetKey);
+      const targetKey = getRecordKey(editedRecord);
+
+      if (withoutOriginal.some(r => r.type !== 'off' && getRecordKey(r) === targetKey)) {
+        appStore.data.records = upsertRecordByDateAndRole(
+          withoutOriginal,
+          newDate,
+          editRole,
+          editedRecord.trips,
+          editedRecord.fuelExpenses
+        );
+      } else {
+        appStore.data.records = [editedRecord, ...withoutOriginal];
+      }
 
       selectedMonth = newDate.slice(0, 7);
       if (rangeState.preset === 'month') {
@@ -3066,28 +3162,21 @@
         syncRangeInputs();
       }
 
-      editingOriginalDate = null;
+      editingTargetKey = null;
       persistAndSync();
       closeModal('edit-day-modal');
       render();
-      showToast(`День обновлён (${formatDateRu(newDate)})`);
+      showToast(`Обновлено · ${getRoleLabel(editRole)}`, 'success');
     }
 
-    function deleteHistoryRecord(date) {
-      const target = appStore.data.records.find(r => r.date === date);
-      if (!target) return;
-      lastDeletedRecord = target;
-      appStore.data.records = appStore.data.records.filter(r => r.date !== date);
+    function deleteHistoryRecord(recordKey) {
+      const idx = appStore.data.records.findIndex(r => getRecordKey(r) === recordKey);
+      if (idx === -1) return;
+      const target = appStore.data.records[idx];
+      appStore.data.records.splice(idx, 1);
       persistAndSync();
       render();
-      showToast(`Удалена запись за ${formatDateRu(date)}`, () => {
-        if (!lastDeletedRecord) return;
-        appStore.data.records.unshift(lastDeletedRecord);
-        lastDeletedRecord = null;
-        persistAndSync();
-        render();
-        showToast('Запись восстановлена');
-      });
+      pushUndoDeletion(target, idx);
     }
 
     function changeMonth(delta) {
@@ -3127,12 +3216,11 @@
 
       records.forEach(r => {
         if (!inRange(r.date) || r.type === 'off') return;
-        const inferred = inferProfileFromRate(r.rate);
-        const recRole = r.role === 'driver' ? 'driver' : (r.role === 'loader' ? 'loader' : inferred.role);
+        const recRole = normalizeRole(r.role);
         const rTrips = r.trips ? r.trips.length : 0;
         const rGrossCut = Array.isArray(r.trips) && r.trips.length > 0
           ? roundMoney(r.trips.reduce((s, t) => s + (Number(t.earn) || 0), 0))
-          : roundMoney(r.grossCut != null ? r.grossCut : (r.totalEarn || 0));
+          : roundMoney(r.grossCut ?? r.totalEarn ?? 0);
         const rFuel = getRecordFuelTotal(r, recRole);
         const rNet = roundMoney(rGrossCut - rFuel);
 
@@ -3144,7 +3232,7 @@
       });
 
       if (activeDay && inRange(activeDay.date) && ((activeDay.trips && activeDay.trips.length > 0) || (activeDay.fuelExpenses && activeDay.fuelExpenses.length > 0))) {
-        const activeRole = activeDay.role === 'driver' ? 'driver' : 'loader';
+        const activeRole = normalizeRole(activeDay.role);
         const activeGrossCut = roundMoney((activeDay.trips || []).reduce((s, t) => s + t.earn, 0));
         const activeFuel = activeRole === 'driver'
           ? roundMoney((activeDay.fuelExpenses || []).reduce((s, f) => s + f.amount, 0))
@@ -3170,20 +3258,17 @@
       document.getElementById('current-date-display').textContent = formatDateRu(activeDate);
       document.getElementById('current-weekday-display').textContent = formatWeekdayRu(activeDate);
 
-      const savedNorm = normalizeProfile(d.role);
-      const currentNorm = d.activeDay
-        ? normalizeProfile(d.activeDay.role || savedNorm.role)
-        : savedNorm;
-      const currentRate = getRateForProfile(currentNorm.role);
+      const currentRole = normalizeRole(d.activeDay?.role || d.role);
+      const currentRate = getRate(currentRole);
 
       document.getElementById('role-caption').textContent = d.activeDay
         ? 'Роль и ставка в текущей смене'
         : 'Роль и ставка перед стартом смены';
-      document.getElementById('role-label').textContent = getProfileLabel(currentNorm.role);
+      document.getElementById('role-label').textContent = getRoleLabel(currentRole);
       document.getElementById('rate-badge').textContent = `${currentRate}%`;
-      syncDropdownActiveStates(currentNorm.role);
+      syncDropdownActiveStates(currentRole);
 
-      document.getElementById('standalone-fuel-card').style.display = currentNorm.role === 'driver' ? 'block' : 'none';
+      document.getElementById('standalone-fuel-card').style.display = currentRole === 'driver' ? 'block' : 'none';
 
       const statusEl = document.getElementById('shift-status');
       const idleBox = document.getElementById('idle-controls');
@@ -3204,8 +3289,8 @@
         document.getElementById('active-trips-count').textContent = trips.length;
 
         const grossCut = roundMoney(trips.reduce((sum, t) => sum + t.earn, 0));
-        const fuelList = currentNorm.role === 'driver' && Array.isArray(d.activeDay.fuelExpenses) ? d.activeDay.fuelExpenses : [];
-        const fuelTotal = currentNorm.role === 'driver' ? roundMoney(fuelList.reduce((sum, f) => sum + f.amount, 0)) : 0;
+        const fuelList = currentRole === 'driver' && Array.isArray(d.activeDay.fuelExpenses) ? d.activeDay.fuelExpenses : [];
+        const fuelTotal = currentRole === 'driver' ? roundMoney(fuelList.reduce((sum, f) => sum + f.amount, 0)) : 0;
         const netDayEarn = roundMoney(grossCut - fuelTotal);
 
         document.getElementById('active-day-earn').textContent = formatMoney(netDayEarn);
@@ -3272,8 +3357,14 @@
         : `${rStats.shifts} смен · ${rStats.trips} рейсов · оборот ${formatMoney(rStats.gross)}`;
       document.getElementById('range-avg').textContent = formatMoney(rStats.avgPerShift);
 
-      const workRecords = d.records.filter(r => r.type !== 'off');
-      const sortedRecords = [...workRecords].sort((a, b) => b.date.localeCompare(a.date));
+      const sortedRecords = [...d.records]
+        .filter(r => r.type !== 'off')
+        .sort((a, b) => {
+          const dateCmp = b.date.localeCompare(a.date);
+          if (dateCmp !== 0) return dateCmp;
+          return normalizeRole(a.role) === 'loader' ? -1 : 1;
+        });
+
       document.getElementById('history-count').textContent = `${sortedRecords.length} записей`;
       const historyEl = document.getElementById('history-list');
 
@@ -3281,12 +3372,13 @@
         historyEl.innerHTML = '<div class="empty-note">Архив пока пуст. Начните смену или добавьте прошлый день.</div>';
       } else {
         historyEl.innerHTML = sortedRecords.map(rec => {
-          const inferred = inferProfileFromRate(rec.rate);
-          const recNorm = normalizeProfile(rec.role || inferred.role);
-          const recRate = rec.rate != null ? Number(rec.rate) : getRateForProfile(recNorm.role);
-          const roleBadge = getProfileLabel(recNorm.role);
-          const recFuel = getRecordFuelTotal(rec, recNorm.role);
-          const recNet = getRecordNetEarn(rec, recNorm.role);
+          const recRole = normalizeRole(rec.role);
+          const recRate = rec.rate != null ? Number(rec.rate) : getRate(recRole);
+          const roleBadge = getRoleLabel(recRole);
+          const recKey = escapeAttr(getRecordKey(rec));
+          const fuelItems = getRecordFuelList(rec, recRole);
+          const recFuel = getRecordFuelTotal(rec, recRole);
+          const recNet = getRecordNetEarn(rec, recRole);
 
           const tripRows = (rec.trips || []).map((t, i) => `
             <div class="history-trip-row">
@@ -3298,9 +3390,6 @@
             </div>
           `).join('');
 
-          const fuelItems = recNorm.role === 'driver' && Array.isArray(rec.fuelExpenses)
-            ? rec.fuelExpenses.filter(f => Number(f.amount) > 0)
-            : (recNorm.role === 'driver' && recFuel > 0 ? [{ title: 'Расход топлива', amount: recFuel }] : []);
           const fuelRows = fuelItems.map((f, i) => `
             <div class="history-trip-row fuel-row">
               <div class="history-trip-left">
@@ -3324,8 +3413,8 @@
               </div>
               <div class="history-trips">${tripRows}${fuelRows}</div>
               <div class="history-actions">
-                <button class="tiny-btn edit-btn" type="button" onclick="openEditDayModal('${rec.date}')">Изменить</button>
-                <button class="tiny-btn del-btn" type="button" onclick="deleteHistoryRecord('${rec.date}')">Удалить</button>
+                <button class="tiny-btn edit-btn" type="button" onclick="openEditDayModal('${recKey}')">Изменить</button>
+                <button class="tiny-btn del-btn" type="button" onclick="deleteHistoryRecord('${recKey}')">Удалить</button>
               </div>
             </div>
           `;
