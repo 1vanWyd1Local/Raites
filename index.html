@@ -3,56 +3,72 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#1d2228" id="meta-theme-color" />
+  <meta name="theme-color" content="#090b0f" id="meta-theme-color" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Учёт рейсов" />
-  <title>Учёт рейсов</title>
+  <meta name="apple-mobile-web-app-title" content="Рейсы · Pro" />
+  <title>Учёт рейсов · Pro 2026</title>
   <style>
     :root {
-      --bg: #f1f3f6;
-      --surface: #ffffff;
-      --surface-2: #f6f7f9;
-      --surface-3: #eaedf2;
-      --text: #181c22;
-      --text-muted: #5e6773;
-      --border: #dfe3ea;
-      --primary: #f6c300;
-      --primary-hover: #e2b200;
-      --primary-text: #161a1e;
-      --primary-soft: rgba(246, 195, 0, 0.16);
-      --accent-dark: #1d2228;
-      --success: #15803d;
-      --success-soft: rgba(21, 128, 61, 0.12);
-      --warning: #b45309;
+      --bg: #eef1f6;
+      --bg-mesh-1: rgba(245, 184, 0, 0.14);
+      --bg-mesh-2: rgba(16, 185, 129, 0.08);
+      --surface: rgba(255, 255, 255, 0.88);
+      --surface-solid: #ffffff;
+      --surface-2: #f4f6fa;
+      --surface-3: #e8ecf3;
+      --text: #0f131a;
+      --text-muted: #5a6475;
+      --border: rgba(15, 19, 26, 0.09);
+      --border-strong: rgba(15, 19, 26, 0.16);
+      --highlight-edge: rgba(255, 255, 255, 0.9);
+      --primary: #f5b800;
+      --primary-bright: #ffd026;
+      --primary-hover: #e0a600;
+      --primary-text: #111419;
+      --primary-soft: rgba(245, 184, 0, 0.15);
+      --primary-glow: rgba(245, 184, 0, 0.28);
+      --accent-dark: #11151d;
+      --success: #10b981;
+      --success-text: #047857;
+      --success-soft: rgba(16, 185, 129, 0.13);
+      --warning: #d97706;
       --warning-soft: rgba(217, 119, 6, 0.14);
-      --danger: #b91c1c;
-      --danger-soft: rgba(185, 28, 28, 0.12);
-      --shadow: 0 2px 10px rgba(24, 28, 34, 0.05);
-      --radius: 18px;
-      --radius-sm: 12px;
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.12);
+      --shadow: 0 10px 30px -10px rgba(15, 19, 26, 0.08);
+      --radius: 24px;
+      --radius-sm: 15px;
     }
 
     [data-theme="dark"] {
-      --bg: #11151a;
-      --surface: #1b2026;
-      --surface-2: #222830;
-      --surface-3: #2b323c;
-      --text: #f3f5f8;
-      --text-muted: #98a2b0;
-      --border: #2f3742;
+      --bg: #080a0e;
+      --bg-mesh-1: rgba(247, 198, 0, 0.09);
+      --bg-mesh-2: rgba(16, 185, 129, 0.06);
+      --surface: rgba(19, 23, 31, 0.84);
+      --surface-solid: #141821;
+      --surface-2: #1a202c;
+      --surface-3: #232b3b;
+      --text: #f4f7fb;
+      --text-muted: #8b96a8;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.15);
+      --highlight-edge: rgba(255, 255, 255, 0.07);
       --primary: #f7c600;
-      --primary-hover: #e0b200;
-      --primary-text: #13171c;
-      --primary-soft: rgba(247, 198, 0, 0.14);
-      --accent-dark: #11151a;
+      --primary-bright: #ffe047;
+      --primary-hover: #e5b700;
+      --primary-text: #0c0e13;
+      --primary-soft: rgba(247, 198, 0, 0.13);
+      --primary-glow: rgba(247, 198, 0, 0.22);
+      --accent-dark: #0a0d12;
       --success: #22c55e;
+      --success-text: #4ade80;
       --success-soft: rgba(34, 197, 94, 0.14);
       --warning: #fbbf24;
       --warning-soft: rgba(251, 191, 36, 0.14);
       --danger: #f87171;
       --danger-soft: rgba(248, 113, 113, 0.14);
-      --shadow: 0 6px 24px rgba(0, 0, 0, 0.32);
+      --shadow: 0 18px 42px -12px rgba(0, 0, 0, 0.55);
     }
 
     * {
@@ -62,24 +78,37 @@
 
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
-      background: var(--bg);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 12% 0%, var(--bg-mesh-1), transparent 42%),
+        radial-gradient(circle at 92% 18%, var(--bg-mesh-2), transparent 38%);
+      background-attachment: fixed;
       color: var(--text);
       padding-top: env(safe-area-inset-top, 10px);
-      padding-bottom: calc(env(safe-area-inset-bottom, 16px) + 28px);
-      line-height: 1.4;
+      padding-bottom: calc(env(safe-area-inset-bottom, 16px) + 34px);
+      line-height: 1.45;
       font-variant-numeric: tabular-nums;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
     .app {
-      max-width: 520px;
+      max-width: 540px;
       margin: 0 auto;
-      padding: 12px 14px 36px;
+      padding: 14px;
     }
 
     .main-grid {
       display: flex;
       flex-direction: column;
+      gap: 16px;
+    }
+
+    .col-left,
+    .col-right {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
     }
 
     /* Шапка */
@@ -87,34 +116,37 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 14px;
+      gap: 10px;
+      margin-bottom: 16px;
       background: var(--surface);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       border: 1px solid var(--border);
+      box-shadow: inset 0 1px 0 var(--highlight-edge), var(--shadow);
       border-radius: var(--radius);
-      padding: 10px 12px;
-      box-shadow: var(--shadow);
+      padding: 11px 14px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       min-width: 0;
       flex: 1;
     }
 
     .brand-badge {
-      width: 40px;
-      height: 40px;
+      width: 44px;
+      height: 44px;
       flex-shrink: 0;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--primary), var(--primary-hover));
+      border-radius: 14px;
+      background: linear-gradient(145deg, var(--primary-bright), var(--primary-hover));
       color: var(--primary-text);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 5px;
+      padding: 6px;
+      box-shadow: 0 6px 18px var(--primary-glow), inset 0 1px 1px rgba(255, 255, 255, 0.5);
     }
 
     .brand-badge svg {
@@ -123,21 +155,40 @@
       display: block;
     }
 
+    .brand-title-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
     .brand-title {
-      font-size: 15.5px;
-      font-weight: 800;
-      letter-spacing: -0.01em;
+      font-size: 16px;
+      font-weight: 850;
+      letter-spacing: -0.02em;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
+    .brand-tag {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--primary-soft);
+      color: var(--text);
+      border: 1px solid rgba(247, 198, 0, 0.35);
+    }
+
     .brand-sub {
-      font-size: 11.5px;
+      font-size: 12px;
       color: var(--text-muted);
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
+      margin-top: 1px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -150,12 +201,13 @@
       border-radius: 50%;
       background: var(--success);
       display: inline-block;
+      box-shadow: 0 0 8px var(--success);
     }
 
     .top-actions {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
       flex-shrink: 0;
     }
 
@@ -163,45 +215,56 @@
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--text);
-      width: 36px;
-      height: 36px;
-      border-radius: 11px;
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       font-size: 15px;
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: transform 0.14s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.94);
     }
 
     .pill-btn {
-      border: 1px solid rgba(246, 195, 0, 0.5);
-      background: var(--primary-soft);
+      border: 1px solid rgba(247, 198, 0, 0.45);
+      background: linear-gradient(180deg, var(--primary-soft), transparent);
       color: var(--text);
       font-weight: 700;
-      font-size: 12px;
-      padding: 0 10px;
-      height: 36px;
-      border-radius: 11px;
+      font-size: 12.5px;
+      padding: 0 13px;
+      height: 40px;
+      border-radius: 13px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      max-width: 132px;
+      gap: 6px;
+      max-width: 155px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      transition: all 0.15s ease;
+      transition: transform 0.14s ease, border-color 0.15s ease;
+    }
+
+    .pill-btn:active {
+      transform: scale(0.96);
     }
 
     /* Карточки */
     .card {
       background: var(--surface);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       border: 1px solid var(--border);
+      box-shadow: inset 0 1px 0 var(--highlight-edge), var(--shadow);
       border-radius: var(--radius);
-      padding: 16px;
-      margin-bottom: 14px;
-      box-shadow: var(--shadow);
+      padding: 18px;
+      position: relative;
+      overflow: hidden;
     }
 
     .card-header {
@@ -213,23 +276,47 @@
     }
 
     .card-label {
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.09em;
       color: var(--text-muted);
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
     }
 
     .card-label::before {
       content: "";
-      width: 8px;
-      height: 8px;
-      border-radius: 2px;
-      background: var(--primary);
+      width: 9px;
+      height: 9px;
+      border-radius: 3px;
+      background: linear-gradient(135deg, var(--primary-bright), var(--primary-hover));
+      box-shadow: 0 0 10px var(--primary-glow);
       display: inline-block;
+    }
+
+    .guide-strip {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 13px;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 15px;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .guide-icon {
+      color: var(--primary);
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .guide-strip strong {
+      color: var(--text);
     }
 
     .date-row {
@@ -237,32 +324,34 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding-bottom: 14px;
-      margin-bottom: 14px;
+      padding-bottom: 15px;
+      margin-bottom: 15px;
       border-bottom: 1px solid var(--border);
     }
 
     .date-main {
-      font-size: 22px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
+      font-size: 23px;
+      font-weight: 850;
+      letter-spacing: -0.025em;
     }
 
     .date-weekday {
-      font-size: 13.5px;
+      font-size: 13px;
       color: var(--text-muted);
       text-transform: capitalize;
       margin-top: 2px;
+      font-weight: 500;
     }
 
     .status-pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 5px 10px;
+      gap: 7px;
+      padding: 6px 12px;
       border-radius: 999px;
       font-size: 11.5px;
-      font-weight: 700;
+      font-weight: 800;
+      letter-spacing: 0.01em;
       white-space: nowrap;
     }
 
@@ -274,14 +363,29 @@
 
     .status-pill.active {
       background: var(--success-soft);
-      color: var(--success);
-      border: 1px solid rgba(34, 197, 94, 0.25);
+      color: var(--success-text);
+      border: 1px solid rgba(34, 197, 94, 0.32);
     }
 
-    /* Выпадающий селектор роли/машины */
+    .status-pill.active::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.25);
+      animation: pulseBeacon 2s infinite;
+    }
+
+    @keyframes pulseBeacon {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.25); opacity: 0.7; }
+    }
+
+    /* Селектор роли/ставки */
     .role-dropdown-wrap {
       position: relative;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     .role-trigger {
@@ -289,7 +393,7 @@
       background: var(--surface-2);
       border: 1.5px solid var(--border);
       border-radius: var(--radius-sm);
-      padding: 11px 12px;
+      padding: 12px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -297,12 +401,13 @@
       cursor: pointer;
       color: var(--text);
       text-align: left;
-      transition: border-color 0.14s ease, background-color 0.14s ease;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
     }
 
     .role-trigger:hover,
     .role-dropdown-wrap.open .role-trigger {
       border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
     }
 
     .role-trigger-left {
@@ -318,33 +423,33 @@
     }
 
     .role-trigger-value {
-      font-size: 14px;
+      font-size: 14.5px;
       font-weight: 800;
       color: var(--text);
-      margin-top: 1px;
+      margin-top: 2px;
     }
 
     .role-trigger-right {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 9px;
       flex-shrink: 0;
     }
 
     .role-rate-badge {
-      background: var(--primary);
+      background: linear-gradient(135deg, var(--primary-bright), var(--primary));
       color: var(--primary-text);
       font-size: 14px;
-      font-weight: 800;
-      padding: 5px 10px;
-      border-radius: 9px;
-      white-space: nowrap;
+      font-weight: 850;
+      padding: 5px 11px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px var(--primary-glow);
     }
 
     .role-chevron {
-      font-size: 12px;
+      font-size: 11px;
       color: var(--text-muted);
-      transition: transform 0.16s ease;
+      transition: transform 0.18s ease;
     }
 
     .role-dropdown-wrap.open .role-chevron {
@@ -357,17 +462,23 @@
       position: absolute;
       left: 0;
       right: 0;
-      top: calc(100% + 6px);
-      background: var(--surface);
+      top: calc(100% + 7px);
+      background: var(--surface-solid);
       border: 1.5px solid var(--primary);
       border-radius: var(--radius-sm);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.38);
       z-index: 40;
       overflow: hidden;
     }
 
     .role-dropdown-wrap.open .role-menu {
       display: block;
+      animation: dropReveal 0.16s ease-out;
+    }
+
+    @keyframes dropReveal {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .role-option {
@@ -376,7 +487,7 @@
       border-bottom: 1px solid var(--border);
       background: transparent;
       color: var(--text);
-      padding: 11px 13px;
+      padding: 12px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -404,8 +515,8 @@
     .role-option-pct {
       font-size: 12.5px;
       font-weight: 800;
-      padding: 2px 8px;
-      border-radius: 7px;
+      padding: 3px 9px;
+      border-radius: 8px;
       background: var(--surface-2);
       color: var(--text);
       border: 1px solid var(--border);
@@ -419,11 +530,11 @@
 
     .role-select {
       width: 100%;
-      background: var(--surface);
+      background: var(--surface-solid);
       border: 1.5px solid var(--border);
       color: var(--text);
-      border-radius: 11px;
-      padding: 10px 12px;
+      border-radius: 12px;
+      padding: 11px 12px;
       font-size: 14px;
       font-weight: 800;
       outline: none;
@@ -438,32 +549,26 @@
     .btn-stack {
       display: flex;
       flex-direction: column;
-      gap: 8px;
-    }
-
-    .idle-hint {
-      font-size: 11.5px;
-      color: var(--text-muted);
-      margin-top: 8px;
-      text-align: center;
+      gap: 9px;
     }
 
     .btn {
       border: none;
       border-radius: var(--radius-sm);
-      padding: 13px 14px;
+      padding: 14px 16px;
       font-size: 14.5px;
       font-weight: 800;
+      letter-spacing: -0.01em;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      transition: transform 0.08s ease, background-color 0.15s ease, border-color 0.15s ease;
+      transition: transform 0.1s ease, filter 0.15s ease, box-shadow 0.15s ease;
     }
 
     .btn:active {
-      transform: scale(0.985);
+      transform: scale(0.98);
     }
 
     .btn-full {
@@ -471,19 +576,26 @@
     }
 
     .btn-primary {
-      background: var(--primary);
+      background: linear-gradient(135deg, var(--primary-bright), var(--primary));
       color: var(--primary-text);
+      box-shadow: 0 8px 22px -4px var(--primary-glow), inset 0 1px 0 rgba(255, 255, 255, 0.45);
     }
 
     .btn-success {
-      background: var(--success);
+      background: linear-gradient(135deg, #22c55e, #16a34a);
       color: #ffffff;
+      box-shadow: 0 8px 22px -4px rgba(34, 197, 94, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.28);
     }
 
     .btn-ghost {
       background: var(--surface-2);
       color: var(--text);
       border: 1px solid var(--border);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-3);
     }
 
     .btn-sm {
@@ -497,24 +609,27 @@
       background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
-      padding: 12px;
-      margin-bottom: 10px;
+      padding: 13px;
+      margin-bottom: 12px;
     }
 
     .fuel-form-box {
-      border-color: rgba(217, 119, 6, 0.35);
+      border-color: rgba(217, 119, 6, 0.32);
     }
 
     .box-mini-hint {
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 800;
       color: var(--warning);
+      background: var(--warning-soft);
+      padding: 3px 8px;
+      border-radius: 7px;
     }
 
     .input-group {
       display: flex;
       gap: 8px;
-      margin-bottom: 6px;
+      margin-bottom: 7px;
     }
 
     .fuel-fields-grid {
@@ -537,21 +652,22 @@
     .text-input,
     .date-field-input {
       width: 100%;
-      background: var(--surface);
+      background: var(--surface-solid);
       border: 1.5px solid var(--border);
       color: var(--text);
-      border-radius: 11px;
+      border-radius: 12px;
       padding: 10px 12px;
       font-size: 15px;
       font-weight: 700;
       outline: none;
-      transition: border-color 0.15s ease;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
     .amount-input {
       flex: 1;
       min-width: 0;
-      font-size: 17.5px;
+      font-size: 18px;
+      font-weight: 800;
     }
 
     .text-input {
@@ -568,6 +684,7 @@
     .text-input:focus,
     .date-field-input:focus {
       border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
     }
 
     .preview-cut {
@@ -580,8 +697,9 @@
     }
 
     .preview-cut strong {
-      color: var(--success);
-      font-size: 15.5px;
+      color: var(--success-text);
+      font-size: 16px;
+      font-weight: 850;
     }
 
     .preview-cut strong.fuel-deduct {
@@ -592,7 +710,7 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     .trip-item {
@@ -601,8 +719,8 @@
       justify-content: space-between;
       background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 10px 12px;
+      border-radius: 12px;
+      padding: 10px 13px;
     }
 
     .trip-info {
@@ -612,9 +730,11 @@
     }
 
     .trip-num {
-      font-size: 11.5px;
+      font-size: 11px;
       color: var(--text-muted);
-      font-weight: 600;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
     }
 
     .trip-sum {
@@ -631,8 +751,8 @@
 
     .trip-earn {
       font-size: 15.5px;
-      font-weight: 800;
-      color: var(--success);
+      font-weight: 850;
+      color: var(--success-text);
       white-space: nowrap;
     }
 
@@ -640,15 +760,20 @@
       border: 1px solid transparent;
       background: var(--danger-soft);
       color: var(--danger);
-      width: 30px;
-      height: 30px;
-      border-radius: 9px;
-      font-size: 14px;
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      font-size: 13px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      transition: transform 0.12s ease;
+    }
+
+    .del-trip-btn:active {
+      transform: scale(0.92);
     }
 
     .day-summary-bar {
@@ -656,17 +781,18 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 11px 13px;
-      border-radius: 11px;
-      background: var(--primary-soft);
-      border: 1px solid rgba(246, 195, 0, 0.4);
-      margin-bottom: 10px;
+      padding: 13px 14px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--primary-soft), var(--surface-2));
+      border: 1.5px solid rgba(247, 198, 0, 0.45);
+      margin-bottom: 12px;
       font-size: 13.5px;
       font-weight: 700;
     }
 
     .day-summary-bar strong {
-      font-size: 17.5px;
+      font-size: 19px;
+      font-weight: 900;
       color: var(--text);
       white-space: nowrap;
     }
@@ -678,22 +804,26 @@
       margin-top: 2px;
     }
 
-    /* Статистика и период */
+    /* Статистика (Bento Telemetry) */
     .month-nav {
       display: flex;
       align-items: center;
       gap: 6px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 3px;
+      border-radius: 11px;
     }
 
     .month-nav button {
-      border: 1px solid var(--border);
-      background: var(--surface-2);
+      border: none;
+      background: var(--surface-solid);
       color: var(--text);
       width: 28px;
       height: 28px;
       border-radius: 8px;
       cursor: pointer;
-      font-weight: 700;
+      font-weight: 800;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -701,9 +831,9 @@
 
     .month-name {
       font-size: 12.5px;
-      font-weight: 700;
+      font-weight: 800;
       text-transform: capitalize;
-      min-width: 104px;
+      min-width: 108px;
       text-align: center;
     }
 
@@ -711,59 +841,114 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     .stat-box {
       background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 12px;
+      border-radius: 16px;
+      padding: 13px 14px;
     }
 
     .stat-box.month-highlight {
       grid-column: span 2;
-      background: linear-gradient(135deg, var(--primary-soft), var(--surface-2));
-      border: 1.5px solid var(--primary);
-      padding: 14px;
+      background:
+        radial-gradient(circle at 95% 15%, var(--primary-glow), transparent 55%),
+        linear-gradient(145deg, var(--surface-2), var(--surface-3));
+      border: 1.5px solid rgba(247, 198, 0, 0.5);
+      padding: 16px;
+    }
+
+    .stat-highlight-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
     }
 
     .stat-box.month-highlight .stat-title {
       color: var(--text);
       font-weight: 800;
       font-size: 12px;
+      margin-bottom: 0;
+    }
+
+    .stat-badge-pill {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: var(--primary-text);
     }
 
     .stat-box.month-highlight .stat-value {
-      font-size: 24px;
+      font-size: 30px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
       color: var(--text);
+      line-height: 1.15;
     }
 
     .stat-title {
       font-size: 11.5px;
       color: var(--text-muted);
       margin-bottom: 4px;
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .stat-value {
-      font-size: 18.5px;
-      font-weight: 800;
-      letter-spacing: -0.01em;
+      font-size: 19px;
+      font-weight: 850;
+      letter-spacing: -0.02em;
     }
 
     .stat-sub {
       font-size: 11.5px;
       color: var(--text-muted);
-      margin-top: 3px;
+      margin-top: 4px;
+      font-weight: 500;
+    }
+
+    /* Прогресс-индикатор эффективности */
+    .efficiency-bar-wrap {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .efficiency-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .efficiency-track {
+      height: 6px;
+      border-radius: 999px;
+      background: var(--surface-solid);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .efficiency-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--primary), var(--success));
+      transition: width 0.35s ease;
     }
 
     /* Блок выбора периода От — До */
     .range-box {
       background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 12px;
+      border-radius: 16px;
+      padding: 13px;
     }
 
     .range-head {
@@ -787,8 +972,8 @@
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
-      padding: 2px 6px;
-      border-radius: 6px;
+      padding: 3px 7px;
+      border-radius: 7px;
     }
 
     .range-clear-btn:hover {
@@ -805,10 +990,10 @@
 
     .range-preset-btn {
       border: 1px solid var(--border);
-      background: var(--surface);
+      background: var(--surface-solid);
       color: var(--text);
-      border-radius: 8px;
-      padding: 5px 9px;
+      border-radius: 9px;
+      padding: 5px 10px;
       font-size: 11.5px;
       font-weight: 700;
       cursor: pointer;
@@ -819,6 +1004,7 @@
       background: var(--primary);
       border-color: var(--primary);
       color: var(--primary-text);
+      font-weight: 800;
     }
 
     .range-inputs {
@@ -839,12 +1025,12 @@
     .range-field input[type="date"] {
       width: 100%;
       margin: 0;
-      padding: 8px 9px;
+      padding: 8px 10px;
       font-size: 13px;
       font-weight: 700;
-      border-radius: 9px;
+      border-radius: 10px;
       border: 1px solid var(--border);
-      background: var(--surface);
+      background: var(--surface-solid);
       color: var(--text);
       outline: none;
     }
@@ -854,10 +1040,10 @@
     }
 
     .range-result {
-      background: var(--surface);
-      border: 1px solid rgba(246, 195, 0, 0.45);
-      border-radius: 10px;
-      padding: 10px 12px;
+      background: var(--surface-solid);
+      border: 1px solid rgba(247, 198, 0, 0.42);
+      border-radius: 12px;
+      padding: 11px 13px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -865,8 +1051,8 @@
     }
 
     .range-result-main {
-      font-size: 17px;
-      font-weight: 800;
+      font-size: 18px;
+      font-weight: 900;
       color: var(--text);
     }
 
@@ -887,9 +1073,9 @@
     }
 
     .range-result-avg strong {
-      font-size: 14px;
-      font-weight: 800;
-      color: var(--success);
+      font-size: 14.5px;
+      font-weight: 850;
+      color: var(--success-text);
     }
 
     /* История */
@@ -902,8 +1088,13 @@
     .history-item {
       border: 1px solid var(--border);
       background: var(--surface-2);
-      border-radius: var(--radius-sm);
-      padding: 12px 13px;
+      border-radius: 16px;
+      padding: 13px 14px;
+      transition: border-color 0.15s ease;
+    }
+
+    .history-item:hover {
+      border-color: var(--border-strong);
     }
 
     .history-top {
@@ -921,7 +1112,7 @@
     }
 
     .history-date {
-      font-weight: 800;
+      font-weight: 850;
       font-size: 14.5px;
     }
 
@@ -929,35 +1120,35 @@
       font-size: 11px;
       font-weight: 800;
       padding: 2px 8px;
-      border-radius: 6px;
+      border-radius: 7px;
       background: var(--primary-soft);
       color: var(--text);
-      border: 1px solid rgba(246, 195, 0, 0.4);
+      border: 1px solid rgba(247, 198, 0, 0.38);
     }
 
     .history-role-tag {
       font-size: 11px;
       font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 6px;
-      background: var(--surface);
+      padding: 2px 8px;
+      border-radius: 7px;
+      background: var(--surface-solid);
       color: var(--text-muted);
       border: 1px solid var(--border);
     }
 
     .history-fuel-tag {
       font-size: 11px;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 6px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 7px;
       background: var(--danger-soft);
       color: var(--danger);
     }
 
     .history-earn {
-      font-weight: 800;
-      font-size: 16px;
-      color: var(--success);
+      font-weight: 900;
+      font-size: 16.5px;
+      color: var(--success-text);
       white-space: nowrap;
     }
 
@@ -966,12 +1157,12 @@
     }
 
     .history-trips {
-      margin-top: 9px;
-      padding-top: 8px;
+      margin-top: 10px;
+      padding-top: 9px;
       border-top: 1px solid var(--border);
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 6px;
     }
 
     .history-trip-row {
@@ -979,15 +1170,15 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 5px 8px;
-      border-radius: 8px;
-      background: var(--surface);
+      padding: 6px 10px;
+      border-radius: 9px;
+      background: var(--surface-solid);
       border: 1px solid var(--border);
       font-size: 12.5px;
     }
 
     .history-trip-row.fuel-row {
-      border-color: rgba(185, 28, 28, 0.22);
+      border-color: rgba(239, 68, 68, 0.25);
     }
 
     .history-trip-left {
@@ -998,12 +1189,12 @@
     }
 
     .history-trip-idx {
-      font-size: 11px;
-      font-weight: 800;
+      font-size: 10.5px;
+      font-weight: 850;
       color: var(--primary-text);
       background: var(--primary);
-      padding: 1px 6px;
-      border-radius: 5px;
+      padding: 2px 6px;
+      border-radius: 6px;
       flex-shrink: 0;
     }
 
@@ -1021,38 +1212,40 @@
     }
 
     .history-trip-cut {
-      font-weight: 800;
-      color: var(--success);
+      font-weight: 850;
+      color: var(--success-text);
       white-space: nowrap;
     }
 
     .history-trip-fuel {
-      font-weight: 800;
+      font-weight: 850;
       color: var(--danger);
       white-space: nowrap;
     }
 
     .history-actions {
-      margin-top: 8px;
+      margin-top: 9px;
       display: flex;
       justify-content: flex-end;
       gap: 6px;
     }
 
     .tiny-btn {
-      border: none;
+      border: 1px solid transparent;
       background: transparent;
       color: var(--text-muted);
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
-      padding: 3px 8px;
-      border-radius: 6px;
+      padding: 4px 9px;
+      border-radius: 7px;
+      transition: all 0.14s ease;
     }
 
     .tiny-btn.edit-btn:hover {
       color: var(--text);
       background: var(--primary-soft);
+      border-color: rgba(247, 198, 0, 0.3);
     }
 
     .tiny-btn.del-btn:hover {
@@ -1064,8 +1257,9 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(10, 14, 20, 0.68);
-      backdrop-filter: blur(2px);
+      background: rgba(6, 8, 12, 0.74);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
       display: none;
       align-items: flex-end;
       justify-content: center;
@@ -1078,15 +1272,21 @@
     }
 
     .modal {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
+      background: var(--surface-solid);
+      border: 1px solid var(--border-strong);
+      border-radius: 24px;
       width: 100%;
       max-width: 480px;
       max-height: 88vh;
       overflow-y: auto;
-      padding: 18px;
-      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.42);
+      padding: 20px;
+      box-shadow: 0 26px 60px rgba(0, 0, 0, 0.55);
+      animation: modalUp 0.18s ease-out;
+    }
+
+    @keyframes modalUp {
+      from { opacity: 0; transform: translateY(12px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     .modal-head {
@@ -1097,21 +1297,22 @@
     }
 
     .modal-title {
-      font-size: 17px;
-      font-weight: 800;
+      font-size: 17.5px;
+      font-weight: 850;
     }
 
     .section-box {
       border: 1px solid var(--border);
       background: var(--surface-2);
-      border-radius: var(--radius-sm);
-      padding: 12px;
+      border-radius: 15px;
+      padding: 13px;
       margin-bottom: 12px;
     }
 
     .section-box h4 {
       margin: 0 0 6px;
       font-size: 14px;
+      font-weight: 800;
     }
 
     .section-box p {
@@ -1129,9 +1330,9 @@
     input[type="date"].modal-date-input {
       width: 100%;
       padding: 11px 12px;
-      border-radius: 11px;
+      border-radius: 12px;
       border: 1.5px solid var(--border);
-      background: var(--surface);
+      background: var(--surface-solid);
       color: var(--text);
       font-size: 15px;
       font-weight: 700;
@@ -1149,9 +1350,9 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      background: var(--surface);
+      background: var(--surface-solid);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 11px;
       padding: 8px 10px;
     }
 
@@ -1159,9 +1360,9 @@
       display: flex;
       flex-direction: column;
       gap: 6px;
-      background: var(--surface);
+      background: var(--surface-solid);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 11px;
       padding: 8px 10px;
     }
 
@@ -1179,7 +1380,7 @@
     }
 
     .modal-trip-meta {
-      min-width: 68px;
+      min-width: 70px;
       display: flex;
       flex-direction: column;
       flex-shrink: 0;
@@ -1193,8 +1394,8 @@
 
     .modal-trip-cut {
       font-size: 12px;
-      font-weight: 800;
-      color: var(--success);
+      font-weight: 850;
+      color: var(--success-text);
     }
 
     .modal-trip-input {
@@ -1212,7 +1413,7 @@
 
     .modal-trip-input:focus {
       border-color: var(--primary);
-      background: var(--surface);
+      background: var(--surface-solid);
     }
 
     .toast {
@@ -1222,51 +1423,65 @@
       transform: translateX(-50%) translateY(20px);
       background: var(--accent-dark);
       color: var(--primary);
-      border: 1px solid rgba(247, 198, 0, 0.45);
+      border: 1px solid rgba(247, 198, 0, 0.48);
       padding: 10px 16px;
       border-radius: 999px;
       font-size: 13px;
       font-weight: 700;
       opacity: 0;
       pointer-events: none;
-      transition: all 0.2s ease;
+      transition: all 0.22s ease;
       z-index: 200;
-      max-width: 90vw;
+      max-width: 92vw;
       text-align: center;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
     }
 
     .toast.show {
       opacity: 1;
       transform: translateX(-50%) translateY(0);
+      pointer-events: auto;
+    }
+
+    .toast-undo {
+      border: none;
+      background: var(--primary);
+      color: var(--primary-text);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 11.5px;
+      font-weight: 850;
+      cursor: pointer;
     }
 
     .empty-note {
       text-align: center;
       color: var(--text-muted);
       font-size: 13px;
-      padding: 16px 8px;
+      padding: 18px 10px;
     }
 
-    /* Адаптация под ПК и планшеты */
     @media (min-width: 768px) {
       .app {
-        max-width: 1060px;
-        padding: 22px 24px 48px;
+        max-width: 1100px;
+        padding: 24px 26px 52px;
       }
 
       .topbar {
-        padding: 12px 16px;
-        margin-bottom: 18px;
+        padding: 13px 18px;
+        margin-bottom: 20px;
       }
 
       .brand-title {
-        font-size: 17px;
+        font-size: 17.5px;
       }
 
       .pill-btn {
-        max-width: 210px;
-        padding: 0 13px;
+        max-width: 220px;
+        padding: 0 15px;
       }
 
       .icon-btn:hover,
@@ -1278,32 +1493,27 @@
       }
 
       .btn-primary:hover {
-        background: var(--primary-hover);
+        filter: brightness(1.04);
       }
 
       .main-grid {
         display: grid;
-        grid-template-columns: minmax(360px, 420px) minmax(0, 1fr);
-        gap: 18px;
+        grid-template-columns: minmax(370px, 430px) minmax(0, 1fr);
+        gap: 20px;
         align-items: start;
       }
 
-      .col-left .card,
-      .col-right .card {
-        margin-bottom: 18px;
-      }
-
-      .col-right .card:last-child,
-      .col-left .card:last-child {
-        margin-bottom: 0;
+      .col-left,
+      .col-right {
+        gap: 20px;
       }
 
       .card {
-        padding: 18px 20px;
+        padding: 20px 22px;
       }
 
       .date-main {
-        font-size: 25px;
+        font-size: 26px;
       }
 
       .modal-backdrop {
@@ -1312,13 +1522,13 @@
       }
 
       .modal {
-        padding: 22px;
+        padding: 24px;
       }
     }
 
     @media (min-width: 1024px) {
       .history-list {
-        max-height: 440px;
+        max-height: 460px;
         overflow-y: auto;
         padding-right: 4px;
       }
@@ -1345,7 +1555,10 @@
           </svg>
         </div>
         <div style="min-width:0;">
-          <div class="brand-title">Учёт рейсов</div>
+          <div class="brand-title-row">
+            <div class="brand-title">Учёт рейсов</div>
+            <span class="brand-tag">PRO</span>
+          </div>
           <div class="brand-sub">
             <span class="dot-status" id="sync-dot"></span>
             <span id="account-sub">Гость · локально</span>
@@ -1362,8 +1575,13 @@
       <div class="col-left">
         <section class="card">
           <div class="card-header">
-            <span class="card-label">Рабочий календарь</span>
+            <span class="card-label">Бортовой журнал</span>
             <span class="status-pill idle" id="shift-status">День не начат</span>
+          </div>
+
+          <div class="guide-strip" id="workflow-guide">
+            <span class="guide-icon">✦</span>
+            <span><strong>Порядок работы:</strong> выберите роль и ставку → нажмите «Начать день» → вносите рейсы и закройте смену.</span>
           </div>
 
           <div class="date-row">
@@ -1373,69 +1591,37 @@
             </div>
           </div>
 
-          <div id="idle-controls">
-            <div class="role-dropdown-wrap" id="idle-role-dropdown">
-              <button type="button" class="role-trigger" onclick="toggleDropdown(event, 'idle-role-dropdown')">
-                <div class="role-trigger-left">
-                  <span class="role-trigger-caption">Роль на смену (нажмите для выбора)</span>
-                  <span class="role-trigger-value" id="idle-role-label">Грузчик</span>
-                </div>
-                <div class="role-trigger-right">
-                  <span class="role-rate-badge" id="idle-rate-badge">19%</span>
-                  <span class="role-chevron">▼</span>
-                </div>
-              </button>
-              <div class="role-menu">
-                <button type="button" class="role-option" data-role="loader" data-vehicle="company" onclick="chooseCurrentProfile('loader', 'company')">
-                  <span>Грузчик</span>
-                  <span class="role-option-pct">19%</span>
-                </button>
-                <button type="button" class="role-option" data-role="driver" data-vehicle="company" onclick="chooseCurrentProfile('driver', 'company')">
-                  <span>Водитель · машина компании</span>
-                  <span class="role-option-pct">37%</span>
-                </button>
-                <button type="button" class="role-option" data-role="driver" data-vehicle="own" onclick="chooseCurrentProfile('driver', 'own')">
-                  <span>Водитель · своя машина</span>
-                  <span class="role-option-pct">54%</span>
-                </button>
+          <div class="role-dropdown-wrap" id="role-dropdown">
+            <button type="button" class="role-trigger" onclick="toggleDropdown(event, 'role-dropdown')">
+              <div class="role-trigger-left">
+                <span class="role-trigger-caption" id="role-caption">Роль и ставка на смену</span>
+                <span class="role-trigger-value" id="role-label">Грузчик</span>
               </div>
+              <div class="role-trigger-right">
+                <span class="role-rate-badge" id="rate-badge">19%</span>
+                <span class="role-chevron">▼</span>
+              </div>
+            </button>
+            <div class="role-menu">
+              <button type="button" class="role-option" data-role="loader" data-vehicle="company" onclick="selectProfile('loader', 'company')">
+                <span>Грузчик</span>
+                <span class="role-option-pct">19%</span>
+              </button>
+              <button type="button" class="role-option" data-role="driver" data-vehicle="company" onclick="selectProfile('driver', 'company')">
+                <span>Водитель</span>
+                <span class="role-option-pct">37%</span>
+              </button>
             </div>
+          </div>
 
+          <div id="idle-controls">
             <div class="btn-stack">
               <button class="btn btn-primary btn-full" type="button" onclick="startDay()">▶️ Начать день</button>
               <button class="btn btn-ghost btn-full" type="button" onclick="openPastDayModal()">🗓️ Добавить прошлый день</button>
             </div>
-            <div class="idle-hint">Показана сегодняшняя дата; нажмите «Начать день», чтобы открыть смену.</div>
           </div>
 
           <div id="active-controls" style="display:none;">
-            <div class="role-dropdown-wrap" id="active-role-dropdown">
-              <button type="button" class="role-trigger" onclick="toggleDropdown(event, 'active-role-dropdown')">
-                <div class="role-trigger-left">
-                  <span class="role-trigger-caption">Текущая роль на смене</span>
-                  <span class="role-trigger-value" id="active-role-label">Грузчик</span>
-                </div>
-                <div class="role-trigger-right">
-                  <span class="role-rate-badge" id="active-rate-badge">19%</span>
-                  <span class="role-chevron">▼</span>
-                </div>
-              </button>
-              <div class="role-menu">
-                <button type="button" class="role-option" data-role="loader" data-vehicle="company" onclick="chooseActiveShiftProfile('loader', 'company')">
-                  <span>Грузчик</span>
-                  <span class="role-option-pct">19%</span>
-                </button>
-                <button type="button" class="role-option" data-role="driver" data-vehicle="company" onclick="chooseActiveShiftProfile('driver', 'company')">
-                  <span>Водитель · машина компании</span>
-                  <span class="role-option-pct">37%</span>
-                </button>
-                <button type="button" class="role-option" data-role="driver" data-vehicle="own" onclick="chooseActiveShiftProfile('driver', 'own')">
-                  <span>Водитель · своя машина</span>
-                  <span class="role-option-pct">54%</span>
-                </button>
-              </div>
-            </div>
-
             <div class="trip-form" id="trip-form-box">
               <div class="input-group">
                 <input
@@ -1461,8 +1647,8 @@
 
             <div class="day-summary-bar">
               <div>
-                <div>Итого к выплате (<span id="active-trips-count">0</span> рейс(а) · <span id="active-rate-bar">19</span>%):</div>
-                <div class="day-summary-note" id="active-day-breakdown">Доход 0 ₽</div>
+                <div>Итого за смену (<span id="active-trips-count">0</span> рейс(а) · <span id="active-rate-bar">19</span>%):</div>
+                <div class="day-summary-note" id="active-day-breakdown">Рейсы: 0 ₽</div>
               </div>
               <strong id="active-day-earn">0 ₽</strong>
             </div>
@@ -1476,11 +1662,11 @@
           </div>
         </section>
 
-        <!-- Отдельный блок для записи расходов ГСМ (только для водителей) -->
+        <!-- Расходы ГСМ (только для водителей) -->
         <section class="card" id="standalone-fuel-card" style="display:none;">
           <div class="card-header">
-            <span class="card-label">⛽ Расходы ГСМ</span>
-            <span class="box-mini-hint">Удержание с зарплаты</span>
+            <span class="card-label">⛽ Учёт топлива (ГСМ)</span>
+            <span class="box-mini-hint">Вычет из дохода</span>
           </div>
 
           <div class="fuel-form-box" style="margin-bottom:0;">
@@ -1490,7 +1676,7 @@
                 <input type="date" id="quick-fuel-date" class="date-field-input" />
               </div>
               <div class="field-col">
-                <label for="quick-fuel-label">Что за расход</label>
+                <label for="quick-fuel-label">Комментарий</label>
                 <input
                   type="text"
                   id="quick-fuel-label"
@@ -1513,9 +1699,6 @@
               />
               <button class="btn btn-primary" type="button" onclick="addStandaloneFuelExpense()">Записать</button>
             </div>
-            <div class="day-summary-note">
-              Расход сразу запишется за выбранную дату и вычтется из заработка.
-            </div>
           </div>
         </section>
       </div>
@@ -1523,7 +1706,7 @@
       <div class="col-right">
         <section class="card">
           <div class="card-header">
-            <span class="card-label">Заработок (чистыми)</span>
+            <span class="card-label">Телеметрия дохода</span>
             <div class="month-nav">
               <button type="button" onclick="changeMonth(-1)">‹</button>
               <span class="month-name" id="selected-month-label">—</span>
@@ -1533,12 +1716,24 @@
 
           <div class="stats-grid">
             <div class="stat-box month-highlight">
-              <div class="stat-title">★ За выбранный месяц</div>
+              <div class="stat-highlight-top">
+                <div class="stat-title">Чистыми за выбранный месяц</div>
+                <span class="stat-badge-pill">NET INCOME</span>
+              </div>
               <div class="stat-value" id="stat-month">0 ₽</div>
               <div class="stat-sub" id="stat-month-sub">0 рейсов · 0 смен</div>
+              <div class="efficiency-bar-wrap">
+                <div class="efficiency-meta">
+                  <span>Доля чистого дохода от оборота</span>
+                  <span id="stat-share-label">0%</span>
+                </div>
+                <div class="efficiency-track">
+                  <div class="efficiency-fill" id="stat-share-fill" style="width:0%;"></div>
+                </div>
+              </div>
             </div>
             <div class="stat-box">
-              <div class="stat-title">Средний за смену (мес.)</div>
+              <div class="stat-title">Средний за смену</div>
               <div class="stat-value" id="stat-avg-day">0 ₽</div>
               <div class="stat-sub" id="stat-avg-day-sub">0 рабочих смен</div>
             </div>
@@ -1551,13 +1746,13 @@
 
           <div class="range-box">
             <div class="range-head">
-              <span class="range-title">📅 Заработок за период (от и до)</span>
+              <span class="range-title">📅 Срез за произвольный период</span>
               <button type="button" class="range-clear-btn" onclick="resetDateRange()">Сбросить</button>
             </div>
             <div class="range-presets">
               <button type="button" class="range-preset-btn" data-preset="7" onclick="applyRangePreset(7)">7 дней</button>
               <button type="button" class="range-preset-btn" data-preset="14" onclick="applyRangePreset(14)">14 дней</button>
-              <button type="button" class="range-preset-btn active" data-preset="month" onclick="applyRangePreset('month')">Текущий месяц</button>
+              <button type="button" class="range-preset-btn active" data-preset="month" onclick="applyRangePreset('month')">Выбранный месяц</button>
             </div>
             <div class="range-inputs">
               <div class="range-field">
@@ -1572,7 +1767,7 @@
             <div class="range-result">
               <div>
                 <div class="range-result-main" id="range-earn">0 ₽</div>
-                <div class="range-result-sub" id="range-meta">0 смен · 0 рейсов · оборот 0 ₽</div>
+                <div class="range-result-sub" id="range-meta">0 смен · 0 рейсов</div>
               </div>
               <div class="range-result-avg">
                 <span>Средний / смена</span>
@@ -1584,8 +1779,8 @@
 
         <section class="card">
           <div class="card-header">
-            <span class="card-label">История по дням</span>
-            <span style="font-size:12px;color:var(--text-muted);" id="history-count">0 записей</span>
+            <span class="card-label">Архив смен</span>
+            <span style="font-size:12px;font-weight:700;color:var(--text-muted);" id="history-count">0 записей</span>
           </div>
           <div class="history-list" id="history-list"></div>
         </section>
@@ -1593,7 +1788,7 @@
     </div>
   </div>
 
-  <!-- Модалка добавления прошлого отработанного дня -->
+  <!-- Модалка добавления прошлого дня -->
   <div class="modal-backdrop" id="past-day-modal" onclick="closeOnBackdrop(event, 'past-day-modal')">
     <div class="modal">
       <div class="modal-head">
@@ -1602,38 +1797,32 @@
       </div>
 
       <div class="section-box">
-        <h4>Дата и кем отработали смену</h4>
-        <label style="display:block;font-size:11.5px;font-weight:700;color:var(--text-muted);margin-bottom:4px;">Отработанная дата</label>
+        <h4>Дата и роль</h4>
+        <label style="display:block;font-size:11.5px;font-weight:700;color:var(--text-muted);margin-bottom:4px;">Дата смены</label>
         <input type="date" id="past-date-input" class="modal-date-input" />
 
-        <label for="past-role-select" style="display:block;font-size:11.5px;font-weight:700;color:var(--text-muted);margin-bottom:6px;">Роль и машина за этот день</label>
+        <label for="past-role-select" style="display:block;font-size:11.5px;font-weight:700;color:var(--text-muted);margin-bottom:6px;">Роль и ставка</label>
         <select id="past-role-select" class="role-select" onchange="onPastRoleSelectChange()">
           <option value="loader|company">Грузчик · 19%</option>
-          <option value="driver|company">Водитель · машина компании · 37%</option>
-          <option value="driver|own">Водитель · своя машина · 54%</option>
+          <option value="driver|company">Водитель · 37%</option>
         </select>
       </div>
 
       <div class="section-box">
         <h4>Рейсы за день (₽)</h4>
         <div class="modal-trips-stack" id="past-trips-list"></div>
-        <button type="button" class="btn btn-ghost btn-sm btn-full" onclick="addPastTripRow()">
-          + Добавить рейс
-        </button>
+        <button type="button" class="btn btn-ghost btn-sm btn-full" onclick="addPastTripRow()">+ Добавить рейс</button>
       </div>
 
       <div class="section-box" id="past-fuel-box" style="display:none;">
         <h4>⛽ Расходы ГСМ за день</h4>
-        <p>Укажите название расхода и сумму — она вычтется из заработка водителя.</p>
         <div class="modal-trips-stack" id="past-fuel-list"></div>
-        <button type="button" class="btn btn-ghost btn-sm btn-full" onclick="addPastFuelRow()">
-          + Добавить расход ГСМ
-        </button>
+        <button type="button" class="btn btn-ghost btn-sm btn-full" onclick="addPastFuelRow()">+ Добавить расход ГСМ</button>
       </div>
 
       <div class="section-box">
         <div class="preview-cut" style="padding:0 0 6px;">
-          <span>Начислено по рейсам (<span id="past-rate-label">19</span>%):</span>
+          <span>По рейсам (<span id="past-rate-label">19</span>%):</span>
           <strong id="past-gross-cut-preview">0 ₽</strong>
         </div>
         <div class="preview-cut" id="past-fuel-deduct-row" style="display:none;padding:0 0 6px;">
@@ -1641,16 +1830,16 @@
           <strong class="fuel-deduct" id="past-fuel-preview">−0 ₽</strong>
         </div>
         <div class="preview-cut" style="padding-top:6px;border-top:1px solid var(--border);">
-          <span>Итого чистыми за день:</span>
+          <span>Итого чистыми:</span>
           <strong id="past-cut-preview">0 ₽</strong>
         </div>
       </div>
 
-      <button class="btn btn-primary btn-full" type="button" onclick="savePastDay()">Сохранить отработанный день</button>
+      <button class="btn btn-primary btn-full" type="button" onclick="savePastDay()">Сохранить день</button>
     </div>
   </div>
 
-  <!-- Модалка редактирования завершённого дня -->
+  <!-- Модалка редактирования дня -->
   <div class="modal-backdrop" id="edit-day-modal" onclick="closeOnBackdrop(event, 'edit-day-modal')">
     <div class="modal">
       <div class="modal-head">
@@ -1659,38 +1848,32 @@
       </div>
 
       <div class="section-box">
-        <h4>Дата и ставка за смену</h4>
+        <h4>Дата и ставка</h4>
         <label style="display:block;font-size:11.5px;font-weight:700;color:var(--text-muted);margin-bottom:4px;">Дата смены</label>
         <input type="date" id="edit-date-input" class="modal-date-input" />
 
-        <label for="edit-role-select" style="display:block;font-size:11.5px;font-weight:700;color:var(--text-muted);margin-bottom:6px;">Роль и машина</label>
+        <label for="edit-role-select" style="display:block;font-size:11.5px;font-weight:700;color:var(--text-muted);margin-bottom:6px;">Роль и ставка</label>
         <select id="edit-role-select" class="role-select" onchange="onEditRoleSelectChange()">
           <option value="loader|company">Грузчик · 19%</option>
-          <option value="driver|company">Водитель · машина компании · 37%</option>
-          <option value="driver|own">Водитель · своя машина · 54%</option>
+          <option value="driver|company">Водитель · 37%</option>
         </select>
       </div>
 
       <div class="section-box">
         <h4>Рейсы за день (₽)</h4>
         <div class="modal-trips-stack" id="edit-trips-list"></div>
-        <button type="button" class="btn btn-ghost btn-sm btn-full" onclick="addEditTripRow()">
-          + Добавить рейс
-        </button>
+        <button type="button" class="btn btn-ghost btn-sm btn-full" onclick="addEditTripRow()">+ Добавить рейс</button>
       </div>
 
       <div class="section-box" id="edit-fuel-box" style="display:none;">
         <h4>⛽ Расходы ГСМ за день</h4>
-        <p>Укажите название расхода и сумму — она вычтется из заработка водителя.</p>
         <div class="modal-trips-stack" id="edit-fuel-list"></div>
-        <button type="button" class="btn btn-ghost btn-sm btn-full" onclick="addEditFuelRow()">
-          + Добавить расход ГСМ
-        </button>
+        <button type="button" class="btn btn-ghost btn-sm btn-full" onclick="addEditFuelRow()">+ Добавить расход ГСМ</button>
       </div>
 
       <div class="section-box">
         <div class="preview-cut" style="padding:0 0 6px;">
-          <span>Начислено по рейсам (<span id="edit-rate-label">19</span>%):</span>
+          <span>По рейсам (<span id="edit-rate-label">19</span>%):</span>
           <strong id="edit-gross-cut-preview">0 ₽</strong>
         </div>
         <div class="preview-cut" id="edit-fuel-deduct-row" style="display:none;padding:0 0 6px;">
@@ -1698,7 +1881,7 @@
           <strong class="fuel-deduct" id="edit-fuel-preview">−0 ₽</strong>
         </div>
         <div class="preview-cut" style="padding-top:6px;border-top:1px solid var(--border);">
-          <span>Итого чистыми за день:</span>
+          <span>Итого чистыми:</span>
           <strong id="edit-cut-preview">0 ₽</strong>
         </div>
       </div>
@@ -1717,12 +1900,12 @@
 
       <div id="logged-out-box" class="section-box">
         <h4>Вход или регистрация</h4>
-        <p>Данные привяжутся к аккаунту в облаке и будут доступны после входа на любом устройстве.</p>
+        <p>Без входа данные хранятся локально в браузере. Вход синхронизирует смены между устройствами.</p>
         <div class="stack">
           <input type="text" id="auth-username" class="auth-input" placeholder="Логин" autocomplete="username" />
           <input type="password" id="auth-password" class="auth-input" placeholder="Пароль (от 4 символов)" autocomplete="current-password" />
           <button class="btn btn-primary btn-full" type="button" onclick="authAction('login')">Войти в аккаунт</button>
-          <button class="btn btn-ghost btn-full" type="button" onclick="authAction('register')">Создать новый аккаунт</button>
+          <button class="btn btn-ghost btn-full" type="button" onclick="authAction('register')">Создать аккаунт</button>
         </div>
       </div>
 
@@ -1741,38 +1924,25 @@
 
   <script>
     const STORAGE_KEY = 'trip_tracker_d1_v1';
+    const RATES = { loader: 19, driver: 37 };
 
-    const RATES = {
-      loader: 19,
-      driverCompany: 37,
-      driverOwn: 54
-    };
-
-    function getRateForProfile(role, vehicle) {
-      if (role === 'driver') {
-        return vehicle === 'own' ? RATES.driverOwn : RATES.driverCompany;
-      }
-      return RATES.loader;
+    function getRateForProfile(role) {
+      return role === 'driver' ? RATES.driver : RATES.loader;
     }
 
-    function getProfileLabel(role, vehicle) {
-      if (role === 'driver') {
-        return vehicle === 'own' ? 'Водитель · своя машина' : 'Водитель · машина компании';
-      }
-      return 'Грузчик';
+    function getProfileLabel(role) {
+      return role === 'driver' ? 'Водитель' : 'Грузчик';
     }
 
     function inferProfileFromRate(rate) {
       const n = Number(rate);
-      if (n === RATES.driverOwn) return { role: 'driver', vehicle: 'own', rate: RATES.driverOwn };
-      if (n === RATES.driverCompany) return { role: 'driver', vehicle: 'company', rate: RATES.driverCompany };
+      if (n === RATES.driver) return { role: 'driver', vehicle: 'company', rate: RATES.driver };
       return { role: 'loader', vehicle: 'company', rate: RATES.loader };
     }
 
-    function normalizeProfile(role, vehicle) {
+    function normalizeProfile(role) {
       const safeRole = role === 'driver' ? 'driver' : 'loader';
-      const safeVehicle = safeRole === 'driver' ? (vehicle === 'own' ? 'own' : 'company') : 'company';
-      return { role: safeRole, vehicle: safeVehicle };
+      return { role: safeRole, vehicle: 'company' };
     }
 
     function normalizeFuelTitle(title) {
@@ -1782,10 +1952,7 @@
 
     function getTodayISO() {
       const now = new Date();
-      const y = now.getFullYear();
-      const m = String(now.getMonth() + 1).padStart(2, '0');
-      const d = String(now.getDate()).padStart(2, '0');
-      return `${y}-${m}-${d}`;
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
     }
 
     function addDaysISO(isoStr, days) {
@@ -1825,12 +1992,12 @@
       }).format(safe) + '\u00A0₽';
     }
 
-    function calcCut(amount, ratePercent) {
-      return Math.round(amount * (ratePercent / 100) * 100) / 100;
-    }
-
     function roundMoney(num) {
       return Math.round((Number.isFinite(num) ? num : 0) * 100) / 100;
+    }
+
+    function calcCut(amount, ratePercent) {
+      return roundMoney(amount * (ratePercent / 100));
     }
 
     function getRecordFuelTotal(rec, roleOverride) {
@@ -1849,8 +2016,7 @@
       const grossCut = Array.isArray(rec.trips) && rec.trips.length > 0
         ? roundMoney(rec.trips.reduce((s, t) => s + (Number(t.earn) || 0), 0))
         : roundMoney(rec.grossCut != null ? rec.grossCut : (rec.totalEarn || 0));
-      const fuel = getRecordFuelTotal(rec, role);
-      return roundMoney(grossCut - fuel);
+      return roundMoney(grossCut - getRecordFuelTotal(rec, role));
     }
 
     function defaultData() {
@@ -1865,18 +2031,16 @@
     }
 
     function getDisplayDate(data) {
-      if (data.activeDay && data.activeDay.date) {
-        return data.activeDay.date;
-      }
-      return getTodayISO();
+      return (data.activeDay && data.activeDay.date) ? data.activeDay.date : getTodayISO();
     }
 
     let appStore = loadStore();
     let selectedMonth = getTodayISO().slice(0, 7);
     let rangeState = initRangeState(selectedMonth);
+    let lastDeletedRecord = null;
 
     let pastRole = appStore.data.role;
-    let pastVehicle = appStore.data.vehicle;
+    let pastVehicle = 'company';
     let pastTripAmounts = [''];
     let pastFuelItems = [{ title: '', amount: '' }];
 
@@ -1888,9 +2052,7 @@
 
     function initQuickFuelDate() {
       const el = document.getElementById('quick-fuel-date');
-      if (el) {
-        el.value = getDisplayDate(appStore.data);
-      }
+      if (el) el.value = getDisplayDate(appStore.data);
     }
 
     function toggleDropdown(event, id) {
@@ -1902,40 +2064,28 @@
     }
 
     function closeAllDropdowns() {
-      document.querySelectorAll('.role-dropdown-wrap.open').forEach(el => {
-        el.classList.remove('open');
-      });
+      document.querySelectorAll('.role-dropdown-wrap.open').forEach(el => el.classList.remove('open'));
     }
 
     document.addEventListener('click', closeAllDropdowns);
 
-    function syncDropdownActiveStates(containerId, role, vehicle) {
-      const wrap = document.getElementById(containerId);
+    function syncDropdownActiveStates(role) {
+      const wrap = document.getElementById('role-dropdown');
       if (!wrap) return;
       wrap.querySelectorAll('.role-option').forEach(opt => {
-        const match = opt.dataset.role === role && opt.dataset.vehicle === vehicle;
-        opt.classList.toggle('active', match);
+        opt.classList.toggle('active', opt.dataset.role === role);
       });
     }
 
-    function chooseCurrentProfile(role, vehicle) {
-      const norm = normalizeProfile(role, vehicle);
+    function selectProfile(role) {
+      const norm = normalizeProfile(role);
+      const newRate = getRateForProfile(norm.role);
       appStore.data.role = norm.role;
-      appStore.data.vehicle = norm.vehicle;
-      closeAllDropdowns();
-      persistAndSync();
-      render();
-    }
-
-    function chooseActiveShiftProfile(role, vehicle) {
-      const norm = normalizeProfile(role, vehicle);
-      const newRate = getRateForProfile(norm.role, norm.vehicle);
-      appStore.data.role = norm.role;
-      appStore.data.vehicle = norm.vehicle;
+      appStore.data.vehicle = 'company';
 
       if (appStore.data.activeDay) {
         appStore.data.activeDay.role = norm.role;
-        appStore.data.activeDay.vehicle = norm.vehicle;
+        appStore.data.activeDay.vehicle = 'company';
         appStore.data.activeDay.rate = newRate;
         appStore.data.activeDay.trips = (appStore.data.activeDay.trips || []).map(t => ({
           ...t,
@@ -1988,9 +2138,7 @@
       let from = document.getElementById('range-from').value;
       let to = document.getElementById('range-to').value;
       if (from && to && from > to) {
-        const tmp = from;
-        from = to;
-        to = tmp;
+        [from, to] = [to, from];
         document.getElementById('range-from').value = from;
         document.getElementById('range-to').value = to;
       }
@@ -2012,13 +2160,11 @@
         if (raw) {
           const parsed = JSON.parse(raw);
           const inferred = inferProfileFromRate(parsed.data?.defaultRate);
-          const norm = normalizeProfile(
-            parsed.data?.role || inferred.role,
-            parsed.data?.vehicle || inferred.vehicle
-          );
+          const norm = normalizeProfile(parsed.data?.role || inferred.role);
           const activeDay = parsed.data?.activeDay
             ? {
                 ...parsed.data.activeDay,
+                vehicle: 'company',
                 fuelExpenses: Array.isArray(parsed.data.activeDay.fuelExpenses)
                   ? parsed.data.activeDay.fuelExpenses
                   : []
@@ -2030,7 +2176,7 @@
             data: {
               currentDate: parsed.data?.currentDate || getTodayISO(),
               role: norm.role,
-              vehicle: norm.vehicle,
+              vehicle: 'company',
               activeDay,
               records: Array.isArray(parsed.data?.records) ? parsed.data.records : [],
               updatedAt: parsed.data?.updatedAt || Date.now()
@@ -2040,15 +2186,15 @@
       } catch (e) {
         console.error(e);
       }
-      return {
-        username: null,
-        theme: 'dark',
-        data: defaultData()
-      };
+      return { username: null, theme: 'dark', data: defaultData() };
     }
 
     function saveLocalOnly() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(appStore));
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appStore));
+      } catch (e) {
+        console.error(e);
+      }
     }
 
     async function persistAndSync(showMsgOnFail = false) {
@@ -2065,10 +2211,7 @@
         const res = await fetch('/api/state', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            username: appStore.username,
-            state: appStore.data
-          })
+          body: JSON.stringify({ username: appStore.username, state: appStore.data })
         });
         const out = await res.json();
         if (!res.ok) throw new Error(out.error || 'Ошибка синхронизации');
@@ -2086,9 +2229,16 @@
       sub.textContent = text;
       if (modalStatus) modalStatus.textContent = `Статус: ${text}`;
 
-      if (mode === 'ok') dot.style.background = 'var(--success)';
-      else if (mode === 'syncing') dot.style.background = 'var(--primary)';
-      else dot.style.background = 'var(--warning)';
+      if (mode === 'ok') {
+        dot.style.background = 'var(--success)';
+        dot.style.boxShadow = '0 0 8px var(--success)';
+      } else if (mode === 'syncing') {
+        dot.style.background = 'var(--primary)';
+        dot.style.boxShadow = '0 0 8px var(--primary)';
+      } else {
+        dot.style.background = 'var(--warning)';
+        dot.style.boxShadow = '0 0 8px var(--warning)';
+      }
     }
 
     function updateSyncIndicator() {
@@ -2099,19 +2249,36 @@
       }
     }
 
-    function showToast(msg) {
+    function showToast(msg, undoCallback = null) {
       const el = document.getElementById('toast');
-      el.textContent = msg;
+      el.innerHTML = '';
+      const span = document.createElement('span');
+      span.textContent = msg;
+      el.appendChild(span);
+
+      if (undoCallback) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'toast-undo';
+        btn.textContent = 'Отменить';
+        btn.onclick = () => {
+          el.classList.remove('show');
+          clearTimeout(el._timer);
+          undoCallback();
+        };
+        el.appendChild(btn);
+      }
+
       el.classList.add('show');
       clearTimeout(el._timer);
-      el._timer = setTimeout(() => el.classList.remove('show'), 2600);
+      el._timer = setTimeout(() => el.classList.remove('show'), undoCallback ? 4200 : 2500);
     }
 
     function applyTheme() {
       document.documentElement.setAttribute('data-theme', appStore.theme);
       document.getElementById('meta-theme-color').setAttribute(
         'content',
-        appStore.theme === 'dark' ? '#1b2026' : '#ffffff'
+        appStore.theme === 'dark' ? '#080a0e' : '#ffffff'
       );
     }
 
@@ -2163,15 +2330,12 @@
 
         if (out.state && Array.isArray(out.state.records)) {
           const inferred = inferProfileFromRate(out.state.defaultRate);
-          const norm = normalizeProfile(
-            out.state.role || inferred.role,
-            out.state.vehicle || inferred.vehicle
-          );
+          const norm = normalizeProfile(out.state.role || inferred.role);
           appStore.data = {
             ...defaultData(),
             ...out.state,
             role: norm.role,
-            vehicle: norm.vehicle
+            vehicle: 'company'
           };
         } else if (localHasRecords) {
           await persistAndSync(false);
@@ -2205,7 +2369,7 @@
       updateSyncIndicator();
       closeModal('account-modal');
       render();
-      showToast('Вы вышли из аккаунта, локальные данные очищены');
+      showToast('Вы вышли из аккаунта');
     }
 
     async function syncNow(showToastFlag = true) {
@@ -2219,15 +2383,12 @@
           const localTs = appStore.data.updatedAt || 0;
           if (cloudTs > localTs) {
             const inferred = inferProfileFromRate(out.state.defaultRate);
-            const norm = normalizeProfile(
-              out.state.role || inferred.role,
-              out.state.vehicle || inferred.vehicle
-            );
+            const norm = normalizeProfile(out.state.role || inferred.role);
             appStore.data = {
               ...defaultData(),
               ...out.state,
               role: norm.role,
-              vehicle: norm.vehicle
+              vehicle: 'company'
             };
             selectedMonth = getTodayISO().slice(0, 7);
             rangeState = initRangeState(selectedMonth);
@@ -2256,14 +2417,14 @@
     function startDay() {
       closeAllDropdowns();
       const todayISO = getTodayISO();
-      const norm = normalizeProfile(appStore.data.role, appStore.data.vehicle);
-      const chosenRate = getRateForProfile(norm.role, norm.vehicle);
+      const norm = normalizeProfile(appStore.data.role);
+      const chosenRate = getRateForProfile(norm.role);
 
       appStore.data.currentDate = todayISO;
       appStore.data.activeDay = {
         date: todayISO,
         role: norm.role,
-        vehicle: norm.vehicle,
+        vehicle: 'company',
         rate: chosenRate,
         trips: [],
         fuelExpenses: []
@@ -2273,14 +2434,14 @@
       if (quickDateEl) quickDateEl.value = todayISO;
       persistAndSync();
       render();
-      showToast(`Смена начата за ${formatDateRu(todayISO)} (${chosenRate}%)`);
+      showToast(`Смена открыта · ${chosenRate}%`);
     }
 
     function updateCutPreview() {
       const active = appStore.data.activeDay;
       const rate = active
-        ? getRateForProfile(active.role || appStore.data.role, active.vehicle || appStore.data.vehicle)
-        : getRateForProfile(appStore.data.role, appStore.data.vehicle);
+        ? getRateForProfile(active.role || appStore.data.role)
+        : getRateForProfile(appStore.data.role);
       const val = parseFloat(document.getElementById('trip-amount').value);
       document.getElementById('cut-preview').textContent = formatMoney(val > 0 ? calcCut(val, rate) : 0);
     }
@@ -2295,18 +2456,14 @@
         input.focus();
         return;
       }
-      const rate = getRateForProfile(active.role || appStore.data.role, active.vehicle || appStore.data.vehicle);
+      const rate = getRateForProfile(active.role || appStore.data.role);
       const earn = calcCut(amount, rate);
-      active.trips.push({
-        id: Date.now() + Math.random(),
-        amount,
-        earn
-      });
+      active.trips.push({ id: Date.now() + Math.random(), amount, earn });
       input.value = '';
       document.getElementById('cut-preview').textContent = '0\u00A0₽';
       persistAndSync();
       render();
-      showToast(`Рейс добавлен (+${formatMoney(earn)})`);
+      showToast(`Добавлен рейс (+${formatMoney(earn)})`);
     }
 
     function removeActiveTrip(id) {
@@ -2316,9 +2473,9 @@
       render();
     }
 
-    /* Отдельный блок записи расходов ГСМ (только для водителей) */
+    /* Расходы ГСМ */
     function addStandaloneFuelExpense() {
-      const norm = normalizeProfile(appStore.data.role, appStore.data.vehicle);
+      const norm = normalizeProfile(appStore.data.role);
       if (norm.role !== 'driver') {
         showToast('Расходы ГСМ доступны только для водителей');
         return;
@@ -2338,16 +2495,10 @@
         return;
       }
 
-      const newFuelEntry = {
-        id: Date.now() + Math.random(),
-        title,
-        amount: roundMoney(amount)
-      };
+      const newFuelEntry = { id: Date.now() + Math.random(), title, amount: roundMoney(amount) };
 
       if (appStore.data.activeDay && appStore.data.activeDay.date === dateVal) {
-        if (!Array.isArray(appStore.data.activeDay.fuelExpenses)) {
-          appStore.data.activeDay.fuelExpenses = [];
-        }
+        if (!Array.isArray(appStore.data.activeDay.fuelExpenses)) appStore.data.activeDay.fuelExpenses = [];
         appStore.data.activeDay.fuelExpenses.push(newFuelEntry);
       } else {
         const existingIdx = appStore.data.records.findIndex(r => r.date === dateVal && r.type !== 'off');
@@ -2372,12 +2523,12 @@
             totalEarn: roundMoney(grossCut - fuelTotal)
           };
         } else {
-          const rate = getRateForProfile(norm.role, norm.vehicle);
+          const rate = getRateForProfile(norm.role);
           appStore.data.records.unshift({
             date: dateVal,
             type: 'work',
             role: norm.role,
-            vehicle: norm.vehicle,
+            vehicle: 'company',
             rate,
             trips: [],
             fuelExpenses: [newFuelEntry],
@@ -2401,24 +2552,31 @@
 
       persistAndSync();
       render();
-      showToast(`Записано (${formatDateRu(dateVal)}): ${title} −${formatMoney(amount)}`);
+      showToast(`ГСМ записан: ${title} −${formatMoney(amount)}`);
     }
 
     function finishDay() {
       closeAllDropdowns();
       const active = appStore.data.activeDay;
       if (!active) return;
-      if (active.trips.length === 0) {
-        showToast('Добавьте хотя бы 1 рейс перед завершением дня');
+
+      const todayISO = getTodayISO();
+      const quickDateEl = document.getElementById('quick-fuel-date');
+
+      if (!active.trips || active.trips.length === 0) {
+        appStore.data.activeDay = null;
+        appStore.data.currentDate = todayISO;
+        if (quickDateEl) quickDateEl.value = todayISO;
+        persistAndSync();
+        render();
+        showToast('Смена закрыта без рейсов (в историю не записана)');
         return;
       }
+
       const date = active.date;
-      const norm = normalizeProfile(active.role || appStore.data.role, active.vehicle || appStore.data.vehicle);
-      const rate = getRateForProfile(norm.role, norm.vehicle);
-      const trips = active.trips.map(t => ({
-        ...t,
-        earn: calcCut(t.amount, rate)
-      }));
+      const norm = normalizeProfile(active.role || appStore.data.role);
+      const rate = getRateForProfile(norm.role);
+      const trips = active.trips.map(t => ({ ...t, earn: calcCut(t.amount, rate) }));
 
       const prevRecord = appStore.data.records.find(r => r.date === date && r.type !== 'off');
       const prevFuels = norm.role === 'driver' && prevRecord && Array.isArray(prevRecord.fuelExpenses)
@@ -2444,7 +2602,7 @@
         date,
         type: 'work',
         role: norm.role,
-        vehicle: norm.vehicle,
+        vehicle: 'company',
         rate,
         trips,
         fuelExpenses,
@@ -2454,18 +2612,16 @@
         totalEarn
       });
 
-      const todayISO = getTodayISO();
       appStore.data.activeDay = null;
       appStore.data.currentDate = todayISO;
       selectedMonth = date.slice(0, 7);
-      const quickDateEl = document.getElementById('quick-fuel-date');
       if (quickDateEl) quickDateEl.value = todayISO;
       persistAndSync();
       render();
-      showToast('День завершён и сохранён в историю');
+      showToast('Смена сохранена в историю');
     }
 
-    /* Рендер списков строк в модалках прошлого дня и редактирования */
+    /* Списки в модалках */
     function renderModalTripRows(containerId, amounts, rate, onChangeFnName, onRemoveFnName) {
       const container = document.getElementById(containerId);
       container.innerHTML = amounts.map((valStr, idx) => {
@@ -2544,8 +2700,8 @@
         .replace(/>/g, '&gt;');
     }
 
-    function calcModalSummary(role, vehicle, tripStrList, fuelList) {
-      const rate = getRateForProfile(role, vehicle);
+    function calcModalSummary(role, tripStrList, fuelList) {
+      const rate = getRateForProfile(role);
       const grossCut = roundMoney(
         tripStrList.reduce((sum, v) => {
           const num = parseFloat(v);
@@ -2560,32 +2716,31 @@
             }, 0)
           )
         : 0;
-      const netEarn = roundMoney(grossCut - fuelTotal);
-      return { rate, grossCut, fuelTotal, netEarn };
+      return { rate, grossCut, fuelTotal, netEarn: roundMoney(grossCut - fuelTotal) };
     }
 
-    /* Добавление прошлого отработанного дня */
+    /* Прошлый день */
     function openPastDayModal() {
       closeAllDropdowns();
       const todayISO = getTodayISO();
-      const norm = normalizeProfile(appStore.data.role, appStore.data.vehicle);
+      const norm = normalizeProfile(appStore.data.role);
       pastRole = norm.role;
-      pastVehicle = norm.vehicle;
+      pastVehicle = 'company';
       pastTripAmounts = [''];
       pastFuelItems = [{ title: '', amount: '' }];
 
       document.getElementById('past-date-input').value = addDaysISO(todayISO, -1);
       document.getElementById('past-date-input').max = todayISO;
-      document.getElementById('past-role-select').value = `${pastRole}|${pastVehicle}`;
+      document.getElementById('past-role-select').value = `${pastRole}|company`;
       renderPastLists();
       document.getElementById('past-day-modal').classList.add('open');
     }
 
     function onPastRoleSelectChange() {
-      const [r, v] = document.getElementById('past-role-select').value.split('|');
-      const norm = normalizeProfile(r, v);
+      const [r] = document.getElementById('past-role-select').value.split('|');
+      const norm = normalizeProfile(r);
       pastRole = norm.role;
-      pastVehicle = norm.vehicle;
+      pastVehicle = 'company';
       if (pastRole === 'driver' && pastFuelItems.length === 0) {
         pastFuelItems = [{ title: '', amount: '' }];
       }
@@ -2639,21 +2794,19 @@
       document.getElementById('past-fuel-box').style.display = isDriver ? 'block' : 'none';
       document.getElementById('past-fuel-deduct-row').style.display = isDriver ? 'flex' : 'none';
 
-      const sum = calcModalSummary(pastRole, pastVehicle, pastTripAmounts, pastFuelItems);
+      const sum = calcModalSummary(pastRole, pastTripAmounts, pastFuelItems);
       document.getElementById('past-rate-label').textContent = sum.rate;
       document.getElementById('past-gross-cut-preview').textContent = formatMoney(sum.grossCut);
       document.getElementById('past-fuel-preview').textContent = `−${formatMoney(sum.fuelTotal)}`;
       document.getElementById('past-cut-preview').textContent = formatMoney(sum.netEarn);
 
-      const tripRows = document.querySelectorAll('#past-trips-list .modal-trip-row');
-      tripRows.forEach((row, idx) => {
+      document.querySelectorAll('#past-trips-list .modal-trip-row').forEach((row, idx) => {
         const num = parseFloat(pastTripAmounts[idx]);
         const cutEl = row.querySelector('.modal-trip-cut');
         if (cutEl) cutEl.textContent = `+${formatMoney(num > 0 ? calcCut(num, sum.rate) : 0)}`;
       });
 
-      const fuelRows = document.querySelectorAll('#past-fuel-list .modal-fuel-row');
-      fuelRows.forEach((row, idx) => {
+      document.querySelectorAll('#past-fuel-list .modal-fuel-row').forEach((row, idx) => {
         const num = parseFloat(pastFuelItems[idx]?.amount);
         const cutEl = row.querySelector('.modal-trip-idx span');
         if (cutEl) cutEl.textContent = num > 0 ? `−${formatMoney(roundMoney(num))}` : 'ГСМ';
@@ -2661,23 +2814,11 @@
     }
 
     function renderPastLists() {
-      const rate = getRateForProfile(pastRole, pastVehicle);
+      const rate = getRateForProfile(pastRole);
       document.getElementById('past-fuel-box').style.display = pastRole === 'driver' ? 'block' : 'none';
-      renderModalTripRows(
-        'past-trips-list',
-        pastTripAmounts,
-        rate,
-        'onPastTripInput',
-        'removePastTripRow'
-      );
+      renderModalTripRows('past-trips-list', pastTripAmounts, rate, 'onPastTripInput', 'removePastTripRow');
       if (pastRole === 'driver') {
-        renderModalFuelRows(
-          'past-fuel-list',
-          pastFuelItems,
-          'onPastFuelTitleInput',
-          'onPastFuelAmountInput',
-          'removePastFuelRow'
-        );
+        renderModalFuelRows('past-fuel-list', pastFuelItems, 'onPastFuelTitleInput', 'onPastFuelAmountInput', 'removePastFuelRow');
       } else {
         document.getElementById('past-fuel-list').innerHTML = '';
       }
@@ -2687,31 +2828,18 @@
     function savePastDay() {
       const dateVal = document.getElementById('past-date-input').value;
       const todayISO = getTodayISO();
-      if (!dateVal) {
-        showToast('Выберите отработанную дату');
+      if (!dateVal || dateVal > todayISO) {
+        showToast('Выберите корректную прошедшую или сегодняшнюю дату');
         return;
       }
-      if (dateVal > todayISO) {
-        showToast('Выберите прошедшую или сегодняшнюю дату');
-        return;
-      }
-      const validAmounts = pastTripAmounts
-        .map(v => parseFloat(v))
-        .filter(a => Number.isFinite(a) && a > 0);
-
+      const validAmounts = pastTripAmounts.map(v => parseFloat(v)).filter(a => Number.isFinite(a) && a > 0);
       if (validAmounts.length === 0) {
         showToast('Введите сумму хотя бы одного рейса');
         return;
       }
 
-      const existing = appStore.data.records.find(r => r.date === dateVal);
-      if (existing && !confirm(`За ${formatDateRu(dateVal)} уже есть запись. Перезаписать её?`)) {
-        return;
-      }
-
       const role = pastRole;
-      const vehicle = pastVehicle;
-      const rate = getRateForProfile(role, vehicle);
+      const rate = getRateForProfile(role);
       const trips = validAmounts.map((amount, idx) => ({
         id: Date.now() + idx + Math.random(),
         amount,
@@ -2733,14 +2861,13 @@
       const totalEarn = roundMoney(grossCut - fuelTotal);
 
       appStore.data.role = role;
-      appStore.data.vehicle = vehicle;
-
+      appStore.data.vehicle = 'company';
       appStore.data.records = appStore.data.records.filter(r => r.date !== dateVal);
       appStore.data.records.unshift({
         date: dateVal,
         type: 'work',
         role,
-        vehicle,
+        vehicle: 'company',
         rate,
         trips,
         fuelExpenses,
@@ -2761,10 +2888,10 @@
       persistAndSync();
       closeModal('past-day-modal');
       render();
-      showToast(`Добавлен день ${formatDateRu(dateVal)} (${formatMoney(totalEarn)})`);
+      showToast(`Сохранён день ${formatDateRu(dateVal)} (${formatMoney(totalEarn)})`);
     }
 
-    /* Редактирование завершённого дня */
+    /* Редактирование */
     function openEditDayModal(dateStr) {
       closeAllDropdowns();
       const rec = appStore.data.records.find(r => r.date === dateStr);
@@ -2772,22 +2899,19 @@
 
       editingOriginalDate = dateStr;
       const inferred = inferProfileFromRate(rec.rate);
-      const norm = normalizeProfile(rec.role || inferred.role, rec.vehicle || inferred.vehicle);
+      const norm = normalizeProfile(rec.role || inferred.role);
       editRole = norm.role;
-      editVehicle = norm.vehicle;
+      editVehicle = 'company';
 
       document.getElementById('edit-date-input').value = rec.date;
       document.getElementById('edit-date-input').max = getTodayISO();
-      document.getElementById('edit-role-select').value = `${editRole}|${editVehicle}`;
+      document.getElementById('edit-role-select').value = `${editRole}|company`;
 
       const trips = Array.isArray(rec.trips) ? rec.trips : [];
       editTripAmounts = trips.length > 0 ? trips.map(t => String(t.amount)) : [''];
 
       if (editRole === 'driver' && Array.isArray(rec.fuelExpenses) && rec.fuelExpenses.length > 0) {
-        editFuelItems = rec.fuelExpenses.map(f => ({
-          title: f.title || 'Расход топлива',
-          amount: String(f.amount)
-        }));
+        editFuelItems = rec.fuelExpenses.map(f => ({ title: f.title || 'Расход топлива', amount: String(f.amount) }));
       } else if (editRole === 'driver' && Number(rec.fuelTotal) > 0) {
         editFuelItems = [{ title: 'Расход топлива', amount: String(rec.fuelTotal) }];
       } else {
@@ -2799,10 +2923,10 @@
     }
 
     function onEditRoleSelectChange() {
-      const [r, v] = document.getElementById('edit-role-select').value.split('|');
-      const norm = normalizeProfile(r, v);
+      const [r] = document.getElementById('edit-role-select').value.split('|');
+      const norm = normalizeProfile(r);
       editRole = norm.role;
-      editVehicle = norm.vehicle;
+      editVehicle = 'company';
       renderEditLists();
     }
 
@@ -2853,21 +2977,19 @@
       document.getElementById('edit-fuel-box').style.display = isDriver ? 'block' : 'none';
       document.getElementById('edit-fuel-deduct-row').style.display = isDriver ? 'flex' : 'none';
 
-      const sum = calcModalSummary(editRole, editVehicle, editTripAmounts, editFuelItems);
+      const sum = calcModalSummary(editRole, editTripAmounts, editFuelItems);
       document.getElementById('edit-rate-label').textContent = sum.rate;
       document.getElementById('edit-gross-cut-preview').textContent = formatMoney(sum.grossCut);
       document.getElementById('edit-fuel-preview').textContent = `−${formatMoney(sum.fuelTotal)}`;
       document.getElementById('edit-cut-preview').textContent = formatMoney(sum.netEarn);
 
-      const tripRows = document.querySelectorAll('#edit-trips-list .modal-trip-row');
-      tripRows.forEach((row, idx) => {
+      document.querySelectorAll('#edit-trips-list .modal-trip-row').forEach((row, idx) => {
         const num = parseFloat(editTripAmounts[idx]);
         const cutEl = row.querySelector('.modal-trip-cut');
         if (cutEl) cutEl.textContent = `+${formatMoney(num > 0 ? calcCut(num, sum.rate) : 0)}`;
       });
 
-      const fuelRows = document.querySelectorAll('#edit-fuel-list .modal-fuel-row');
-      fuelRows.forEach((row, idx) => {
+      document.querySelectorAll('#edit-fuel-list .modal-fuel-row').forEach((row, idx) => {
         const num = parseFloat(editFuelItems[idx]?.amount);
         const cutEl = row.querySelector('.modal-trip-idx span');
         if (cutEl) cutEl.textContent = num > 0 ? `−${formatMoney(roundMoney(num))}` : 'ГСМ';
@@ -2875,23 +2997,11 @@
     }
 
     function renderEditLists() {
-      const rate = getRateForProfile(editRole, editVehicle);
+      const rate = getRateForProfile(editRole);
       document.getElementById('edit-fuel-box').style.display = editRole === 'driver' ? 'block' : 'none';
-      renderModalTripRows(
-        'edit-trips-list',
-        editTripAmounts,
-        rate,
-        'onEditTripInput',
-        'removeEditTripRow'
-      );
+      renderModalTripRows('edit-trips-list', editTripAmounts, rate, 'onEditTripInput', 'removeEditTripRow');
       if (editRole === 'driver') {
-        renderModalFuelRows(
-          'edit-fuel-list',
-          editFuelItems,
-          'onEditFuelTitleInput',
-          'onEditFuelAmountInput',
-          'removeEditFuelRow'
-        );
+        renderModalFuelRows('edit-fuel-list', editFuelItems, 'onEditFuelTitleInput', 'onEditFuelAmountInput', 'removeEditFuelRow');
       } else {
         document.getElementById('edit-fuel-list').innerHTML = '';
       }
@@ -2901,18 +3011,11 @@
     function saveEditedDay() {
       if (!editingOriginalDate) return;
       const newDate = document.getElementById('edit-date-input').value;
-      if (!newDate) {
-        showToast('Выберите дату смены');
+      if (!newDate || newDate > getTodayISO()) {
+        showToast('Выберите корректную дату');
         return;
       }
-      if (newDate > getTodayISO()) {
-        showToast('Дата не может быть в будущем');
-        return;
-      }
-      const validAmounts = editTripAmounts
-        .map(v => parseFloat(v))
-        .filter(a => Number.isFinite(a) && a > 0);
-
+      const validAmounts = editTripAmounts.map(v => parseFloat(v)).filter(a => Number.isFinite(a) && a > 0);
       const validFuels = editRole === 'driver'
         ? editFuelItems
             .filter(item => Number.isFinite(parseFloat(item.amount)) && parseFloat(item.amount) > 0)
@@ -2928,13 +3031,7 @@
         return;
       }
 
-      if (newDate !== editingOriginalDate && appStore.data.records.some(r => r.date === newDate)) {
-        if (!confirm(`За ${formatDateRu(newDate)} уже есть запись. Перезаписать её?`)) {
-          return;
-        }
-      }
-
-      const rate = getRateForProfile(editRole, editVehicle);
+      const rate = getRateForProfile(editRole);
       const trips = validAmounts.map((amount, idx) => ({
         id: Date.now() + idx + Math.random(),
         amount,
@@ -2951,7 +3048,7 @@
         date: newDate,
         type: 'work',
         role: editRole,
-        vehicle: editVehicle,
+        vehicle: 'company',
         rate,
         trips,
         fuelExpenses: validFuels,
@@ -2977,11 +3074,20 @@
     }
 
     function deleteHistoryRecord(date) {
-      if (!confirm(`Удалить запись за ${formatDateRu(date)}?`)) return;
+      const target = appStore.data.records.find(r => r.date === date);
+      if (!target) return;
+      lastDeletedRecord = target;
       appStore.data.records = appStore.data.records.filter(r => r.date !== date);
       persistAndSync();
       render();
-      showToast('Запись удалена');
+      showToast(`Удалена запись за ${formatDateRu(date)}`, () => {
+        if (!lastDeletedRecord) return;
+        appStore.data.records.unshift(lastDeletedRecord);
+        lastDeletedRecord = null;
+        persistAndSync();
+        render();
+        showToast('Запись восстановлена');
+      });
     }
 
     function changeMonth(delta) {
@@ -3020,8 +3126,7 @@
       };
 
       records.forEach(r => {
-        if (!inRange(r.date)) return;
-        if (r.type === 'off') return;
+        if (!inRange(r.date) || r.type === 'off') return;
         const inferred = inferProfileFromRate(r.rate);
         const recRole = r.role === 'driver' ? 'driver' : (r.role === 'loader' ? 'loader' : inferred.role);
         const rTrips = r.trips ? r.trips.length : 0;
@@ -3030,13 +3135,10 @@
           : roundMoney(r.grossCut != null ? r.grossCut : (r.totalEarn || 0));
         const rFuel = getRecordFuelTotal(r, recRole);
         const rNet = roundMoney(rGrossCut - rFuel);
-        const rGross = r.totalGross || 0;
 
-        if (rGrossCut > 0 || rTrips > 0) {
-          shifts++;
-        }
+        if (rGrossCut > 0 || rTrips > 0) shifts++;
         earn += rNet;
-        gross += rGross;
+        gross += r.totalGross || 0;
         fuelSum += rFuel;
         trips += rTrips;
       });
@@ -3051,9 +3153,7 @@
         gross += (activeDay.trips || []).reduce((s, t) => s + t.amount, 0);
         fuelSum += activeFuel;
         trips += (activeDay.trips || []).length;
-        if ((activeDay.trips && activeDay.trips.length > 0)) {
-          shifts++;
-        }
+        if (activeDay.trips && activeDay.trips.length > 0) shifts++;
       }
 
       earn = roundMoney(earn);
@@ -3070,45 +3170,42 @@
       document.getElementById('current-date-display').textContent = formatDateRu(activeDate);
       document.getElementById('current-weekday-display').textContent = formatWeekdayRu(activeDate);
 
-      const savedNorm = normalizeProfile(d.role, d.vehicle);
-      const savedRate = getRateForProfile(savedNorm.role, savedNorm.vehicle);
-      document.getElementById('idle-role-label').textContent = getProfileLabel(savedNorm.role, savedNorm.vehicle);
-      document.getElementById('idle-rate-badge').textContent = `${savedRate}%`;
-      syncDropdownActiveStates('idle-role-dropdown', savedNorm.role, savedNorm.vehicle);
+      const savedNorm = normalizeProfile(d.role);
+      const currentNorm = d.activeDay
+        ? normalizeProfile(d.activeDay.role || savedNorm.role)
+        : savedNorm;
+      const currentRate = getRateForProfile(currentNorm.role);
 
-      const effectiveRole = d.activeDay ? (d.activeDay.role === 'driver' ? 'driver' : 'loader') : savedNorm.role;
-      const isDriverProfile = effectiveRole === 'driver';
-      document.getElementById('standalone-fuel-card').style.display = isDriverProfile ? 'block' : 'none';
+      document.getElementById('role-caption').textContent = d.activeDay
+        ? 'Роль и ставка в текущей смене'
+        : 'Роль и ставка перед стартом смены';
+      document.getElementById('role-label').textContent = getProfileLabel(currentNorm.role);
+      document.getElementById('rate-badge').textContent = `${currentRate}%`;
+      syncDropdownActiveStates(currentNorm.role);
+
+      document.getElementById('standalone-fuel-card').style.display = currentNorm.role === 'driver' ? 'block' : 'none';
 
       const statusEl = document.getElementById('shift-status');
       const idleBox = document.getElementById('idle-controls');
       const activeBox = document.getElementById('active-controls');
+      const guideEl = document.getElementById('workflow-guide');
 
       if (d.activeDay) {
-        const activeNorm = normalizeProfile(
-          d.activeDay.role || savedNorm.role,
-          d.activeDay.vehicle || savedNorm.vehicle
-        );
-        const activeRate = getRateForProfile(activeNorm.role, activeNorm.vehicle);
-        const isDriver = activeNorm.role === 'driver';
-
-        statusEl.textContent = `Смена идёт · ${activeRate}%`;
+        statusEl.textContent = `Смена идёт · ${currentRate}%`;
         statusEl.className = 'status-pill active';
         idleBox.style.display = 'none';
         activeBox.style.display = 'block';
+        guideEl.innerHTML = '<span class="guide-icon">✦</span><span><strong>Шаг 3 из 3:</strong> Введите сумму рейса и нажмите «+ Рейс», затем закройте смену (пустая смена в архив не попадёт).</span>';
 
-        document.getElementById('active-role-label').textContent = getProfileLabel(activeNorm.role, activeNorm.vehicle);
-        document.getElementById('active-rate-badge').textContent = `${activeRate}%`;
-        document.getElementById('active-rate-label').textContent = activeRate;
-        document.getElementById('active-rate-bar').textContent = activeRate;
-        syncDropdownActiveStates('active-role-dropdown', activeNorm.role, activeNorm.vehicle);
+        document.getElementById('active-rate-label').textContent = currentRate;
+        document.getElementById('active-rate-bar').textContent = currentRate;
 
         const trips = d.activeDay.trips || [];
         document.getElementById('active-trips-count').textContent = trips.length;
 
         const grossCut = roundMoney(trips.reduce((sum, t) => sum + t.earn, 0));
-        const fuelList = isDriver && Array.isArray(d.activeDay.fuelExpenses) ? d.activeDay.fuelExpenses : [];
-        const fuelTotal = isDriver ? roundMoney(fuelList.reduce((sum, f) => sum + f.amount, 0)) : 0;
+        const fuelList = currentNorm.role === 'driver' && Array.isArray(d.activeDay.fuelExpenses) ? d.activeDay.fuelExpenses : [];
+        const fuelTotal = currentNorm.role === 'driver' ? roundMoney(fuelList.reduce((sum, f) => sum + f.amount, 0)) : 0;
         const netDayEarn = roundMoney(grossCut - fuelTotal);
 
         document.getElementById('active-day-earn').textContent = formatMoney(netDayEarn);
@@ -3118,7 +3215,7 @@
 
         const listEl = document.getElementById('active-trips-list');
         if (trips.length === 0) {
-          listEl.innerHTML = '<div class="empty-note">Добавьте первый рейс за эту смену</div>';
+          listEl.innerHTML = '<div class="empty-note">Пока нет рейсов — можно добавить рейс или сразу нажать «Завершить день»</div>';
         } else {
           listEl.innerHTML = trips.map((t, idx) => `
             <div class="trip-item">
@@ -3138,6 +3235,7 @@
         statusEl.className = 'status-pill idle';
         idleBox.style.display = 'block';
         activeBox.style.display = 'none';
+        guideEl.innerHTML = '<span class="guide-icon">✦</span><span><strong>Порядок работы:</strong> выберите роль и ставку → нажмите «Начать день» → вносите рейсы и закройте смену.</span>';
       }
 
       const [my, mm] = selectedMonth.split('-').map(Number);
@@ -3152,7 +3250,12 @@
       document.getElementById('stat-month').textContent = formatMoney(mStats.earn);
       document.getElementById('stat-month-sub').textContent = mStats.fuelSum > 0
         ? `${mStats.trips} рейс(ов) · ${mStats.shifts} смен · ГСМ −${formatMoney(mStats.fuelSum)}`
-        : `${mStats.trips} рейс(ов) · ${mStats.shifts} смен`;
+        : `${mStats.trips} рейс(ов) · ${mStats.shifts} смен · оборот ${formatMoney(mStats.gross)}`;
+
+      const netRatio = mStats.gross > 0 ? Math.max(0, Math.min(100, Math.round((mStats.earn / mStats.gross) * 100))) : 0;
+      document.getElementById('stat-share-label').textContent = `${netRatio}%`;
+      document.getElementById('stat-share-fill').style.width = `${netRatio}%`;
+
       document.getElementById('stat-avg-day').textContent = formatMoney(mStats.avgPerShift);
       document.getElementById('stat-avg-day-sub').textContent = `${mStats.shifts} рабочих смен`;
 
@@ -3175,13 +3278,13 @@
       const historyEl = document.getElementById('history-list');
 
       if (sortedRecords.length === 0) {
-        historyEl.innerHTML = '<div class="empty-note">История пока пуста. Начните день или добавьте прошлый отработанный день.</div>';
+        historyEl.innerHTML = '<div class="empty-note">Архив пока пуст. Начните смену или добавьте прошлый день.</div>';
       } else {
         historyEl.innerHTML = sortedRecords.map(rec => {
           const inferred = inferProfileFromRate(rec.rate);
-          const recNorm = normalizeProfile(rec.role || inferred.role, rec.vehicle || inferred.vehicle);
-          const recRate = rec.rate != null ? Number(rec.rate) : getRateForProfile(recNorm.role, recNorm.vehicle);
-          const roleBadge = getProfileLabel(recNorm.role, recNorm.vehicle);
+          const recNorm = normalizeProfile(rec.role || inferred.role);
+          const recRate = rec.rate != null ? Number(rec.rate) : getRateForProfile(recNorm.role);
+          const roleBadge = getProfileLabel(recNorm.role);
           const recFuel = getRecordFuelTotal(rec, recNorm.role);
           const recNet = getRecordNetEarn(rec, recNorm.role);
 
@@ -3231,7 +3334,7 @@
     }
 
     function initIcon() {
-      const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f7c600"/><stop offset="100%" stop-color="#e0b200"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="url(#bg)"/><g transform="translate(36, 128) scale(6.9)"><rect x="4" y="6" width="33" height="21" rx="3" fill="#181c20"/><line x1="15" y1="6" x2="15" y2="27" stroke="#f6c300" stroke-width="1.6"/><line x1="26" y1="6" x2="26" y2="27" stroke="#f6c300" stroke-width="1.6"/><path d="M39 11H48.5C50.2 11 51.7 12 52.4 13.5L56.5 21.5C57.2 22.7 57.5 24 57.5 25.3V27H39V11Z" fill="#181c20"/><path d="M41.5 13.5H48.2C49.1 13.5 49.9 14 50.3 14.8L53.2 20.5H41.5V13.5Z" fill="#f6c300"/><rect x="3" y="26.5" width="56" height="3.2" rx="1.5" fill="#181c20"/><rect x="55" y="22.5" width="3" height="2.5" rx="1" fill="#ffffff"/><circle cx="15" cy="31.5" r="5.5" fill="#181c20" stroke="#f6c300" stroke-width="2"/><circle cx="15" cy="31.5" r="1.8" fill="#f6c300"/><circle cx="48" cy="31.5" r="5.5" fill="#181c20" stroke="#f6c300" stroke-width="2"/><circle cx="48" cy="31.5" r="1.8" fill="#f6c300"/></g></svg>`;
+      const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffe047"/><stop offset="100%" stop-color="#e5b700"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="url(#bg)"/><g transform="translate(36, 128) scale(6.9)"><rect x="4" y="6" width="33" height="21" rx="3" fill="#181c20"/><line x1="15" y1="6" x2="15" y2="27" stroke="#f6c300" stroke-width="1.6"/><line x1="26" y1="6" x2="26" y2="27" stroke="#f6c300" stroke-width="1.6"/><path d="M39 11H48.5C50.2 11 51.7 12 52.4 13.5L56.5 21.5C57.2 22.7 57.5 24 57.5 25.3V27H39V11Z" fill="#181c20"/><path d="M41.5 13.5H48.2C49.1 13.5 49.9 14 50.3 14.8L53.2 20.5H41.5V13.5Z" fill="#f6c300"/><rect x="3" y="26.5" width="56" height="3.2" rx="1.5" fill="#181c20"/><rect x="55" y="22.5" width="3" height="2.5" rx="1" fill="#ffffff"/><circle cx="15" cy="31.5" r="5.5" fill="#181c20" stroke="#f6c300" stroke-width="2"/><circle cx="15" cy="31.5" r="1.8" fill="#f6c300"/><circle cx="48" cy="31.5" r="5.5" fill="#181c20" stroke="#f6c300" stroke-width="2"/><circle cx="48" cy="31.5" r="1.8" fill="#f6c300"/></g></svg>`;
       const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(iconSvg);
 
       const favicon = document.createElement('link');
