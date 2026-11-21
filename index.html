@@ -1371,7 +1371,6 @@
               <div class="date-main" id="current-date-display">—</div>
               <div class="date-weekday" id="current-weekday-display">—</div>
             </div>
-            <button class="icon-btn" type="button" onclick="openDateModal()" title="Изменить дату вручную">✏️</button>
           </div>
 
           <div id="idle-controls">
@@ -1738,18 +1737,6 @@
     </div>
   </div>
 
-  <!-- Модалка даты -->
-  <div class="modal-backdrop" id="date-modal" onclick="closeOnBackdrop(event, 'date-modal')">
-    <div class="modal">
-      <div class="modal-head">
-        <div class="modal-title">Установить рабочую дату</div>
-        <button class="icon-btn" type="button" onclick="closeModal('date-modal')">✕</button>
-      </div>
-      <input type="date" id="manual-date-input" class="modal-date-input" />
-      <button class="btn btn-primary btn-full" type="button" onclick="saveManualDate()">Сохранить дату</button>
-    </div>
-  </div>
-
   <div class="toast" id="toast"></div>
 
   <script>
@@ -1869,7 +1856,6 @@
     function defaultData() {
       return {
         currentDate: getTodayISO(),
-        manualDateOverride: false,
         role: 'loader',
         vehicle: 'company',
         activeDay: null,
@@ -1881,9 +1867,6 @@
     function getDisplayDate(data) {
       if (data.activeDay && data.activeDay.date) {
         return data.activeDay.date;
-      }
-      if (data.manualDateOverride && data.currentDate) {
-        return data.currentDate;
       }
       return getTodayISO();
     }
@@ -2046,7 +2029,6 @@
             theme: parsed.theme || 'dark',
             data: {
               currentDate: parsed.data?.currentDate || getTodayISO(),
-              manualDateOverride: Boolean(parsed.data?.manualDateOverride),
               role: norm.role,
               vehicle: norm.vehicle,
               activeDay,
@@ -2188,7 +2170,6 @@
           appStore.data = {
             ...defaultData(),
             ...out.state,
-            manualDateOverride: Boolean(out.state.manualDateOverride),
             role: norm.role,
             vehicle: norm.vehicle
           };
@@ -2245,7 +2226,6 @@
             appStore.data = {
               ...defaultData(),
               ...out.state,
-              manualDateOverride: Boolean(out.state.manualDateOverride),
               role: norm.role,
               vehicle: norm.vehicle
             };
@@ -2275,26 +2255,25 @@
     /* Рабочий день */
     function startDay() {
       closeAllDropdowns();
-      const targetDate = getDisplayDate(appStore.data);
+      const todayISO = getTodayISO();
       const norm = normalizeProfile(appStore.data.role, appStore.data.vehicle);
       const chosenRate = getRateForProfile(norm.role, norm.vehicle);
 
-      appStore.data.currentDate = targetDate;
-      appStore.data.manualDateOverride = false;
+      appStore.data.currentDate = todayISO;
       appStore.data.activeDay = {
-        date: targetDate,
+        date: todayISO,
         role: norm.role,
         vehicle: norm.vehicle,
         rate: chosenRate,
         trips: [],
         fuelExpenses: []
       };
-      selectedMonth = targetDate.slice(0, 7);
+      selectedMonth = todayISO.slice(0, 7);
       const quickDateEl = document.getElementById('quick-fuel-date');
-      if (quickDateEl) quickDateEl.value = targetDate;
+      if (quickDateEl) quickDateEl.value = todayISO;
       persistAndSync();
       render();
-      showToast(`Смена начата за ${formatDateRu(targetDate)} (${chosenRate}%)`);
+      showToast(`Смена начата за ${formatDateRu(todayISO)} (${chosenRate}%)`);
     }
 
     function updateCutPreview() {
@@ -2478,7 +2457,6 @@
       const todayISO = getTodayISO();
       appStore.data.activeDay = null;
       appStore.data.currentDate = todayISO;
-      appStore.data.manualDateOverride = false;
       selectedMonth = date.slice(0, 7);
       const quickDateEl = document.getElementById('quick-fuel-date');
       if (quickDateEl) quickDateEl.value = todayISO;
@@ -3019,41 +2997,12 @@
       render();
     }
 
-    function openDateModal() {
-      closeAllDropdowns();
-      document.getElementById('manual-date-input').value = getDisplayDate(appStore.data);
-      document.getElementById('date-modal').classList.add('open');
-    }
-
     function closeModal(id) {
       document.getElementById(id).classList.remove('open');
     }
 
     function closeOnBackdrop(e, id) {
       if (e.target.id === id) closeModal(id);
-    }
-
-    function saveManualDate() {
-      const val = document.getElementById('manual-date-input').value;
-      if (!val) return;
-      appStore.data.currentDate = val;
-      appStore.data.manualDateOverride = val !== getTodayISO();
-      if (appStore.data.activeDay) {
-        appStore.data.activeDay.date = val;
-      }
-      const quickDateEl = document.getElementById('quick-fuel-date');
-      if (quickDateEl) quickDateEl.value = val;
-      selectedMonth = val.slice(0, 7);
-      if (rangeState.preset === 'month') {
-        const bounds = getMonthBoundsISO(selectedMonth);
-        rangeState.from = bounds.first;
-        rangeState.to = bounds.last;
-        syncRangeInputs();
-      }
-      persistAndSync();
-      closeModal('date-modal');
-      render();
-      showToast('Рабочая дата обновлена');
     }
 
     function calcRangeStats(records, activeDay, fromISO, toISO) {
