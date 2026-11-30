@@ -1828,7 +1828,7 @@
             </button>
             <div class="role-menu" onclick="event.stopPropagation()">
               <div class="role-menu-head">
-                <span>Роли и %</span>
+                <span>Роли и ставка</span>
                 <button type="button" class="rate-edit-toggle-btn" id="toggle-rates-edit-btn" onclick="toggleInlineRateEditor(event)">✎ Настроить %</button>
               </div>
               <div class="role-option-row">
@@ -1873,6 +1873,12 @@
                   <span class="role-pct-suffix">%</span>
                 </div>
               </div>
+              <div class="role-option-row">
+                <button type="button" class="role-option" data-role="duty" onclick="selectRole('duty')">
+                  <span>Дежурный</span>
+                  <span class="role-option-pct" id="menu-pct-duty">100% · чистыми</span>
+                </button>
+              </div>
               <div class="role-menu-footer" id="inline-rate-footer" style="display:none;">
                 <button type="button" class="role-reset-btn" onclick="resetDefaultRates(event)">Сброс (19% / 37%)</button>
                 <button type="button" class="role-save-btn" onclick="saveInlineRates(event)">Применить</button>
@@ -1904,7 +1910,7 @@
                 <button class="btn btn-primary" type="button" onclick="addTrip()">+ Рейс</button>
               </div>
               <div class="preview-cut">
-                <span>Ваш доход (<span id="active-rate-label">19</span>%):</span>
+                <span id="active-rate-prefix">Ваш доход (<span id="active-rate-label">19</span>%):</span>
                 <strong id="cut-preview">0 ₽</strong>
               </div>
             </div>
@@ -1913,7 +1919,7 @@
 
             <div class="day-summary-bar">
               <div>
-                <div>Итого за смену (<span id="active-trips-count">0</span> рейс(а) · <span id="active-rate-bar">19</span>%):</div>
+                <div id="active-summary-title">Итого за смену (<span id="active-trips-count">0</span> рейс(а) · <span id="active-rate-bar">19</span>%):</div>
                 <div class="day-summary-note" id="active-day-breakdown">Рейсы: 0 ₽</div>
               </div>
               <strong id="active-day-earn">0 ₽</strong>
@@ -2068,8 +2074,9 @@
         <select id="past-role-select" class="role-select" onchange="onPastRoleSelectChange()">
           <option value="loader">Грузчик</option>
           <option value="driver">Водитель</option>
+          <option value="duty">Дежурный (100% чистыми)</option>
         </select>
-        <div class="modal-rate-row">
+        <div class="modal-rate-row" id="past-rate-row">
           <label for="past-rate-input">Процент за выбранную роль</label>
           <div class="modal-rate-input-wrap">
             <input
@@ -2105,7 +2112,7 @@
           <strong style="color:var(--text);" id="past-turnover-preview">0 ₽</strong>
         </div>
         <div class="preview-cut" style="padding:0 0 6px;">
-          <span>По рейсам (<span id="past-rate-label">19</span>%):</span>
+          <span id="past-rate-prefix">По рейсам (<span id="past-rate-label">19</span>%):</span>
           <strong id="past-gross-cut-preview">0 ₽</strong>
         </div>
         <div class="preview-cut" id="past-fuel-deduct-row" style="display:none;padding:0 0 6px;">
@@ -2139,8 +2146,9 @@
         <select id="edit-role-select" class="role-select" onchange="onEditRoleSelectChange()">
           <option value="loader">Грузчик</option>
           <option value="driver">Водитель</option>
+          <option value="duty">Дежурный (100% чистыми)</option>
         </select>
-        <div class="modal-rate-row">
+        <div class="modal-rate-row" id="edit-rate-row">
           <label for="edit-rate-input">Процент за выбранную роль</label>
           <div class="modal-rate-input-wrap">
             <input
@@ -2176,7 +2184,7 @@
           <strong style="color:var(--text);" id="edit-turnover-preview">0 ₽</strong>
         </div>
         <div class="preview-cut" style="padding:0 0 6px;">
-          <span>По рейсам (<span id="edit-rate-label">19</span>%):</span>
+          <span id="edit-rate-prefix">По рейсам (<span id="edit-rate-label">19</span>%):</span>
           <strong id="edit-gross-cut-preview">0 ₽</strong>
         </div>
         <div class="preview-cut" id="edit-fuel-deduct-row" style="display:none;padding:0 0 6px;">
@@ -2254,12 +2262,22 @@
       return num % 1 === 0 ? String(num) : String(roundMoney(num));
     }
 
-    const normalizeRole = (role) => (role === 'driver' ? 'driver' : 'loader');
+    const normalizeRole = (role) => (role === 'driver' ? 'driver' : (role === 'duty' ? 'duty' : 'loader'));
     const getRate = (role, sourceData) => {
+      const safeRole = normalizeRole(role);
+      if (safeRole === 'duty') return 100;
       const rates = getConfiguredRates(sourceData);
-      return normalizeRole(role) === 'driver' ? rates.driver : rates.loader;
+      return safeRole === 'driver' ? rates.driver : rates.loader;
     };
-    const getRoleLabel = (role) => (normalizeRole(role) === 'driver' ? 'Водитель' : 'Грузчик');
+    const getRoleLabel = (role) => {
+      const safeRole = normalizeRole(role);
+      if (safeRole === 'driver') return 'Водитель';
+      if (safeRole === 'duty') return 'Дежурный';
+      return 'Грузчик';
+    };
+    const formatRoleBadgeText = (role, rate) => {
+      return normalizeRole(role) === 'duty' ? '100% чистыми' : `${formatRateLabel(rate)}%`;
+    };
     const normalizeFuelTitle = (title) => String(title || '').trim() || 'Расход топлива';
     const uid = () => Date.now() + Math.random();
 
@@ -2315,6 +2333,7 @@
     }
 
     function calcCut(amount, ratePercent) {
+      if (Number(ratePercent) === 100) return roundMoney(amount);
       return roundMoney(amount * (ratePercent / 100));
     }
 
@@ -2357,9 +2376,11 @@
 
     function buildDayRecord({ date, role, rate: explicitRate, trips, fuelExpenses }) {
       const safeRole = normalizeRole(role);
-      const rate = explicitRate != null && Number.isFinite(Number(explicitRate)) && Number(explicitRate) > 0 && Number(explicitRate) <= 100
-        ? roundMoney(Number(explicitRate))
-        : getRate(safeRole);
+      const rate = safeRole === 'duty'
+        ? 100
+        : (explicitRate != null && Number.isFinite(Number(explicitRate)) && Number(explicitRate) > 0 && Number(explicitRate) <= 100
+            ? roundMoney(Number(explicitRate))
+            : getRate(safeRole));
       const cleanTrips = (trips || [])
         .map(t => {
           const amount = roundMoney(Number(t.amount));
@@ -2451,9 +2472,11 @@
         ? {
             date: rawData.activeDay.date || getTodayISO(),
             role: normalizeRole(rawData.activeDay.role || role),
-            rate: rawData.activeDay.rate != null && Number(rawData.activeDay.rate) > 0 && Number(rawData.activeDay.rate) <= 100
-              ? roundMoney(Number(rawData.activeDay.rate))
-              : (normalizeRole(rawData.activeDay.role || role) === 'driver' ? rates.driver : rates.loader),
+            rate: normalizeRole(rawData.activeDay.role || role) === 'duty'
+              ? 100
+              : (rawData.activeDay.rate != null && Number(rawData.activeDay.rate) > 0 && Number(rawData.activeDay.rate) <= 100
+                  ? roundMoney(Number(rawData.activeDay.rate))
+                  : (normalizeRole(rawData.activeDay.role || role) === 'driver' ? rates.driver : rates.loader)),
             trips: Array.isArray(rawData.activeDay.trips) ? rawData.activeDay.trips : [],
             fuelExpenses: Array.isArray(rawData.activeDay.fuelExpenses) ? rawData.activeDay.fuelExpenses : []
           }
@@ -2699,7 +2722,9 @@
 
       if (appStore.data.activeDay) {
         const activeRole = normalizeRole(appStore.data.activeDay.role || appStore.data.role);
-        const updatedActiveRate = activeRole === 'driver' ? nextRates.driver : nextRates.loader;
+        const updatedActiveRate = activeRole === 'duty'
+          ? 100
+          : (activeRole === 'driver' ? nextRates.driver : nextRates.loader);
         appStore.data.activeDay.rate = updatedActiveRate;
         appStore.data.activeDay.trips = (appStore.data.activeDay.trips || []).map(t => ({
           ...t,
@@ -3049,12 +3074,13 @@
       initQuickFuelDate();
       persistAndSync();
       render();
-      showToast(`Смена открыта · ${getRoleLabel(role)} ${chosenRate}%`, 'success');
+      showToast(`Смена открыта · ${getRoleLabel(role)} (${formatRoleBadgeText(role, chosenRate)})`, 'success');
     }
 
     function getActiveEffectiveRate() {
       const active = appStore.data.activeDay;
       const role = normalizeRole(active?.role || appStore.data.role);
+      if (role === 'duty') return 100;
       if (active && active.rate != null && Number(active.rate) > 0 && Number(active.rate) <= 100) {
         return roundMoney(Number(active.rate));
       }
@@ -3259,10 +3285,13 @@
     }
 
     function calcModalSummary(role, tripStrList, fuelList, customRate) {
+      const safeRole = normalizeRole(role);
       const parsedRate = parseFloat(customRate);
-      const rate = Number.isFinite(parsedRate) && parsedRate > 0 && parsedRate <= 100
-        ? roundMoney(parsedRate)
-        : getRate(role);
+      const rate = safeRole === 'duty'
+        ? 100
+        : (Number.isFinite(parsedRate) && parsedRate > 0 && parsedRate <= 100
+            ? roundMoney(parsedRate)
+            : getRate(safeRole));
       const totalGross = roundMoney(
         tripStrList.reduce((sum, v) => {
           const num = parseFloat(v);
@@ -3370,12 +3399,19 @@
 
     function updatePastTotalsOnly() {
       const isDriver = pastRole === 'driver';
+      const isDuty = pastRole === 'duty';
+      document.getElementById('past-rate-row').style.display = isDuty ? 'none' : 'flex';
       document.getElementById('past-fuel-box').style.display = isDriver ? 'block' : 'none';
       document.getElementById('past-fuel-deduct-row').style.display = isDriver ? 'flex' : 'none';
 
       const sum = calcModalSummary(pastRole, pastTripAmounts, pastFuelItems, pastCustomRate);
       document.getElementById('past-turnover-preview').textContent = formatMoney(sum.totalGross);
-      document.getElementById('past-rate-label').textContent = formatRateLabel(sum.rate);
+      const pastPrefixEl = document.getElementById('past-rate-prefix');
+      if (pastPrefixEl) {
+        pastPrefixEl.innerHTML = isDuty
+          ? 'По рейсам (без %, полная сумма):'
+          : `По рейсам (<span id="past-rate-label">${formatRateLabel(sum.rate)}</span>%):`;
+      }
       document.getElementById('past-gross-cut-preview').textContent = formatMoney(sum.grossCut);
       document.getElementById('past-fuel-preview').textContent = `−${formatMoney(sum.fuelTotal)}`;
       document.getElementById('past-cut-preview').textContent = formatMoney(sum.netEarn);
@@ -3412,12 +3448,15 @@
         showToast('Выберите корректную дату', 'warn');
         return;
       }
-      const rawRate = parseFloat(document.getElementById('past-rate-input').value);
-      if (!Number.isFinite(rawRate) || rawRate <= 0 || rawRate > 100) {
-        showToast('Укажите процент от 0.1 до 100', 'warn');
-        return;
+      let chosenRate = 100;
+      if (pastRole !== 'duty') {
+        const rawRate = parseFloat(document.getElementById('past-rate-input').value);
+        if (!Number.isFinite(rawRate) || rawRate <= 0 || rawRate > 100) {
+          showToast('Укажите процент от 0.1 до 100', 'warn');
+          return;
+        }
+        chosenRate = roundMoney(rawRate);
       }
-      const chosenRate = roundMoney(rawRate);
 
       const validAmounts = pastTripAmounts.map(v => parseFloat(v)).filter(a => Number.isFinite(a) && a > 0);
       const validFuels = pastRole === 'driver'
@@ -3439,7 +3478,9 @@
       const trips = validAmounts.map(amount => ({ id: uid(), amount }));
 
       appStore.data.role = role;
-      appStore.data.rates = { ...getConfiguredRates(appStore.data), [role]: chosenRate };
+      if (role !== 'duty') {
+        appStore.data.rates = { ...getConfiguredRates(appStore.data), [role]: chosenRate };
+      }
       if (appStore.data.activeDay && normalizeRole(appStore.data.activeDay.role) === role) {
         appStore.data.activeDay.rate = chosenRate;
         appStore.data.activeDay.trips = (appStore.data.activeDay.trips || []).map(t => ({
@@ -3540,12 +3581,19 @@
 
     function updateEditTotalsOnly() {
       const isDriver = editRole === 'driver';
+      const isDuty = editRole === 'duty';
+      document.getElementById('edit-rate-row').style.display = isDuty ? 'none' : 'flex';
       document.getElementById('edit-fuel-box').style.display = isDriver ? 'block' : 'none';
       document.getElementById('edit-fuel-deduct-row').style.display = isDriver ? 'flex' : 'none';
 
       const sum = calcModalSummary(editRole, editTripAmounts, editFuelItems, editCustomRate);
       document.getElementById('edit-turnover-preview').textContent = formatMoney(sum.totalGross);
-      document.getElementById('edit-rate-label').textContent = formatRateLabel(sum.rate);
+      const editPrefixEl = document.getElementById('edit-rate-prefix');
+      if (editPrefixEl) {
+        editPrefixEl.innerHTML = isDuty
+          ? 'По рейсам (без %, полная сумма):'
+          : `По рейсам (<span id="edit-rate-label">${formatRateLabel(sum.rate)}</span>%):`;
+      }
       document.getElementById('edit-gross-cut-preview').textContent = formatMoney(sum.grossCut);
       document.getElementById('edit-fuel-preview').textContent = `−${formatMoney(sum.fuelTotal)}`;
       document.getElementById('edit-cut-preview').textContent = formatMoney(sum.netEarn);
@@ -3582,12 +3630,15 @@
         showToast('Выберите корректную дату', 'warn');
         return;
       }
-      const rawRate = parseFloat(document.getElementById('edit-rate-input').value);
-      if (!Number.isFinite(rawRate) || rawRate <= 0 || rawRate > 100) {
-        showToast('Укажите процент от 0.1 до 100', 'warn');
-        return;
+      let chosenRate = 100;
+      if (editRole !== 'duty') {
+        const rawRate = parseFloat(document.getElementById('edit-rate-input').value);
+        if (!Number.isFinite(rawRate) || rawRate <= 0 || rawRate > 100) {
+          showToast('Укажите процент от 0.1 до 100', 'warn');
+          return;
+        }
+        chosenRate = roundMoney(rawRate);
       }
-      const chosenRate = roundMoney(rawRate);
 
       const validAmounts = editTripAmounts.map(v => parseFloat(v)).filter(a => Number.isFinite(a) && a > 0);
       const validFuels = editRole === 'driver'
@@ -3733,14 +3784,16 @@
       document.getElementById('current-weekday-display').textContent = formatWeekdayRu(activeDate);
 
       const currentRole = normalizeRole(d.activeDay?.role || d.role);
+      const isDuty = currentRole === 'duty';
       const currentRate = getActiveEffectiveRate();
       const rateText = formatRateLabel(currentRate);
+      const roleBadgeText = formatRoleBadgeText(currentRole, currentRate);
 
       document.getElementById('role-caption').textContent = d.activeDay
         ? 'Роль и ставка в текущей смене'
         : 'Роль и ставка перед стартом смены';
       document.getElementById('role-label').textContent = getRoleLabel(currentRole);
-      document.getElementById('rate-badge').textContent = `${rateText}%`;
+      document.getElementById('rate-badge').textContent = roleBadgeText;
       syncDropdownActiveStates(currentRole);
       syncRoleRateLabels();
 
@@ -3752,17 +3805,26 @@
       const guideEl = document.getElementById('workflow-guide');
 
       if (d.activeDay) {
-        statusEl.textContent = `Смена идёт · ${rateText}%`;
+        statusEl.textContent = `Смена идёт · ${roleBadgeText}`;
         statusEl.className = 'status-pill active';
         idleBox.style.display = 'none';
         activeBox.style.display = 'block';
         guideEl.innerHTML = '<span class="guide-icon">✦</span><span><strong>Шаг 3 из 3:</strong> Введите сумму рейса и нажмите «+ Рейс», затем закройте смену (пустая смена в архив не попадёт).</span>';
 
-        document.getElementById('active-rate-label').textContent = rateText;
-        document.getElementById('active-rate-bar').textContent = rateText;
+        const activeRatePrefixEl = document.getElementById('active-rate-prefix');
+        if (activeRatePrefixEl) {
+          activeRatePrefixEl.innerHTML = isDuty
+            ? 'Ваш доход (без %, чистыми):'
+            : `Ваш доход (<span id="active-rate-label">${rateText}</span>%):`;
+        }
 
         const trips = d.activeDay.trips || [];
-        document.getElementById('active-trips-count').textContent = trips.length;
+        const activeSummaryTitleEl = document.getElementById('active-summary-title');
+        if (activeSummaryTitleEl) {
+          activeSummaryTitleEl.innerHTML = isDuty
+            ? `Итого за смену (<span id="active-trips-count">${trips.length}</span> рейс(а) · чистыми):`
+            : `Итого за смену (<span id="active-trips-count">${trips.length}</span> рейс(а) · <span id="active-rate-bar">${rateText}</span>%):`;
+        }
 
         const totalGross = roundMoney(trips.reduce((sum, t) => sum + (Number(t.amount) || 0), 0));
         const grossCut = roundMoney(trips.reduce((sum, t) => sum + t.earn, 0));
@@ -3773,7 +3835,9 @@
         document.getElementById('active-day-earn').textContent = formatMoney(netDayEarn);
         document.getElementById('active-day-breakdown').textContent = fuelTotal > 0
           ? `Оборот: ${formatMoney(totalGross)} · Доход: ${formatMoney(grossCut)} · ГСМ: −${formatMoney(fuelTotal)}`
-          : `Оборот: ${formatMoney(totalGross)} · Доход: ${formatMoney(grossCut)}`;
+          : (isDuty
+              ? `Оборот: ${formatMoney(totalGross)} · 100% чистыми`
+              : `Оборот: ${formatMoney(totalGross)} · Доход: ${formatMoney(grossCut)}`);
 
         const listEl = document.getElementById('active-trips-list');
         if (trips.length === 0) {
@@ -3839,7 +3903,8 @@
         .sort((a, b) => {
           const dateCmp = b.date.localeCompare(a.date);
           if (dateCmp !== 0) return dateCmp;
-          return normalizeRole(a.role) === 'loader' ? -1 : 1;
+          const order = { loader: 0, driver: 1, duty: 2 };
+          return (order[normalizeRole(a.role)] ?? 9) - (order[normalizeRole(b.role)] ?? 9);
         });
 
       document.getElementById('history-count').textContent = `${sortedRecords.length} записей`;
@@ -3850,9 +3915,12 @@
       } else {
         historyEl.innerHTML = sortedRecords.map(rec => {
           const recRole = normalizeRole(rec.role);
-          const recRate = rec.rate != null && Number(rec.rate) > 0 && Number(rec.rate) <= 100
-            ? formatRateLabel(rec.rate)
-            : formatRateLabel(getRate(recRole));
+          const recRateNum = recRole === 'duty'
+            ? 100
+            : (rec.rate != null && Number(rec.rate) > 0 && Number(rec.rate) <= 100
+                ? Number(rec.rate)
+                : getRate(recRole));
+          const recRateBadge = formatRoleBadgeText(recRole, recRateNum);
           const roleBadge = getRoleLabel(recRole);
           const recKey = escapeAttr(getRecordKey(rec));
           const fuelItems = getRecordFuelList(rec, recRole);
@@ -3885,7 +3953,7 @@
               <div class="history-top">
                 <div class="history-date-wrap">
                   <span class="history-date">${formatDateRu(rec.date)}</span>
-                  <span class="history-rate-tag">${recRate}%</span>
+                  <span class="history-rate-tag">${recRateBadge}</span>
                   <span class="history-role-tag">${roleBadge}</span>
                   ${recFuel > 0 ? `<span class="history-fuel-tag">ГСМ −${formatMoney(recFuel)}</span>` : ''}
                 </div>
