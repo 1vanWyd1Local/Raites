@@ -1136,6 +1136,22 @@
       color: var(--danger);
     }
 
+
+    .history-metrics-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .history-gross-sub {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
     .history-earn {
       font-weight: 900;
       font-size: 16.5px;
@@ -1503,6 +1519,168 @@
       transform: scale(0.95);
     }
 
+
+    .role-menu-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 14px;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .rate-edit-toggle-btn {
+      border: 1px solid rgba(247, 198, 0, 0.45);
+      background: var(--primary-soft);
+      color: var(--text);
+      border-radius: 7px;
+      padding: 3px 8px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .rate-edit-toggle-btn:hover {
+      background: var(--primary);
+      color: var(--primary-text);
+    }
+
+    .role-option-row {
+      display: flex;
+      align-items: stretch;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .role-option-row:last-child {
+      border-bottom: none;
+    }
+
+    .role-option-row .role-option {
+      border-bottom: none;
+      flex: 1;
+    }
+
+    .role-pct-edit-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 10px 6px 4px;
+      background: transparent;
+    }
+
+    .role-pct-input {
+      width: 58px;
+      padding: 5px 6px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 800;
+      text-align: right;
+      outline: none;
+    }
+
+    .role-pct-input:focus {
+      border-color: var(--primary);
+      background: var(--surface-solid);
+      box-shadow: 0 0 0 2px var(--primary-soft);
+    }
+
+    .role-pct-suffix {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+
+    .role-menu-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      background: var(--surface-2);
+      border-top: 1px solid var(--border);
+    }
+
+    .role-reset-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 7px;
+    }
+
+    .role-reset-btn:hover {
+      color: var(--text);
+      background: var(--surface-3);
+    }
+
+    .role-save-btn {
+      border: none;
+      background: var(--primary);
+      color: var(--primary-text);
+      font-size: 11.5px;
+      font-weight: 850;
+      cursor: pointer;
+      padding: 5px 11px;
+      border-radius: 8px;
+    }
+
+    .role-save-btn:hover {
+      filter: brightness(1.04);
+    }
+
+    .modal-rate-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .modal-rate-row label {
+      margin: 0 !important;
+      font-size: 12px !important;
+      font-weight: 700 !important;
+      color: var(--text-muted) !important;
+    }
+
+    .modal-rate-input-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .modal-rate-input {
+      width: 74px;
+      padding: 7px 9px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-solid);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 800;
+      text-align: right;
+      outline: none;
+    }
+
+    .modal-rate-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
     .empty-note {
       text-align: center;
       color: var(--text-muted);
@@ -1648,15 +1826,57 @@
                 <span class="role-chevron">▼</span>
               </div>
             </button>
-            <div class="role-menu">
-              <button type="button" class="role-option" data-role="loader" onclick="selectRole('loader')">
-                <span>Грузчик</span>
-                <span class="role-option-pct">19%</span>
-              </button>
-              <button type="button" class="role-option" data-role="driver" onclick="selectRole('driver')">
-                <span>Водитель</span>
-                <span class="role-option-pct">37%</span>
-              </button>
+            <div class="role-menu" onclick="event.stopPropagation()">
+              <div class="role-menu-head">
+                <span>Роли и %</span>
+                <button type="button" class="rate-edit-toggle-btn" id="toggle-rates-edit-btn" onclick="toggleInlineRateEditor(event)">✎ Настроить %</button>
+              </div>
+              <div class="role-option-row">
+                <button type="button" class="role-option" data-role="loader" onclick="selectRole('loader')">
+                  <span>Грузчик</span>
+                  <span class="role-option-pct" id="menu-pct-loader">19%</span>
+                </button>
+                <div class="role-pct-edit-wrap" id="inline-rate-wrap-loader" style="display:none;">
+                  <input
+                    type="number"
+                    inputmode="decimal"
+                    step="0.1"
+                    min="0.1"
+                    max="100"
+                    id="inline-rate-loader"
+                    class="role-pct-input"
+                    aria-label="Процент грузчика"
+                    oninput="onInlineRatesInput()"
+                    onkeydown="if(event.key==='Enter'){event.preventDefault();saveInlineRates(event);}"
+                  />
+                  <span class="role-pct-suffix">%</span>
+                </div>
+              </div>
+              <div class="role-option-row">
+                <button type="button" class="role-option" data-role="driver" onclick="selectRole('driver')">
+                  <span>Водитель</span>
+                  <span class="role-option-pct" id="menu-pct-driver">37%</span>
+                </button>
+                <div class="role-pct-edit-wrap" id="inline-rate-wrap-driver" style="display:none;">
+                  <input
+                    type="number"
+                    inputmode="decimal"
+                    step="0.1"
+                    min="0.1"
+                    max="100"
+                    id="inline-rate-driver"
+                    class="role-pct-input"
+                    aria-label="Процент водителя"
+                    oninput="onInlineRatesInput()"
+                    onkeydown="if(event.key==='Enter'){event.preventDefault();saveInlineRates(event);}"
+                  />
+                  <span class="role-pct-suffix">%</span>
+                </div>
+              </div>
+              <div class="role-menu-footer" id="inline-rate-footer" style="display:none;">
+                <button type="button" class="role-reset-btn" onclick="resetDefaultRates(event)">Сброс (19% / 37%)</button>
+                <button type="button" class="role-save-btn" onclick="saveInlineRates(event)">Применить</button>
+              </div>
             </div>
           </div>
 
@@ -1846,9 +2066,25 @@
 
         <label for="past-role-select" style="display:block;font-size:11.5px;font-weight:700;color:var(--text-muted);margin-bottom:6px;">Роль и ставка</label>
         <select id="past-role-select" class="role-select" onchange="onPastRoleSelectChange()">
-          <option value="loader">Грузчик · 19%</option>
-          <option value="driver">Водитель · 37%</option>
+          <option value="loader">Грузчик</option>
+          <option value="driver">Водитель</option>
         </select>
+        <div class="modal-rate-row">
+          <label for="past-rate-input">Процент за выбранную роль</label>
+          <div class="modal-rate-input-wrap">
+            <input
+              type="number"
+              inputmode="decimal"
+              step="0.1"
+              min="0.1"
+              max="100"
+              id="past-rate-input"
+              class="modal-rate-input"
+              oninput="onModalRateInput('past', this.value)"
+            />
+            <span class="role-pct-suffix">%</span>
+          </div>
+        </div>
       </div>
 
       <div class="section-box">
@@ -1864,6 +2100,10 @@
       </div>
 
       <div class="section-box">
+        <div class="preview-cut" style="padding:0 0 6px;">
+          <span>Оборот за смену:</span>
+          <strong style="color:var(--text);" id="past-turnover-preview">0 ₽</strong>
+        </div>
         <div class="preview-cut" style="padding:0 0 6px;">
           <span>По рейсам (<span id="past-rate-label">19</span>%):</span>
           <strong id="past-gross-cut-preview">0 ₽</strong>
@@ -1897,9 +2137,25 @@
 
         <label for="edit-role-select" style="display:block;font-size:11.5px;font-weight:700;color:var(--text-muted);margin-bottom:6px;">Роль и ставка</label>
         <select id="edit-role-select" class="role-select" onchange="onEditRoleSelectChange()">
-          <option value="loader">Грузчик · 19%</option>
-          <option value="driver">Водитель · 37%</option>
+          <option value="loader">Грузчик</option>
+          <option value="driver">Водитель</option>
         </select>
+        <div class="modal-rate-row">
+          <label for="edit-rate-input">Процент за выбранную роль</label>
+          <div class="modal-rate-input-wrap">
+            <input
+              type="number"
+              inputmode="decimal"
+              step="0.1"
+              min="0.1"
+              max="100"
+              id="edit-rate-input"
+              class="modal-rate-input"
+              oninput="onModalRateInput('edit', this.value)"
+            />
+            <span class="role-pct-suffix">%</span>
+          </div>
+        </div>
       </div>
 
       <div class="section-box">
@@ -1915,6 +2171,10 @@
       </div>
 
       <div class="section-box">
+        <div class="preview-cut" style="padding:0 0 6px;">
+          <span>Оборот за смену:</span>
+          <strong style="color:var(--text);" id="edit-turnover-preview">0 ₽</strong>
+        </div>
         <div class="preview-cut" style="padding:0 0 6px;">
           <span>По рейсам (<span id="edit-rate-label">19</span>%):</span>
           <strong id="edit-gross-cut-preview">0 ₽</strong>
@@ -1970,11 +2230,35 @@
 
   <script>
     const STORAGE_KEY = 'trip_tracker_d1_v1';
-    const RATES = { loader: 19, driver: 37 };
+    const DEFAULT_RATES = { loader: 19, driver: 37 };
     const UNDO_DURATION_MS = 5000;
 
+    function sanitizeRateValue(val, fallback) {
+      const num = parseFloat(val);
+      if (!Number.isFinite(num) || num <= 0 || num > 100) return fallback;
+      return Math.round(num * 100) / 100;
+    }
+
+    function getConfiguredRates(sourceData) {
+      const src = sourceData || appStore?.data || {};
+      const custom = src.rates || {};
+      return {
+        loader: sanitizeRateValue(custom.loader, DEFAULT_RATES.loader),
+        driver: sanitizeRateValue(custom.driver, DEFAULT_RATES.driver)
+      };
+    }
+
+    function formatRateLabel(rate) {
+      const num = Number(rate);
+      if (!Number.isFinite(num)) return '0';
+      return num % 1 === 0 ? String(num) : String(roundMoney(num));
+    }
+
     const normalizeRole = (role) => (role === 'driver' ? 'driver' : 'loader');
-    const getRate = (role) => (normalizeRole(role) === 'driver' ? RATES.driver : RATES.loader);
+    const getRate = (role, sourceData) => {
+      const rates = getConfiguredRates(sourceData);
+      return normalizeRole(role) === 'driver' ? rates.driver : rates.loader;
+    };
     const getRoleLabel = (role) => (normalizeRole(role) === 'driver' ? 'Водитель' : 'Грузчик');
     const normalizeFuelTitle = (title) => String(title || '').trim() || 'Расход топлива';
     const uid = () => Date.now() + Math.random();
@@ -2053,6 +2337,13 @@
       return [];
     }
 
+    function getRecordGrossTotal(rec) {
+      if (Array.isArray(rec.trips) && rec.trips.length > 0) {
+        return roundMoney(rec.trips.reduce((s, t) => s + (Number(t.amount) || 0), 0));
+      }
+      return roundMoney(rec.totalGross || 0);
+    }
+
     function getRecordFuelTotal(rec, role) {
       return roundMoney(getRecordFuelList(rec, role).reduce((s, f) => s + Number(f.amount || 0), 0));
     }
@@ -2064,9 +2355,11 @@
       return roundMoney(grossCut - getRecordFuelTotal(rec, role));
     }
 
-    function buildDayRecord({ date, role, trips, fuelExpenses }) {
+    function buildDayRecord({ date, role, rate: explicitRate, trips, fuelExpenses }) {
       const safeRole = normalizeRole(role);
-      const rate = getRate(safeRole);
+      const rate = explicitRate != null && Number.isFinite(Number(explicitRate)) && Number(explicitRate) > 0 && Number(explicitRate) <= 100
+        ? roundMoney(Number(explicitRate))
+        : getRate(safeRole);
       const cleanTrips = (trips || [])
         .map(t => {
           const amount = roundMoney(Number(t.amount));
@@ -2102,7 +2395,7 @@
       };
     }
 
-    function upsertRecordByDateAndRole(records, date, role, incomingTrips, incomingFuels) {
+    function upsertRecordByDateAndRole(records, date, role, incomingTrips, incomingFuels, explicitRate) {
       const targetRole = normalizeRole(role);
       const idx = records.findIndex(r => r.date === date && r.type !== 'off' && normalizeRole(r.role) === targetRole);
 
@@ -2110,6 +2403,7 @@
         const built = buildDayRecord({
           date,
           role: targetRole,
+          rate: explicitRate,
           trips: incomingTrips,
           fuelExpenses: incomingFuels
         });
@@ -2117,12 +2411,19 @@
       }
 
       const existing = records[idx];
-      const existingTrips = Array.isArray(existing.trips) ? existing.trips : [];
+      const effectiveRate = explicitRate != null && Number.isFinite(Number(explicitRate)) && Number(explicitRate) > 0 && Number(explicitRate) <= 100
+        ? roundMoney(Number(explicitRate))
+        : getRate(targetRole);
+      const existingTrips = (Array.isArray(existing.trips) ? existing.trips : []).map(t => ({
+        ...t,
+        earn: calcCut(Number(t.amount) || 0, effectiveRate)
+      }));
       const existingFuels = getRecordFuelList(existing, targetRole);
 
       const merged = buildDayRecord({
         date,
         role: targetRole,
+        rate: effectiveRate,
         trips: [...existingTrips, ...(incomingTrips || [])],
         fuelExpenses: targetRole === 'driver' ? [...existingFuels, ...(incomingFuels || [])] : []
       });
@@ -2136,6 +2437,7 @@
       return {
         currentDate: getTodayISO(),
         role: 'loader',
+        rates: { ...DEFAULT_RATES },
         activeDay: null,
         records: [],
         updatedAt: Date.now()
@@ -2144,11 +2446,14 @@
 
     function normalizeIncomingData(rawData) {
       const role = normalizeRole(rawData?.role);
+      const rates = getConfiguredRates(rawData);
       const activeDay = rawData?.activeDay
         ? {
             date: rawData.activeDay.date || getTodayISO(),
             role: normalizeRole(rawData.activeDay.role || role),
-            rate: getRate(rawData.activeDay.role || role),
+            rate: rawData.activeDay.rate != null && Number(rawData.activeDay.rate) > 0 && Number(rawData.activeDay.rate) <= 100
+              ? roundMoney(Number(rawData.activeDay.rate))
+              : (normalizeRole(rawData.activeDay.role || role) === 'driver' ? rates.driver : rates.loader),
             trips: Array.isArray(rawData.activeDay.trips) ? rawData.activeDay.trips : [],
             fuelExpenses: Array.isArray(rawData.activeDay.fuelExpenses) ? rawData.activeDay.fuelExpenses : []
           }
@@ -2157,6 +2462,7 @@
       return {
         currentDate: rawData?.currentDate || getTodayISO(),
         role,
+        rates,
         activeDay,
         records: Array.isArray(rawData?.records) ? rawData.records : [],
         updatedAt: rawData?.updatedAt || Date.now()
@@ -2175,12 +2481,15 @@
     let undoStackExpiresAt = 0;
     let undoExpireTimer = null;
 
+    let inlineRatesEditing = false;
     let pastRole = appStore.data.role;
+    let pastCustomRate = getRate(appStore.data.role);
     let pastTripAmounts = [''];
     let pastFuelItems = [{ title: '', amount: '' }];
 
     let editingTargetKey = null;
     let editRole = 'loader';
+    let editCustomRate = DEFAULT_RATES.loader;
     let editTripAmounts = [''];
     let editFuelItems = [];
 
@@ -2329,6 +2638,104 @@
       wrap.querySelectorAll('.role-option').forEach(opt => {
         opt.classList.toggle('active', opt.dataset.role === role);
       });
+    }
+
+    function syncRoleRateLabels() {
+      const rates = getConfiguredRates(appStore.data);
+      const loaderLbl = document.getElementById('menu-pct-loader');
+      const driverLbl = document.getElementById('menu-pct-driver');
+      if (loaderLbl) loaderLbl.textContent = `${formatRateLabel(rates.loader)}%`;
+      if (driverLbl) driverLbl.textContent = `${formatRateLabel(rates.driver)}%`;
+
+      const loaderInp = document.getElementById('inline-rate-loader');
+      const driverInp = document.getElementById('inline-rate-driver');
+      if (loaderInp && document.activeElement !== loaderInp) loaderInp.value = formatRateLabel(rates.loader);
+      if (driverInp && document.activeElement !== driverInp) driverInp.value = formatRateLabel(rates.driver);
+    }
+
+    function toggleInlineRateEditor(event) {
+      if (event) event.stopPropagation();
+      inlineRatesEditing = !inlineRatesEditing;
+      const rates = getConfiguredRates(appStore.data);
+      document.getElementById('inline-rate-loader').value = formatRateLabel(rates.loader);
+      document.getElementById('inline-rate-driver').value = formatRateLabel(rates.driver);
+      document.getElementById('inline-rate-wrap-loader').style.display = inlineRatesEditing ? 'inline-flex' : 'none';
+      document.getElementById('inline-rate-wrap-driver').style.display = inlineRatesEditing ? 'inline-flex' : 'none';
+      document.getElementById('inline-rate-footer').style.display = inlineRatesEditing ? 'flex' : 'none';
+      document.getElementById('toggle-rates-edit-btn').textContent = inlineRatesEditing ? '✕ Закрыть' : '✎ Настроить %';
+      if (inlineRatesEditing) {
+        setTimeout(() => document.getElementById('inline-rate-loader').focus(), 20);
+      }
+    }
+
+    function onInlineRatesInput() {
+      const loaderVal = parseFloat(document.getElementById('inline-rate-loader').value);
+      const driverVal = parseFloat(document.getElementById('inline-rate-driver').value);
+      const currentRates = getConfiguredRates(appStore.data);
+      const nextLoader = Number.isFinite(loaderVal) && loaderVal > 0 && loaderVal <= 100 ? roundMoney(loaderVal) : currentRates.loader;
+      const nextDriver = Number.isFinite(driverVal) && driverVal > 0 && driverVal <= 100 ? roundMoney(driverVal) : currentRates.driver;
+
+      document.getElementById('menu-pct-loader').textContent = `${formatRateLabel(nextLoader)}%`;
+      document.getElementById('menu-pct-driver').textContent = `${formatRateLabel(nextDriver)}%`;
+    }
+
+    function applyRatesUpdate(nextLoaderRaw, nextDriverRaw, toastMsg) {
+      const currentRates = getConfiguredRates(appStore.data);
+      const loaderNum = parseFloat(nextLoaderRaw);
+      const driverNum = parseFloat(nextDriverRaw);
+
+      if (!Number.isFinite(loaderNum) || loaderNum <= 0 || loaderNum > 100 ||
+          !Number.isFinite(driverNum) || driverNum <= 0 || driverNum > 100) {
+        showToast('Введите процент от 0.1 до 100', 'warn');
+        return false;
+      }
+
+      const nextRates = {
+        loader: roundMoney(loaderNum),
+        driver: roundMoney(driverNum)
+      };
+
+      appStore.data.rates = nextRates;
+
+      if (appStore.data.activeDay) {
+        const activeRole = normalizeRole(appStore.data.activeDay.role || appStore.data.role);
+        const updatedActiveRate = activeRole === 'driver' ? nextRates.driver : nextRates.loader;
+        appStore.data.activeDay.rate = updatedActiveRate;
+        appStore.data.activeDay.trips = (appStore.data.activeDay.trips || []).map(t => ({
+          ...t,
+          earn: calcCut(t.amount, updatedActiveRate)
+        }));
+      }
+
+      inlineRatesEditing = false;
+      document.getElementById('inline-rate-wrap-loader').style.display = 'none';
+      document.getElementById('inline-rate-wrap-driver').style.display = 'none';
+      document.getElementById('inline-rate-footer').style.display = 'none';
+      document.getElementById('toggle-rates-edit-btn').textContent = '✎ Настроить %';
+
+      persistAndSync();
+      render();
+      updateCutPreview();
+      if (toastMsg) showToast(toastMsg, 'success');
+      return true;
+    }
+
+    function saveInlineRates(event) {
+      if (event) event.stopPropagation();
+      const loaderVal = document.getElementById('inline-rate-loader').value;
+      const driverVal = document.getElementById('inline-rate-driver').value;
+      if (applyRatesUpdate(loaderVal, driverVal, 'Проценты ролей обновлены')) {
+        closeAllDropdowns();
+      }
+    }
+
+    function resetDefaultRates(event) {
+      if (event) event.stopPropagation();
+      document.getElementById('inline-rate-loader').value = String(DEFAULT_RATES.loader);
+      document.getElementById('inline-rate-driver').value = String(DEFAULT_RATES.driver);
+      if (applyRatesUpdate(DEFAULT_RATES.loader, DEFAULT_RATES.driver, 'Сброшено: грузчик 19%, водитель 37%')) {
+        closeAllDropdowns();
+      }
     }
 
     function selectRole(role) {
@@ -2645,10 +3052,18 @@
       showToast(`Смена открыта · ${getRoleLabel(role)} ${chosenRate}%`, 'success');
     }
 
+    function getActiveEffectiveRate() {
+      const active = appStore.data.activeDay;
+      const role = normalizeRole(active?.role || appStore.data.role);
+      if (active && active.rate != null && Number(active.rate) > 0 && Number(active.rate) <= 100) {
+        return roundMoney(Number(active.rate));
+      }
+      return getRate(role);
+    }
+
     function updateCutPreview() {
-      const role = normalizeRole(appStore.data.activeDay?.role || appStore.data.role);
       const val = parseFloat(document.getElementById('trip-amount').value);
-      document.getElementById('cut-preview').textContent = formatMoney(val > 0 ? calcCut(val, getRate(role)) : 0);
+      document.getElementById('cut-preview').textContent = formatMoney(val > 0 ? calcCut(val, getActiveEffectiveRate()) : 0);
     }
 
     function addTrip() {
@@ -2661,7 +3076,7 @@
         input.focus();
         return;
       }
-      const earn = calcCut(amount, getRate(active.role || appStore.data.role));
+      const earn = calcCut(amount, getActiveEffectiveRate());
       active.trips.push({ id: uid(), amount, earn });
       input.value = '';
       document.getElementById('cut-preview').textContent = '0\u00A0₽';
@@ -2755,7 +3170,8 @@
         date,
         role,
         active.trips || [],
-        role === 'driver' ? (active.fuelExpenses || []) : []
+        role === 'driver' ? (active.fuelExpenses || []) : [],
+        getActiveEffectiveRate()
       );
 
       appStore.data.activeDay = null;
@@ -2842,8 +3258,17 @@
       }).join('');
     }
 
-    function calcModalSummary(role, tripStrList, fuelList) {
-      const rate = getRate(role);
+    function calcModalSummary(role, tripStrList, fuelList, customRate) {
+      const parsedRate = parseFloat(customRate);
+      const rate = Number.isFinite(parsedRate) && parsedRate > 0 && parsedRate <= 100
+        ? roundMoney(parsedRate)
+        : getRate(role);
+      const totalGross = roundMoney(
+        tripStrList.reduce((sum, v) => {
+          const num = parseFloat(v);
+          return num > 0 ? sum + roundMoney(num) : sum;
+        }, 0)
+      );
       const grossCut = roundMoney(
         tripStrList.reduce((sum, v) => {
           const num = parseFloat(v);
@@ -2858,25 +3283,43 @@
             }, 0)
           )
         : 0;
-      return { rate, grossCut, fuelTotal, netEarn: roundMoney(grossCut - fuelTotal) };
+      return { rate, totalGross, grossCut, fuelTotal, netEarn: roundMoney(grossCut - fuelTotal) };
+    }
+
+    function onModalRateInput(mode, val) {
+      const num = parseFloat(val);
+      const safeRole = mode === 'past' ? pastRole : editRole;
+      const fallback = getRate(safeRole);
+      const validRate = Number.isFinite(num) && num > 0 && num <= 100 ? roundMoney(num) : fallback;
+      if (mode === 'past') {
+        pastCustomRate = validRate;
+        updatePastTotalsOnly();
+      } else {
+        editCustomRate = validRate;
+        updateEditTotalsOnly();
+      }
     }
 
     function openPastDayModal() {
       closeAllDropdowns();
       const todayISO = getTodayISO();
       pastRole = normalizeRole(appStore.data.role);
+      pastCustomRate = getRate(pastRole);
       pastTripAmounts = [''];
       pastFuelItems = [{ title: '', amount: '' }];
 
       document.getElementById('past-date-input').value = addDaysISO(todayISO, -1);
       document.getElementById('past-date-input').max = todayISO;
       document.getElementById('past-role-select').value = pastRole;
+      document.getElementById('past-rate-input').value = formatRateLabel(pastCustomRate);
       renderPastLists();
       document.getElementById('past-day-modal').classList.add('open');
     }
 
     function onPastRoleSelectChange() {
       pastRole = normalizeRole(document.getElementById('past-role-select').value);
+      pastCustomRate = getRate(pastRole);
+      document.getElementById('past-rate-input').value = formatRateLabel(pastCustomRate);
       if (pastRole === 'driver' && pastFuelItems.length === 0) {
         pastFuelItems = [{ title: '', amount: '' }];
       }
@@ -2930,8 +3373,9 @@
       document.getElementById('past-fuel-box').style.display = isDriver ? 'block' : 'none';
       document.getElementById('past-fuel-deduct-row').style.display = isDriver ? 'flex' : 'none';
 
-      const sum = calcModalSummary(pastRole, pastTripAmounts, pastFuelItems);
-      document.getElementById('past-rate-label').textContent = sum.rate;
+      const sum = calcModalSummary(pastRole, pastTripAmounts, pastFuelItems, pastCustomRate);
+      document.getElementById('past-turnover-preview').textContent = formatMoney(sum.totalGross);
+      document.getElementById('past-rate-label').textContent = formatRateLabel(sum.rate);
       document.getElementById('past-gross-cut-preview').textContent = formatMoney(sum.grossCut);
       document.getElementById('past-fuel-preview').textContent = `−${formatMoney(sum.fuelTotal)}`;
       document.getElementById('past-cut-preview').textContent = formatMoney(sum.netEarn);
@@ -2950,7 +3394,7 @@
     }
 
     function renderPastLists() {
-      const rate = getRate(pastRole);
+      const rate = pastCustomRate;
       document.getElementById('past-fuel-box').style.display = pastRole === 'driver' ? 'block' : 'none';
       renderModalTripRows('past-trips-list', pastTripAmounts, rate, 'onPastTripInput', 'removePastTripRow');
       if (pastRole === 'driver') {
@@ -2968,6 +3412,13 @@
         showToast('Выберите корректную дату', 'warn');
         return;
       }
+      const rawRate = parseFloat(document.getElementById('past-rate-input').value);
+      if (!Number.isFinite(rawRate) || rawRate <= 0 || rawRate > 100) {
+        showToast('Укажите процент от 0.1 до 100', 'warn');
+        return;
+      }
+      const chosenRate = roundMoney(rawRate);
+
       const validAmounts = pastTripAmounts.map(v => parseFloat(v)).filter(a => Number.isFinite(a) && a > 0);
       const validFuels = pastRole === 'driver'
         ? pastFuelItems
@@ -2988,7 +3439,15 @@
       const trips = validAmounts.map(amount => ({ id: uid(), amount }));
 
       appStore.data.role = role;
-      appStore.data.records = upsertRecordByDateAndRole(appStore.data.records, dateVal, role, trips, validFuels);
+      appStore.data.rates = { ...getConfiguredRates(appStore.data), [role]: chosenRate };
+      if (appStore.data.activeDay && normalizeRole(appStore.data.activeDay.role) === role) {
+        appStore.data.activeDay.rate = chosenRate;
+        appStore.data.activeDay.trips = (appStore.data.activeDay.trips || []).map(t => ({
+          ...t,
+          earn: calcCut(t.amount, chosenRate)
+        }));
+      }
+      appStore.data.records = upsertRecordByDateAndRole(appStore.data.records, dateVal, role, trips, validFuels, chosenRate);
 
       selectedMonth = dateVal.slice(0, 7);
       if (rangeState.preset === 'month') {
@@ -3011,10 +3470,14 @@
 
       editingTargetKey = recordKey;
       editRole = normalizeRole(rec.role);
+      editCustomRate = rec.rate != null && Number(rec.rate) > 0 && Number(rec.rate) <= 100
+        ? roundMoney(Number(rec.rate))
+        : getRate(editRole);
 
       document.getElementById('edit-date-input').value = rec.date;
       document.getElementById('edit-date-input').max = getTodayISO();
       document.getElementById('edit-role-select').value = editRole;
+      document.getElementById('edit-rate-input').value = formatRateLabel(editCustomRate);
 
       const trips = Array.isArray(rec.trips) ? rec.trips : [];
       editTripAmounts = trips.length > 0 ? trips.map(t => String(t.amount)) : [''];
@@ -3028,6 +3491,8 @@
 
     function onEditRoleSelectChange() {
       editRole = normalizeRole(document.getElementById('edit-role-select').value);
+      editCustomRate = getRate(editRole);
+      document.getElementById('edit-rate-input').value = formatRateLabel(editCustomRate);
       renderEditLists();
     }
 
@@ -3078,8 +3543,9 @@
       document.getElementById('edit-fuel-box').style.display = isDriver ? 'block' : 'none';
       document.getElementById('edit-fuel-deduct-row').style.display = isDriver ? 'flex' : 'none';
 
-      const sum = calcModalSummary(editRole, editTripAmounts, editFuelItems);
-      document.getElementById('edit-rate-label').textContent = sum.rate;
+      const sum = calcModalSummary(editRole, editTripAmounts, editFuelItems, editCustomRate);
+      document.getElementById('edit-turnover-preview').textContent = formatMoney(sum.totalGross);
+      document.getElementById('edit-rate-label').textContent = formatRateLabel(sum.rate);
       document.getElementById('edit-gross-cut-preview').textContent = formatMoney(sum.grossCut);
       document.getElementById('edit-fuel-preview').textContent = `−${formatMoney(sum.fuelTotal)}`;
       document.getElementById('edit-cut-preview').textContent = formatMoney(sum.netEarn);
@@ -3098,7 +3564,7 @@
     }
 
     function renderEditLists() {
-      const rate = getRate(editRole);
+      const rate = editCustomRate;
       document.getElementById('edit-fuel-box').style.display = editRole === 'driver' ? 'block' : 'none';
       renderModalTripRows('edit-trips-list', editTripAmounts, rate, 'onEditTripInput', 'removeEditTripRow');
       if (editRole === 'driver') {
@@ -3116,6 +3582,13 @@
         showToast('Выберите корректную дату', 'warn');
         return;
       }
+      const rawRate = parseFloat(document.getElementById('edit-rate-input').value);
+      if (!Number.isFinite(rawRate) || rawRate <= 0 || rawRate > 100) {
+        showToast('Укажите процент от 0.1 до 100', 'warn');
+        return;
+      }
+      const chosenRate = roundMoney(rawRate);
+
       const validAmounts = editTripAmounts.map(v => parseFloat(v)).filter(a => Number.isFinite(a) && a > 0);
       const validFuels = editRole === 'driver'
         ? editFuelItems
@@ -3135,6 +3608,7 @@
       const editedRecord = buildDayRecord({
         date: newDate,
         role: editRole,
+        rate: chosenRate,
         trips: validAmounts.map(amount => ({ id: uid(), amount })),
         fuelExpenses: validFuels
       });
@@ -3259,14 +3733,16 @@
       document.getElementById('current-weekday-display').textContent = formatWeekdayRu(activeDate);
 
       const currentRole = normalizeRole(d.activeDay?.role || d.role);
-      const currentRate = getRate(currentRole);
+      const currentRate = getActiveEffectiveRate();
+      const rateText = formatRateLabel(currentRate);
 
       document.getElementById('role-caption').textContent = d.activeDay
         ? 'Роль и ставка в текущей смене'
         : 'Роль и ставка перед стартом смены';
       document.getElementById('role-label').textContent = getRoleLabel(currentRole);
-      document.getElementById('rate-badge').textContent = `${currentRate}%`;
+      document.getElementById('rate-badge').textContent = `${rateText}%`;
       syncDropdownActiveStates(currentRole);
+      syncRoleRateLabels();
 
       document.getElementById('standalone-fuel-card').style.display = currentRole === 'driver' ? 'block' : 'none';
 
@@ -3276,18 +3752,19 @@
       const guideEl = document.getElementById('workflow-guide');
 
       if (d.activeDay) {
-        statusEl.textContent = `Смена идёт · ${currentRate}%`;
+        statusEl.textContent = `Смена идёт · ${rateText}%`;
         statusEl.className = 'status-pill active';
         idleBox.style.display = 'none';
         activeBox.style.display = 'block';
         guideEl.innerHTML = '<span class="guide-icon">✦</span><span><strong>Шаг 3 из 3:</strong> Введите сумму рейса и нажмите «+ Рейс», затем закройте смену (пустая смена в архив не попадёт).</span>';
 
-        document.getElementById('active-rate-label').textContent = currentRate;
-        document.getElementById('active-rate-bar').textContent = currentRate;
+        document.getElementById('active-rate-label').textContent = rateText;
+        document.getElementById('active-rate-bar').textContent = rateText;
 
         const trips = d.activeDay.trips || [];
         document.getElementById('active-trips-count').textContent = trips.length;
 
+        const totalGross = roundMoney(trips.reduce((sum, t) => sum + (Number(t.amount) || 0), 0));
         const grossCut = roundMoney(trips.reduce((sum, t) => sum + t.earn, 0));
         const fuelList = currentRole === 'driver' && Array.isArray(d.activeDay.fuelExpenses) ? d.activeDay.fuelExpenses : [];
         const fuelTotal = currentRole === 'driver' ? roundMoney(fuelList.reduce((sum, f) => sum + f.amount, 0)) : 0;
@@ -3295,8 +3772,8 @@
 
         document.getElementById('active-day-earn').textContent = formatMoney(netDayEarn);
         document.getElementById('active-day-breakdown').textContent = fuelTotal > 0
-          ? `Рейсы: ${formatMoney(grossCut)} · ГСМ: −${formatMoney(fuelTotal)}`
-          : `Рейсы: ${formatMoney(grossCut)}`;
+          ? `Оборот: ${formatMoney(totalGross)} · Доход: ${formatMoney(grossCut)} · ГСМ: −${formatMoney(fuelTotal)}`
+          : `Оборот: ${formatMoney(totalGross)} · Доход: ${formatMoney(grossCut)}`;
 
         const listEl = document.getElementById('active-trips-list');
         if (trips.length === 0) {
@@ -3373,10 +3850,13 @@
       } else {
         historyEl.innerHTML = sortedRecords.map(rec => {
           const recRole = normalizeRole(rec.role);
-          const recRate = rec.rate != null ? Number(rec.rate) : getRate(recRole);
+          const recRate = rec.rate != null && Number(rec.rate) > 0 && Number(rec.rate) <= 100
+            ? formatRateLabel(rec.rate)
+            : formatRateLabel(getRate(recRole));
           const roleBadge = getRoleLabel(recRole);
           const recKey = escapeAttr(getRecordKey(rec));
           const fuelItems = getRecordFuelList(rec, recRole);
+          const recGross = getRecordGrossTotal(rec);
           const recFuel = getRecordFuelTotal(rec, recRole);
           const recNet = getRecordNetEarn(rec, recRole);
 
@@ -3409,7 +3889,10 @@
                   <span class="history-role-tag">${roleBadge}</span>
                   ${recFuel > 0 ? `<span class="history-fuel-tag">ГСМ −${formatMoney(recFuel)}</span>` : ''}
                 </div>
-                <span class="history-earn ${recNet < 0 ? 'negative' : ''}">${formatMoney(recNet)}</span>
+                <div class="history-metrics-right">
+                  <span class="history-earn ${recNet < 0 ? 'negative' : ''}">${formatMoney(recNet)}</span>
+                  <span class="history-gross-sub">Оборот: ${formatMoney(recGross)}</span>
+                </div>
               </div>
               <div class="history-trips">${tripRows}${fuelRows}</div>
               <div class="history-actions">
