@@ -468,6 +468,43 @@
       overflow: hidden;
     }
 
+    .role-card-option {
+      width: 100%;
+      border: 1.5px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      font-size: 14.5px;
+      font-weight: 800;
+      text-align: left;
+      transition: border-color 0.14s ease, background-color 0.14s ease, transform 0.1s ease;
+    }
+
+    .role-card-option:active {
+      transform: scale(0.985);
+    }
+
+    .role-card-option:hover {
+      border-color: var(--border-strong);
+    }
+
+    .role-card-option.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .role-card-option.active .role-option-pct {
+      background: var(--primary);
+      color: var(--primary-text);
+      border-color: var(--primary);
+    }
+
     .role-dropdown-wrap.open .role-menu {
       display: block;
       animation: dropReveal 0.16s ease-out;
@@ -2231,6 +2268,67 @@
     </div>
   </div>
 
+  <!-- Модалка выбора роли и настройки процентов -->
+  <div class="modal-backdrop" id="role-picker-modal" onclick="closeOnBackdrop(event, 'role-picker-modal')">
+    <div class="modal">
+      <div class="modal-head">
+        <div class="modal-title">Роль и ставка</div>
+        <button class="icon-btn" type="button" onclick="closeModal('role-picker-modal')">✕</button>
+      </div>
+
+      <div class="stack" style="margin-bottom:12px;">
+        <button type="button" class="role-card-option" id="modal-role-loader" onclick="pickRoleFromModal('loader')">
+          <span>Грузчик</span>
+          <span class="role-option-pct" id="modal-pct-loader">19%</span>
+        </button>
+        <button type="button" class="role-card-option" id="modal-role-driver" onclick="pickRoleFromModal('driver')">
+          <span>Водитель</span>
+          <span class="role-option-pct" id="modal-pct-driver">37%</span>
+        </button>
+        <button type="button" class="role-card-option" id="modal-role-duty" onclick="pickRoleFromModal('duty')">
+          <span>Дежурный</span>
+          <span class="role-option-pct">100% · чистыми</span>
+        </button>
+      </div>
+
+      <div class="section-box" style="margin-bottom:0;">
+        <h4>Настройка процентов (грузчик / водитель)</h4>
+        <div class="fuel-fields-grid" style="margin-bottom:10px;">
+          <div class="field-col">
+            <label for="modal-rate-loader">Грузчик, %</label>
+            <input
+              type="number"
+              inputmode="decimal"
+              step="0.1"
+              min="0.1"
+              max="100"
+              id="modal-rate-loader"
+              class="text-input"
+              onkeydown="if(event.key==='Enter'){event.preventDefault();saveRatesFromModal();}"
+            />
+          </div>
+          <div class="field-col">
+            <label for="modal-rate-driver">Водитель, %</label>
+            <input
+              type="number"
+              inputmode="decimal"
+              step="0.1"
+              min="0.1"
+              max="100"
+              id="modal-rate-driver"
+              class="text-input"
+              onkeydown="if(event.key==='Enter'){event.preventDefault();saveRatesFromModal();}"
+            />
+          </div>
+        </div>
+        <div class="input-group" style="margin-bottom:0;">
+          <button type="button" class="btn btn-ghost btn-sm" style="flex:1;" onclick="resetRatesFromModal()">Сброс (19 / 37)</button>
+          <button type="button" class="btn btn-primary btn-sm" style="flex:1;" onclick="saveRatesFromModal()">Сохранить %</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div class="toast-layer" id="toast-layer" role="status" aria-live="polite">
     <div class="toast" id="toast-top"></div>
     <div class="toast" id="toast-undo"></div>
@@ -2325,7 +2423,7 @@
       return new Intl.NumberFormat('ru-RU', {
         minimumFractionDigits: safe % 1 === 0 ? 0 : 2,
         maximumFractionDigits: 2
-      }).format(safe) + '\u00A0₽';
+      }).format(safe) + ' ₽';
     }
 
     function roundMoney(num) {
@@ -2641,8 +2739,49 @@
       if (el) el.value = getDisplayDate(appStore.data);
     }
 
+    function openRolePickerModal() {
+      closeAllDropdowns();
+      const currentRole = normalizeRole(appStore.data.activeDay?.role || appStore.data.role);
+      const rates = getConfiguredRates(appStore.data);
+      ['loader', 'driver', 'duty'].forEach(r => {
+        const el = document.getElementById(`modal-role-${r}`);
+        if (el) el.classList.toggle('active', r === currentRole);
+      });
+      document.getElementById('modal-pct-loader').textContent = `${formatRateLabel(rates.loader)}%`;
+      document.getElementById('modal-pct-driver').textContent = `${formatRateLabel(rates.driver)}%`;
+      document.getElementById('modal-rate-loader').value = formatRateLabel(rates.loader);
+      document.getElementById('modal-rate-driver').value = formatRateLabel(rates.driver);
+      document.getElementById('role-picker-modal').classList.add('open');
+    }
+
+    function pickRoleFromModal(role) {
+      selectRole(role);
+      closeModal('role-picker-modal');
+      showToast(`Роль: ${getRoleLabel(role)}`, 'success');
+    }
+
+    function saveRatesFromModal() {
+      const lVal = document.getElementById('modal-rate-loader').value;
+      const dVal = document.getElementById('modal-rate-driver').value;
+      if (applyRatesUpdate(lVal, dVal, 'Проценты ролей обновлены')) {
+        const rates = getConfiguredRates(appStore.data);
+        document.getElementById('modal-pct-loader').textContent = `${formatRateLabel(rates.loader)}%`;
+        document.getElementById('modal-pct-driver').textContent = `${formatRateLabel(rates.driver)}%`;
+      }
+    }
+
+    function resetRatesFromModal() {
+      document.getElementById('modal-rate-loader').value = String(DEFAULT_RATES.loader);
+      document.getElementById('modal-rate-driver').value = String(DEFAULT_RATES.driver);
+      saveRatesFromModal();
+    }
+
     function toggleDropdown(event, id) {
       event.stopPropagation();
+      if (id === 'role-dropdown') {
+        openRolePickerModal();
+        return;
+      }
       const target = document.getElementById(id);
       const willOpen = !target.classList.contains('open');
       closeAllDropdowns();
@@ -3105,7 +3244,7 @@
       const earn = calcCut(amount, getActiveEffectiveRate());
       active.trips.push({ id: uid(), amount, earn });
       input.value = '';
-      document.getElementById('cut-preview').textContent = '0\u00A0₽';
+      document.getElementById('cut-preview').textContent = '0 ₽';
       persistAndSync();
       render();
       showToast(`+${formatMoney(earn)}`, 'success');
