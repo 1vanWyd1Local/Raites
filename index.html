@@ -1718,6 +1718,373 @@
       box-shadow: 0 0 0 3px var(--primary-soft);
     }
 
+
+    /* === АРХИВ СМЕН: ПАНЕЛЬ УПРАВЛЕНИЯ, ФИЛЬТРЫ И ПАГИНАЦИЯ === */
+    .archive-controls {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .archive-top-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+    }
+
+    .archive-search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .archive-search-icon {
+      position: absolute;
+      left: 11px;
+      font-size: 13px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .archive-search-input {
+      width: 100%;
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 11px;
+      padding: 8px 30px 8px 32px;
+      font-size: 13px;
+      font-weight: 650;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .archive-search-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    .archive-search-clear {
+      position: absolute;
+      right: 6px;
+      border: none;
+      background: var(--surface-3);
+      color: var(--text-muted);
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      font-size: 11px;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .archive-search-clear.visible {
+      display: inline-flex;
+    }
+
+    .archive-sort-select {
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 11px;
+      padding: 8px 10px;
+      font-size: 12.5px;
+      font-weight: 750;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .archive-sort-select:focus {
+      border-color: var(--primary);
+    }
+
+    .archive-chips-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .filter-chip {
+      border: 1px solid var(--border);
+      background: var(--surface-solid);
+      color: var(--text-muted);
+      border-radius: 9px;
+      padding: 5px 10px;
+      font-size: 11.5px;
+      font-weight: 750;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .filter-chip:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .filter-chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-text);
+      font-weight: 850;
+    }
+
+    .filter-chip.toggle-adv {
+      margin-left: auto;
+      background: transparent;
+      border-style: dashed;
+    }
+
+    .filter-chip.toggle-adv.has-active {
+      border-style: solid;
+      border-color: var(--primary);
+      color: var(--text);
+      background: var(--primary-soft);
+    }
+
+    .archive-adv-panel {
+      display: none;
+      flex-direction: column;
+      gap: 9px;
+      padding-top: 9px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .archive-adv-panel.open {
+      display: flex;
+    }
+
+    .archive-dates-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .archive-field-mini label {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 750;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    .archive-field-mini input {
+      width: 100%;
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 9px;
+      padding: 6px 9px;
+      font-size: 12.5px;
+      font-weight: 700;
+      outline: none;
+    }
+
+    .archive-field-mini input:focus {
+      border-color: var(--primary);
+    }
+
+    .archive-adv-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .archive-fuel-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .archive-fuel-check input {
+      accent-color: var(--primary);
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+    }
+
+    .archive-reset-btn {
+      border: none;
+      background: var(--danger-soft);
+      color: var(--danger);
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .archive-summary-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 11px;
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .archive-summary-strip strong {
+      color: var(--text);
+      font-weight: 850;
+    }
+
+    .archive-summary-net {
+      color: var(--success-text) !important;
+      font-weight: 900 !important;
+    }
+
+    .history-item-summary-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .history-expand-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-solid);
+      color: var(--text);
+      font-size: 11.5px;
+      font-weight: 750;
+      padding: 4px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: border-color 0.14s ease, background-color 0.14s ease;
+    }
+
+    .history-expand-btn:hover {
+      border-color: var(--primary);
+    }
+
+    .history-details-drawer {
+      display: none;
+      margin-top: 8px;
+    }
+
+    .history-item.expanded .history-details-drawer {
+      display: block;
+    }
+
+    .history-item.expanded .history-trips {
+      margin-top: 0;
+      padding-top: 0;
+      border-top: none;
+    }
+
+    .archive-pagination {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .page-nav-group {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .page-btn {
+      min-width: 32px;
+      height: 32px;
+      padding: 0 8px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.14s ease;
+    }
+
+    .page-btn:hover:not(:disabled):not(.active) {
+      border-color: var(--primary);
+    }
+
+    .page-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-text);
+    }
+
+    .page-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .page-ellipsis {
+      font-size: 12px;
+      color: var(--text-muted);
+      padding: 0 4px;
+      font-weight: 700;
+    }
+
+    .page-size-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .page-size-select {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 5px 8px;
+      font-size: 12px;
+      font-weight: 800;
+      outline: none;
+      cursor: pointer;
+    }
+
+    @media (max-width: 440px) {
+      .archive-top-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
     .empty-note {
       text-align: center;
       color: var(--text-muted);
@@ -1789,9 +2156,7 @@
 
     @media (min-width: 1024px) {
       .history-list {
-        max-height: 460px;
-        overflow-y: auto;
-        padding-right: 4px;
+        padding-right: 2px;
       }
     }
   </style>
@@ -2083,12 +2448,89 @@
           </div>
         </section>
 
-        <section class="card">
+        <section class="card" id="archive-card">
           <div class="card-header">
             <span class="card-label">Архив смен</span>
-            <span style="font-size:12px;font-weight:700;color:var(--text-muted);" id="history-count">0 записей</span>
+            <span style="font-size:12px;font-weight:750;color:var(--text-muted);" id="history-count">0 смен</span>
           </div>
+
+          <div class="archive-controls">
+            <div class="archive-top-row">
+              <div class="archive-search-wrap">
+                <span class="archive-search-icon">🔍</span>
+                <input
+                  type="text"
+                  id="archive-search"
+                  class="archive-search-input"
+                  placeholder="Поиск: дата (15.11), роль, сумма, ГСМ..."
+                  oninput="onArchiveSearchInput(this.value)"
+                />
+                <button
+                  type="button"
+                  id="archive-search-clear"
+                  class="archive-search-clear"
+                  onclick="clearArchiveSearch()"
+                  title="Очистить поиск"
+                >✕</button>
+              </div>
+
+              <select id="archive-sort" class="archive-sort-select" onchange="onArchiveSortChange(this.value)" title="Сортировка смен">
+                <option value="date-desc">📅 Сначала новые</option>
+                <option value="date-asc">📅 Сначала старые</option>
+                <option value="net-desc">💰 Дорогие → дешёвые</option>
+                <option value="net-asc">💸 Дешёвые → дорогие</option>
+                <option value="gross-desc">📦 Оборот: больше → меньше</option>
+                <option value="trips-desc">🚚 Больше всего рейсов</option>
+              </select>
+            </div>
+
+            <div class="archive-chips-row">
+              <button type="button" class="filter-chip active" data-role-filter="all" onclick="setArchiveRoleFilter('all')">Все</button>
+              <button type="button" class="filter-chip" data-role-filter="loader" onclick="setArchiveRoleFilter('loader')">Грузчик</button>
+              <button type="button" class="filter-chip" data-role-filter="driver" onclick="setArchiveRoleFilter('driver')">Водитель</button>
+              <button type="button" class="filter-chip" data-role-filter="duty" onclick="setArchiveRoleFilter('duty')">Дежурный</button>
+              <button type="button" class="filter-chip toggle-adv" id="archive-adv-btn" onclick="toggleArchiveAdvanced()">⚙️ Даты и фильтры</button>
+            </div>
+
+            <div class="archive-adv-panel" id="archive-adv-panel">
+              <div class="archive-dates-grid">
+                <div class="archive-field-mini">
+                  <label for="archive-date-from">С даты</label>
+                  <input type="date" id="archive-date-from" onchange="onArchiveDateChange()" />
+                </div>
+                <div class="archive-field-mini">
+                  <label for="archive-date-to">По дату</label>
+                  <input type="date" id="archive-date-to" onchange="onArchiveDateChange()" />
+                </div>
+              </div>
+              <div class="archive-dates-grid">
+                <div class="archive-field-mini">
+                  <label for="archive-min-earn">Доход от, ₽</label>
+                  <input type="number" inputmode="decimal" id="archive-min-earn" placeholder="0" oninput="onArchiveMinEarnChange(this.value)" />
+                </div>
+                <div class="archive-field-mini">
+                  <label for="archive-max-earn">Доход до, ₽</label>
+                  <input type="number" inputmode="decimal" id="archive-max-earn" placeholder="Любой" oninput="onArchiveMaxEarnChange(this.value)" />
+                </div>
+              </div>
+              <div class="archive-adv-bottom">
+                <label class="archive-fuel-check">
+                  <input type="checkbox" id="archive-only-fuel" onchange="onArchiveFuelToggle(this.checked)" />
+                  <span>Только смены с расходом ГСМ</span>
+                </label>
+                <button type="button" class="archive-reset-btn" onclick="resetArchiveFilters()">Сбросить всё</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="archive-summary-strip" id="archive-summary-strip" style="display:none;">
+            <span id="archive-summary-left">Найдено: <strong>0</strong></span>
+            <span id="archive-summary-right">Чистыми: <strong class="archive-summary-net">0 ₽</strong></span>
+          </div>
+
           <div class="history-list" id="history-list"></div>
+
+          <div class="archive-pagination" id="archive-pagination" style="display:none;"></div>
         </section>
       </div>
     </div>
@@ -2613,6 +3055,335 @@
     let editCustomRate = DEFAULT_RATES.loader;
     let editTripAmounts = [''];
     let editFuelItems = [];
+
+
+    // === СОСТОЯНИЕ АРХИВА СМЕН (ПОИСК, ФИЛЬТРЫ, СОРТИРОВКА, ПАГИНАЦИЯ) ===
+    const archiveState = {
+      search: '',
+      role: 'all',
+      sort: 'date-desc',
+      dateFrom: '',
+      dateTo: '',
+      minEarn: '',
+      maxEarn: '',
+      onlyFuel: false,
+      advOpen: false,
+      page: 1,
+      pageSize: 7,
+      expandedKeys: new Set()
+    };
+
+    function hasActiveArchiveFilters() {
+      return Boolean(
+        archiveState.search.trim() ||
+        archiveState.role !== 'all' ||
+        archiveState.dateFrom ||
+        archiveState.dateTo ||
+        archiveState.minEarn !== '' ||
+        archiveState.maxEarn !== '' ||
+        archiveState.onlyFuel
+      );
+    }
+
+    function updateArchiveFilterIndicators() {
+      const clearBtn = document.getElementById('archive-search-clear');
+      if (clearBtn) {
+        clearBtn.classList.toggle('visible', archiveState.search.length > 0);
+      }
+
+      document.querySelectorAll('[data-role-filter]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.roleFilter === archiveState.role);
+      });
+
+      const advBtn = document.getElementById('archive-adv-btn');
+      if (advBtn) {
+        const hasAdv = Boolean(
+          archiveState.dateFrom ||
+          archiveState.dateTo ||
+          archiveState.minEarn !== '' ||
+          archiveState.maxEarn !== '' ||
+          archiveState.onlyFuel
+        );
+        advBtn.classList.toggle('has-active', hasAdv);
+        advBtn.textContent = archiveState.advOpen
+          ? '▴ Скрыть фильтры'
+          : (hasAdv ? '⚙️ Фильтры (активны)' : '⚙️ Даты и фильтры');
+      }
+    }
+
+    function onArchiveSearchInput(val) {
+      archiveState.search = val;
+      archiveState.page = 1;
+      updateArchiveFilterIndicators();
+      render();
+    }
+
+    function clearArchiveSearch() {
+      archiveState.search = '';
+      archiveState.page = 1;
+      const inp = document.getElementById('archive-search');
+      if (inp) inp.value = '';
+      updateArchiveFilterIndicators();
+      render();
+    }
+
+    function onArchiveSortChange(val) {
+      archiveState.sort = val;
+      archiveState.page = 1;
+      render();
+    }
+
+    function setArchiveRoleFilter(role) {
+      archiveState.role = role;
+      archiveState.page = 1;
+      updateArchiveFilterIndicators();
+      render();
+    }
+
+    function toggleArchiveAdvanced() {
+      archiveState.advOpen = !archiveState.advOpen;
+      const panel = document.getElementById('archive-adv-panel');
+      if (panel) panel.classList.toggle('open', archiveState.advOpen);
+      updateArchiveFilterIndicators();
+    }
+
+    function onArchiveDateChange() {
+      let from = document.getElementById('archive-date-from').value;
+      let to = document.getElementById('archive-date-to').value;
+      if (from && to && from > to) {
+        [from, to] = [to, from];
+        document.getElementById('archive-date-from').value = from;
+        document.getElementById('archive-date-to').value = to;
+      }
+      archiveState.dateFrom = from;
+      archiveState.dateTo = to;
+      archiveState.page = 1;
+      updateArchiveFilterIndicators();
+      render();
+    }
+
+    function onArchiveMinEarnChange(val) {
+      archiveState.minEarn = val;
+      archiveState.page = 1;
+      updateArchiveFilterIndicators();
+      render();
+    }
+
+    function onArchiveMaxEarnChange(val) {
+      archiveState.maxEarn = val;
+      archiveState.page = 1;
+      updateArchiveFilterIndicators();
+      render();
+    }
+
+    function onArchiveFuelToggle(checked) {
+      archiveState.onlyFuel = Boolean(checked);
+      archiveState.page = 1;
+      updateArchiveFilterIndicators();
+      render();
+    }
+
+    function resetArchiveFilters() {
+      archiveState.search = '';
+      archiveState.role = 'all';
+      archiveState.sort = 'date-desc';
+      archiveState.dateFrom = '';
+      archiveState.dateTo = '';
+      archiveState.minEarn = '';
+      archiveState.maxEarn = '';
+      archiveState.onlyFuel = false;
+      archiveState.page = 1;
+
+      const sInp = document.getElementById('archive-search');
+      if (sInp) sInp.value = '';
+      const sortSel = document.getElementById('archive-sort');
+      if (sortSel) sortSel.value = 'date-desc';
+      const dFrom = document.getElementById('archive-date-from');
+      if (dFrom) dFrom.value = '';
+      const dTo = document.getElementById('archive-date-to');
+      if (dTo) dTo.value = '';
+      const minE = document.getElementById('archive-min-earn');
+      if (minE) minE.value = '';
+      const maxE = document.getElementById('archive-max-earn');
+      if (maxE) maxE.value = '';
+      const fuelChk = document.getElementById('archive-only-fuel');
+      if (fuelChk) fuelChk.checked = false;
+
+      updateArchiveFilterIndicators();
+      render();
+      showToast('Фильтры архива сброшены');
+    }
+
+    function toggleHistoryItemExpand(recordKey) {
+      if (archiveState.expandedKeys.has(recordKey)) {
+        archiveState.expandedKeys.delete(recordKey);
+      } else {
+        archiveState.expandedKeys.add(recordKey);
+      }
+      render();
+    }
+
+    function goToArchivePage(pageNum) {
+      archiveState.page = pageNum;
+      render();
+      const card = document.getElementById('archive-card');
+      if (card) {
+        const rect = card.getBoundingClientRect();
+        if (rect.top < 0) {
+          card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+    }
+
+    function changeArchivePageSize(newSize) {
+      archiveState.pageSize = Number(newSize) || 7;
+      archiveState.page = 1;
+      render();
+    }
+
+    function getFilteredAndSortedArchive(records) {
+      const query = archiveState.search.trim().toLowerCase();
+      const minVal = archiveState.minEarn !== '' && Number.isFinite(parseFloat(archiveState.minEarn))
+        ? parseFloat(archiveState.minEarn)
+        : null;
+      const maxVal = archiveState.maxEarn !== '' && Number.isFinite(parseFloat(archiveState.maxEarn))
+        ? parseFloat(archiveState.maxEarn)
+        : null;
+
+      const enriched = records
+        .filter(r => r.type !== 'off')
+        .map(rec => {
+          const recRole = normalizeRole(rec.role);
+          const recRateNum = recRole === 'duty'
+            ? 100
+            : (rec.rate != null && Number(rec.rate) > 0 && Number(rec.rate) <= 100
+                ? Number(rec.rate)
+                : getRate(recRole));
+          const fuelItems = getRecordFuelList(rec, recRole);
+          const recGross = getRecordGrossTotal(rec);
+          const recFuel = getRecordFuelTotal(rec, recRole);
+          const recNet = getRecordNetEarn(rec, recRole);
+          const tripsCount = Array.isArray(rec.trips) ? rec.trips.length : 0;
+
+          return {
+            rec,
+            recRole,
+            recRateNum,
+            fuelItems,
+            recGross,
+            recFuel,
+            recNet,
+            tripsCount
+          };
+        })
+        .filter(item => {
+          if (archiveState.role !== 'all' && item.recRole !== archiveState.role) return false;
+          if (archiveState.dateFrom && item.rec.date < archiveState.dateFrom) return false;
+          if (archiveState.dateTo && item.rec.date > archiveState.dateTo) return false;
+          if (minVal !== null && item.recNet < minVal) return false;
+          if (maxVal !== null && item.recNet > maxVal) return false;
+          if (archiveState.onlyFuel && item.recFuel <= 0) return false;
+
+          if (query) {
+            const [y, m, d] = item.rec.date.split('-');
+            const ddmmyyyy = `${d}.${m}.${y}`;
+            const ddmm = `${d}.${m}`;
+            const dateRu = formatDateRu(item.rec.date).toLowerCase();
+            const weekdayRu = formatWeekdayRu(item.rec.date).toLowerCase();
+            const roleRu = getRoleLabel(item.recRole).toLowerCase();
+            const fuelText = item.fuelItems.map(f => normalizeFuelTitle(f.title).toLowerCase()).join(' ');
+            const tripAmountsText = (item.rec.trips || []).map(t => `${t.amount} ${t.earn}`).join(' ');
+            const haystack = `${item.rec.date} ${ddmmyyyy} ${ddmm} ${dateRu} ${weekdayRu} ${roleRu} ${item.recNet} ${item.recGross} ${item.recFuel} ${fuelText} ${tripAmountsText}`;
+            if (!haystack.includes(query)) return false;
+          }
+
+          return true;
+        });
+
+      const roleOrder = { loader: 0, driver: 1, duty: 2 };
+
+      enriched.sort((a, b) => {
+        switch (archiveState.sort) {
+          case 'date-asc': {
+            const cmp = a.rec.date.localeCompare(b.rec.date);
+            return cmp !== 0 ? cmp : (roleOrder[a.recRole] ?? 9) - (roleOrder[b.recRole] ?? 9);
+          }
+          case 'net-desc': {
+            const cmp = b.recNet - a.recNet;
+            return cmp !== 0 ? cmp : b.rec.date.localeCompare(a.rec.date);
+          }
+          case 'net-asc': {
+            const cmp = a.recNet - b.recNet;
+            return cmp !== 0 ? cmp : b.rec.date.localeCompare(a.rec.date);
+          }
+          case 'gross-desc': {
+            const cmp = b.recGross - a.recGross;
+            return cmp !== 0 ? cmp : b.rec.date.localeCompare(a.rec.date);
+          }
+          case 'trips-desc': {
+            const cmp = b.tripsCount - a.tripsCount;
+            return cmp !== 0 ? cmp : b.recNet - a.recNet;
+          }
+          case 'date-desc':
+          default: {
+            const cmp = b.rec.date.localeCompare(a.rec.date);
+            return cmp !== 0 ? cmp : (roleOrder[a.recRole] ?? 9) - (roleOrder[b.recRole] ?? 9);
+          }
+        }
+      });
+
+      return enriched;
+    }
+
+    function renderArchivePagination(totalItems, totalPages, currentPage) {
+      const pagEl = document.getElementById('archive-pagination');
+      if (!pagEl) return;
+
+      if (totalItems <= 5) {
+        pagEl.style.display = 'none';
+        pagEl.innerHTML = '';
+        return;
+      }
+
+      pagEl.style.display = 'flex';
+
+      const pages = [];
+      if (totalPages <= 5) {
+        for (let i = 1; i <= totalPages; i++) pages.push(i);
+      } else {
+        pages.push(1);
+        if (currentPage > 3) pages.push('...');
+        const start = Math.max(2, currentPage - 1);
+        const end = Math.min(totalPages - 1, currentPage + 1);
+        for (let i = start; i <= end; i++) pages.push(i);
+        if (currentPage < totalPages - 2) pages.push('...');
+        pages.push(totalPages);
+      }
+
+      const pageButtonsHtml = pages.map(p => {
+        if (p === '...') {
+          return `<span class="page-ellipsis">…</span>`;
+        }
+        return `<button type="button" class="page-btn ${p === currentPage ? 'active' : ''}" onclick="goToArchivePage(${p})">${p}</button>`;
+      }).join('');
+
+      pagEl.innerHTML = `
+        <div class="page-nav-group">
+          <button type="button" class="page-btn" ${currentPage <= 1 ? 'disabled' : ''} onclick="goToArchivePage(${currentPage - 1})" title="Предыдущая страница">‹</button>
+          ${pageButtonsHtml}
+          <button type="button" class="page-btn" ${currentPage >= totalPages ? 'disabled' : ''} onclick="goToArchivePage(${currentPage + 1})" title="Следующая страница">›</button>
+        </div>
+        <div class="page-size-wrap">
+          <span>На стр.:</span>
+          <select class="page-size-select" onchange="changeArchivePageSize(this.value)">
+            <option value="5" ${archiveState.pageSize === 5 ? 'selected' : ''}>5</option>
+            <option value="7" ${archiveState.pageSize === 7 ? 'selected' : ''}>7</option>
+            <option value="12" ${archiveState.pageSize === 12 ? 'selected' : ''}>12</option>
+            <option value="25" ${archiveState.pageSize === 25 ? 'selected' : ''}>25</option>
+          </select>
+        </div>
+      `;
+    }
 
     function setToastVariant(el, tone) {
       el.classList.remove('toast--undo', 'toast--warn', 'toast--success', 'toast--danger');
@@ -4037,35 +4808,59 @@
         : `${rStats.shifts} смен · ${rStats.trips} рейсов · оборот ${formatMoney(rStats.gross)}`;
       document.getElementById('range-avg').textContent = formatMoney(rStats.avgPerShift);
 
-      const sortedRecords = [...d.records]
-        .filter(r => r.type !== 'off')
-        .sort((a, b) => {
-          const dateCmp = b.date.localeCompare(a.date);
-          if (dateCmp !== 0) return dateCmp;
-          const order = { loader: 0, driver: 1, duty: 2 };
-          return (order[normalizeRole(a.role)] ?? 9) - (order[normalizeRole(b.role)] ?? 9);
-        });
+      updateArchiveFilterIndicators();
+      const allWorkRecordsCount = d.records.filter(r => r.type !== 'off').length;
+      const filteredArchive = getFilteredAndSortedArchive(d.records);
+      const filteredActive = hasActiveArchiveFilters();
 
-      document.getElementById('history-count').textContent = `${sortedRecords.length} записей`;
+      document.getElementById('history-count').textContent = filteredActive
+        ? `Показано ${filteredArchive.length} из ${allWorkRecordsCount}`
+        : `Всего: ${allWorkRecordsCount} смен`;
+
+      const summaryStripEl = document.getElementById('archive-summary-strip');
+      if (summaryStripEl) {
+        if (filteredArchive.length > 0 && (filteredActive || filteredArchive.length > 1)) {
+          const sumNet = roundMoney(filteredArchive.reduce((s, x) => s + x.recNet, 0));
+          const sumTrips = filteredArchive.reduce((s, x) => s + x.tripsCount, 0);
+          summaryStripEl.style.display = 'flex';
+          summaryStripEl.innerHTML = `
+            <span>Смен: <strong>${filteredArchive.length}</strong> · Рейсов: <strong>${sumTrips}</strong></span>
+            <span>Чистыми: <strong class="archive-summary-net">${formatMoney(sumNet)}</strong></span>
+          `;
+        } else {
+          summaryStripEl.style.display = 'none';
+        }
+      }
+
       const historyEl = document.getElementById('history-list');
 
-      if (sortedRecords.length === 0) {
+      if (allWorkRecordsCount === 0) {
         historyEl.innerHTML = '<div class="empty-note">Архив пока пуст. Начните смену или добавьте прошлый день.</div>';
+        renderArchivePagination(0, 1, 1);
+      } else if (filteredArchive.length === 0) {
+        historyEl.innerHTML = `
+          <div class="empty-note">
+            По заданным фильтрам смен не найдено.<br/>
+            <button type="button" class="btn btn-ghost btn-sm" style="margin-top:10px;" onclick="resetArchiveFilters()">Сбросить фильтры</button>
+          </div>
+        `;
+        renderArchivePagination(0, 1, 1);
       } else {
-        historyEl.innerHTML = sortedRecords.map(rec => {
-          const recRole = normalizeRole(rec.role);
-          const recRateNum = recRole === 'duty'
-            ? 100
-            : (rec.rate != null && Number(rec.rate) > 0 && Number(rec.rate) <= 100
-                ? Number(rec.rate)
-                : getRate(recRole));
+        const totalPages = Math.max(1, Math.ceil(filteredArchive.length / archiveState.pageSize));
+        if (archiveState.page > totalPages) archiveState.page = totalPages;
+        if (archiveState.page < 1) archiveState.page = 1;
+
+        const startIdx = (archiveState.page - 1) * archiveState.pageSize;
+        const pageItems = filteredArchive.slice(startIdx, startIdx + archiveState.pageSize);
+
+        historyEl.innerHTML = pageItems.map(item => {
+          const { rec, recRole, recRateNum, fuelItems, recGross, recFuel, recNet, tripsCount } = item;
           const recRateBadge = formatRoleBadgeText(recRole, recRateNum);
           const roleBadge = getRoleLabel(recRole);
-          const recKey = escapeAttr(getRecordKey(rec));
-          const fuelItems = getRecordFuelList(rec, recRole);
-          const recGross = getRecordGrossTotal(rec);
-          const recFuel = getRecordFuelTotal(rec, recRole);
-          const recNet = getRecordNetEarn(rec, recRole);
+          const rawKey = getRecordKey(rec);
+          const recKey = escapeAttr(rawKey);
+          const isExpanded = archiveState.expandedKeys.has(rawKey);
+          const detailsCount = tripsCount + fuelItems.length;
 
           const tripRows = (rec.trips || []).map((t, i) => `
             <div class="history-trip-row">
@@ -4087,8 +4882,12 @@
             </div>
           `).join('');
 
+          const summaryParts = [];
+          summaryParts.push(`${tripsCount} рейс(ов)`);
+          if (fuelItems.length > 0) summaryParts.push(`${fuelItems.length} чек(а) ГСМ`);
+
           return `
-            <div class="history-item">
+            <div class="history-item ${isExpanded ? 'expanded' : ''}">
               <div class="history-top">
                 <div class="history-date-wrap">
                   <span class="history-date">${formatDateRu(rec.date)}</span>
@@ -4101,14 +4900,30 @@
                   <span class="history-gross-sub">Оборот: ${formatMoney(recGross)}</span>
                 </div>
               </div>
-              <div class="history-trips">${tripRows}${fuelRows}</div>
-              <div class="history-actions">
-                <button class="tiny-btn edit-btn" type="button" onclick="openEditDayModal('${recKey}')">Изменить</button>
-                <button class="tiny-btn del-btn" type="button" onclick="deleteHistoryRecord('${recKey}')">Удалить</button>
+
+              <div class="history-item-summary-line">
+                <span>${summaryParts.join(' · ')}</span>
+                <div style="display:flex;align-items:center;gap:4px;">
+                  ${detailsCount > 0 ? `
+                    <button type="button" class="history-expand-btn" onclick="toggleHistoryItemExpand('${recKey}')">
+                      ${isExpanded ? '▴ Свернуть' : '▾ Рейсы'}
+                    </button>
+                  ` : ''}
+                  <button class="tiny-btn edit-btn" type="button" onclick="openEditDayModal('${recKey}')">Изменить</button>
+                  <button class="tiny-btn del-btn" type="button" onclick="deleteHistoryRecord('${recKey}')">Удалить</button>
+                </div>
               </div>
+
+              ${detailsCount > 0 ? `
+                <div class="history-details-drawer">
+                  <div class="history-trips">${tripRows}${fuelRows}</div>
+                </div>
+              ` : ''}
             </div>
           `;
         }).join('');
+
+        renderArchivePagination(filteredArchive.length, totalPages, archiveState.page);
       }
     }
 
