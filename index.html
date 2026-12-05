@@ -666,9 +666,21 @@
 
     .fuel-fields-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 8px;
       margin-bottom: 8px;
+    }
+
+    .field-col {
+      min-width: 0;
+    }
+
+    .field-col input {
+      display: block;
+      width: 100%;
+      min-width: 0;
+      max-width: 100%;
+      -webkit-appearance: none;
     }
 
     .field-col label {
@@ -683,7 +695,11 @@
     .auth-input,
     .text-input,
     .date-field-input {
+      display: block;
       width: 100%;
+      min-width: 0;
+      max-width: 100%;
+      -webkit-appearance: none;
       background: var(--surface-solid);
       border: 1.5px solid var(--border);
       color: var(--text);
@@ -1038,9 +1054,13 @@
 
     .range-inputs {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 8px;
       margin-bottom: 10px;
+    }
+
+    .range-field {
+      min-width: 0;
     }
 
     .range-field label {
@@ -1052,9 +1072,13 @@
     }
 
     .range-field input[type="date"] {
+      display: block;
       width: 100%;
+      min-width: 0;
+      max-width: 100%;
+      -webkit-appearance: none;
       margin: 0;
-      padding: 8px 10px;
+      padding: 8px 8px;
       font-size: 13px;
       font-weight: 700;
       border-radius: 10px;
@@ -1733,7 +1757,7 @@
 
     .archive-top-row {
       display: grid;
-      grid-template-columns: 1fr auto;
+      grid-template-columns: minmax(0, 1fr) auto;
       gap: 8px;
     }
 
@@ -1741,6 +1765,7 @@
       position: relative;
       display: flex;
       align-items: center;
+      min-width: 0;
     }
 
     .archive-search-icon {
@@ -1866,8 +1891,12 @@
 
     .archive-dates-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 8px;
+    }
+
+    .archive-field-mini {
+      min-width: 0;
     }
 
     .archive-field-mini label {
@@ -1879,12 +1908,16 @@
     }
 
     .archive-field-mini input {
+      display: block;
       width: 100%;
+      min-width: 0;
+      max-width: 100%;
+      -webkit-appearance: none;
       background: var(--surface-solid);
       border: 1px solid var(--border);
       color: var(--text);
       border-radius: 9px;
-      padding: 6px 9px;
+      padding: 6px 8px;
       font-size: 12.5px;
       font-weight: 700;
       outline: none;
@@ -2080,8 +2113,15 @@
     }
 
     @media (max-width: 440px) {
-      .archive-top-row {
-        grid-template-columns: 1fr;
+      .archive-top-row,
+      .archive-dates-grid,
+      .range-inputs,
+      .fuel-fields-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .archive-sort-select {
+        width: 100%;
       }
     }
 
